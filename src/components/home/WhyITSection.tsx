@@ -40,11 +40,11 @@ export function WhyITSection({ cards }: WhyITSectionProps) {
     <section className="relative isolate overflow-hidden bg-ink py-20 lg:py-24" aria-labelledby="why-it-heading">
       <div className="mx-auto w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] space-y-10 lg:space-y-12">
         <header className="max-w-4xl">
-          <h2 id="why-it-heading" className="font-heading text-[clamp(2rem,4.5vw,4.25rem)] font-extrabold leading-[1.1] tracking-[-0.045em] text-white">
+          <h2 id="why-it-heading" className="w-fit bg-white px-3 py-2 font-heading text-[clamp(2rem,4.5vw,4.25rem)] font-black leading-[1.1] tracking-[-0.045em] text-black [-webkit-text-stroke:0.5px_currentColor]">
             <span className="block">
               <RevealText mode="words">Why Information Technology</RevealText>
             </span>
-            <span className="mt-1 block text-[#79e5d2]">
+            <span className="mt-1 block text-black">
               <RevealText mode="words" delay={140}>{`at ${siteSettings.institutionName}?`}</RevealText>
             </span>
           </h2>
