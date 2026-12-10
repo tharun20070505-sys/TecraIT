@@ -22,3 +22,32 @@
 .home section[aria-labelledby="why-it-heading"] header :is(h2, span, p) {
   color: black;
 }
+
+.home {
+  --color-text: #080808;
+  --color-text-muted: #242424;
+}
+
+.home :global(.text-text) {
+  color: #080808;
+}
+
+.home :global(.text-text-muted) {
+  color: #242424;
+}
+
+.home h1 {
+  color: black;
+  text-shadow: none;
+}
+
+.home h1 > span[aria-hidden] {
+  text-shadow: 1px 1px 0 black;
+}
+
+.home h1 > span:last-child {
+  display: table;
+  padding: 0.08em 0.25em;
+  background: rgb(255 255 255 / 84%);
+  font-weight: 800;
+}
