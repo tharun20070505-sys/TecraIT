@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { WhyItCard } from "@/types";
 import { siteSettings } from "@/data/site";
 import { Reveal } from "@/components/common/Reveal";
@@ -39,18 +38,6 @@ const disciplineColors = [
 export function WhyITSection({ cards }: WhyITSectionProps) {
   return (
     <section className="relative isolate overflow-hidden bg-ink py-20 lg:py-24" aria-labelledby="why-it-heading">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[36rem]" aria-hidden="true">
-        <Image
-          src="/images/home/rathinam-site-background.webp"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover object-[65%_45%]"
-        />
-        <div className="absolute inset-0 bg-linear-to-r from-ink via-ink/85 to-ink/45" />
-        <div className="absolute inset-0 bg-linear-to-b from-ink/10 via-transparent to-ink" />
-      </div>
-
       <div className="mx-auto w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] space-y-10 lg:space-y-12">
         <header className="max-w-4xl">
           <h2 id="why-it-heading" className="font-heading text-[clamp(2rem,4.5vw,4.25rem)] font-extrabold leading-[1.1] tracking-[-0.045em] text-white">

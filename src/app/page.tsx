@@ -1,3 +1,5 @@
+import Image from "next/image";
+import styles from "./home.module.css";
 import { HeroSection } from "@/components/home/HeroSection";
 import { TneaCounsellingHighlight } from "@/components/home/TneaCounsellingHighlight";
 import { QuickMetrics } from "@/components/home/QuickMetrics";
@@ -35,8 +37,10 @@ export default async function HomePage() {
   const initialHeroIndex = 0;
 
   return (
-    <div className="w-full bg-ivory">
-      {/* 1. Hero Poster with Static Campus Background and 3D Rotating Node Network Layer */}
+    <div className={styles.home}>
+      <div className={styles.backdrop} aria-hidden="true">
+        <Image src="/images/home-campus-day.webp" alt="" fill priority unoptimized className="object-cover" />
+      </div>
       <HeroSection
         slides={heroPresentation.slides}
         intervalSeconds={heroPresentation.intervalSeconds}

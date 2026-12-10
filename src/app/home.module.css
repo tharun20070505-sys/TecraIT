@@ -1,0 +1,24 @@
+.home {
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0);
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home > section {
+  background: transparent;
+}
+
+.home > section:not(:first-of-type) {
+  background-color: rgb(255 255 255 / 72%);
+}
+
+.home section[aria-labelledby="why-it-heading"] header :is(h2, span, p) {
+  color: black;
+}
