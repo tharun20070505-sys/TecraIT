@@ -11,11 +11,11 @@ interface QuickMetricsProps {
 export function QuickMetrics({ metrics }: QuickMetricsProps) {
   return (
     <section
-      className="relative bg-deep-navy bg-linear-to-r from-midnight via-deep-navy to-teal-deep text-white border-y border-sand/20 py-10 sm:py-12"
+      className="relative text-black border-y border-sand/20 py-10 sm:py-12"
       aria-label="Department Metrics and Statistics"
     >
       <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto">
-        <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8" kind="cards">
+        <Stagger className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8" kind="cards" directItems>
           {metrics.map((metric, idx) => {
             const isMissing =
               metric.value.includes("Content") ||
@@ -24,11 +24,11 @@ export function QuickMetrics({ metrics }: QuickMetricsProps) {
             return (
               <div
                 key={metric.id || idx}
-                className="flex flex-col items-start p-5 rounded-[3px] bg-ink/55 border border-sand/25"
+                className="group flex flex-col items-start rounded-[3px] border border-black/20 bg-white/95 p-4 sm:p-5"
               >
-                <div className="flex items-baseline gap-1">
+                <div className="flex flex-wrap items-baseline">
                   {metric.prefix && (
-                    <span className="text-xl font-bold text-gold font-mono">
+                    <span className="text-xl font-bold text-black font-mono">
                       {metric.prefix}
                     </span>
                   )}
@@ -36,24 +36,25 @@ export function QuickMetrics({ metrics }: QuickMetricsProps) {
                     <DepartmentContentNotice />
                   ) : (
                     <CountUpNumber
-                      className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-gold tracking-tight tabular-nums"
+                      className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-black tracking-tight tabular-nums"
                       value={metric.value}
                     />
                   )}
                   {!isMissing && metric.suffix && (
-                    <span className="text-xl font-bold text-gold font-mono">
-                      {metric.suffix}
+                    <span className={`font-mono text-xl font-bold text-black ${metric.suffix.startsWith(" ") ? "ml-1.5" : ""}`}>
+                      {metric.suffix.trim()}
                     </span>
                   )}
                 </div>
+                <span aria-hidden="true" className="mt-3 h-0.5 w-9 origin-left bg-black motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-x-150" />
                 <Reveal effect="fade" className="mt-2">
-                  <div className="text-[14px] font-semibold tracking-wide text-sand/90 uppercase text-left">
+                  <div className="text-[14px] font-bold tracking-wide text-black uppercase text-left">
                     {metric.label}
                   </div>
                 </Reveal>
                 {metric.description && (
                   <Reveal effect="fade" className="mt-1">
-                    <div className="text-[13px] text-sand/60 text-left">
+                    <div className="text-[13px] text-neutral-800 text-left">
                       {metric.description}
                     </div>
                   </Reveal>
