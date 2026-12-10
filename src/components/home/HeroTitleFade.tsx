@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 interface TitleProps {
+  manualPaused?: boolean;
   paused?: boolean;
   lineOne?: string;
   lineTwo?: string;
@@ -11,6 +12,7 @@ interface TitleProps {
 
 export function HeroTitleFade({
   paused = false,
+  manualPaused = false,
   lineOne = "TECRA",
   lineTwo = "Department of Information Technology",
   secondsPerText = 3,
@@ -29,20 +31,20 @@ export function HeroTitleFade({
   }, []);
 
   useEffect(() => {
-    if (paused || reduceMotion) return;
+    if (paused || manualPaused || reduceMotion) return;
     const complete = count >= letters.length;
     const timer = window.setTimeout(
       () => setCount(complete ? 1 : count + 1),
       complete ? 1000 * Math.max(2, secondsPerText) : 150
     );
     return () => window.clearTimeout(timer);
-  }, [count, letters.length, paused, reduceMotion, secondsPerText]);
+  }, [count, letters.length, manualPaused, paused, reduceMotion, secondsPerText]);
 
   return (
     <h1 className="max-w-5xl text-black [text-shadow:0_1px_6px_rgba(255,255,255,0.9)]">
       <span className="sr-only">{title}</span>
       <span aria-hidden="true" className="block font-mono text-[clamp(3rem,11vw,9rem)] font-black leading-none tracking-tight">
-        <span className="motion-reduce:hidden">{letters.slice(0, count).join("")}<span className="ml-1 inline-block h-[0.78em] w-[0.055em] bg-black" /></span>
+        <span className="motion-reduce:hidden">{manualPaused ? title : letters.slice(0, count).join("")}<span className="ml-1 inline-block h-[0.78em] w-[0.055em] bg-black" /></span>
         <span className="hidden motion-reduce:inline">{title}</span>
       </span>
       <span className="mt-3 block font-heading text-[clamp(1.25rem,3.2vw,3rem)] font-bold leading-tight">{lineTwo}</span>
