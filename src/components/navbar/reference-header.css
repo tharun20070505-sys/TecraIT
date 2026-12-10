@@ -45,3 +45,32 @@
   .tecra-brand .tecra-emblem {grid-column:1 / 3;justify-self:end;width:36px;height:36px}
   .tecra-dept {grid-column:3 / 5}
 }
+
+/* Inner pages use a solid header above the page content. */
+.tecra-head[data-home="false"],
+.tecra-head[data-home="false"] :is(.tecra-tools, .tecra-pill) {
+  background: #fff;
+  color: #202020;
+}
+
+.tecra-head[data-home="false"] .tecra-dept {
+  color: #202020;
+  text-shadow: none;
+}
+
+.tecra-head[data-home="false"] .tecra-tools > :is(a, span) {
+  border-color: #ccc;
+}
+
+.tecra-head[data-home="false"] :is(.nav-hover-underline, .nav-hover-underline svg, .tecra-download) {
+  color: #202020 !important;
+}
+
+.tecra-head[data-home="false"] :is(.nav-active, .tecra-download) {
+  background: #eee !important;
+  border-color: #ccc;
+}
+
+.tecra-head[data-home="false"] :is(.tecra-search, [role="menu"], .tecra-strip) {
+  color: #fff;
+}
