@@ -24,11 +24,11 @@ export function QuickMetrics({ metrics }: QuickMetricsProps) {
             return (
               <div
                 key={metric.id || idx}
-                className="group flex flex-col items-start rounded-[3px] border border-black/20 bg-white/95 p-4 sm:p-5"
+                className="group flex flex-col items-start rounded-[3px] border-2 border-black bg-white p-4 sm:p-5"
               >
                 <div className="flex flex-wrap items-baseline">
                   {metric.prefix && (
-                    <span className="text-xl font-bold text-black font-mono">
+                    <span className="text-xl font-black text-black font-mono">
                       {metric.prefix}
                     </span>
                   )}
@@ -36,25 +36,25 @@ export function QuickMetrics({ metrics }: QuickMetricsProps) {
                     <DepartmentContentNotice />
                   ) : (
                     <CountUpNumber
-                      className="font-heading font-black text-3xl sm:text-4xl lg:text-5xl text-black tracking-tight tabular-nums"
+                      className="font-heading font-black text-4xl sm:text-5xl lg:text-6xl [-webkit-text-stroke:0.5px_currentColor] text-black tracking-tight tabular-nums"
                       value={metric.value}
                     />
                   )}
                   {!isMissing && metric.suffix && (
-                    <span className={`font-mono text-xl font-bold text-black ${metric.suffix.startsWith(" ") ? "ml-1.5" : ""}`}>
+                    <span className={`font-mono text-xl font-black text-black ${metric.suffix.startsWith(" ") ? "ml-1.5" : ""}`}>
                       {metric.suffix.trim()}
                     </span>
                   )}
                 </div>
-                <span aria-hidden="true" className="mt-3 h-0.5 w-9 origin-left bg-black motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-x-150" />
+                <span aria-hidden="true" className="mt-3 h-1 w-9 origin-left bg-black motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-x-150" />
                 <Reveal effect="fade" className="mt-2">
-                  <div className="text-[14px] font-bold tracking-wide text-black uppercase text-left">
+                  <div className="text-[15px] font-black tracking-wide text-black uppercase text-left">
                     {metric.label}
                   </div>
                 </Reveal>
                 {metric.description && (
                   <Reveal effect="fade" className="mt-1">
-                    <div className="text-[13px] text-neutral-800 text-left">
+                    <div className="text-[13px] text-black text-left">
                       {metric.description}
                     </div>
                   </Reveal>
