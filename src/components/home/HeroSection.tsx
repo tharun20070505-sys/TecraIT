@@ -53,7 +53,7 @@ export function HeroSection({
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 [clip-path:inset(0)]">
         <div className="fixed inset-x-0 top-0 h-svh">
-          <Image src="/images/home-campus-evening.webp" alt="" fill priority unoptimized className="object-cover" />
+          <Image src="/images/home-campus-day.webp" alt="" fill priority unoptimized className="object-cover" />
         </div>
       </div>
 
