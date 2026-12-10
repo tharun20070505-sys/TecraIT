@@ -43,7 +43,7 @@ export function HeroTitleFade({
   return (
     <h1 className="max-w-5xl text-black [text-shadow:0_1px_6px_rgba(255,255,255,0.9)]">
       <span className="sr-only">{title}</span>
-      <span aria-hidden="true" className="block font-mono text-[clamp(3rem,11vw,9rem)] font-black leading-none tracking-tight">
+      <span aria-hidden="true" className="block origin-left -skew-x-6 font-heading text-[clamp(4rem,14vw,12rem)] font-black leading-[0.86] tracking-[-0.075em] [text-shadow:1px_1px_white,3px_3px_black]">
         <span className="motion-reduce:hidden">{manualPaused ? title : letters.slice(0, count).join("")}<span className="ml-1 inline-block h-[0.78em] w-[0.055em] bg-black" /></span>
         <span className="hidden motion-reduce:inline">{title}</span>
       </span>

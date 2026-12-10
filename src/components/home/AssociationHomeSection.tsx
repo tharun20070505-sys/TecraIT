@@ -39,6 +39,7 @@ export function AssociationHomeSection({ association }: AssociationHomeSectionPr
                 <p className="text-[16px] sm:text-[17px] text-sand/85 leading-relaxed max-w-2xl">
                   {association.about}
                 </p>
+                <p className="mt-4 max-w-xl border-l-2 border-gold pl-4 font-serif text-xl italic text-white">“At TECRA, your first prototype gives the next student a place to start.”</p>
               </Reveal>
 
               {/* Lists use spacing and a thin coloured left border, not bullets or check marks */}

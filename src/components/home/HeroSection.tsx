@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import type { HeroSlide } from "@/types";
 import { HeroTitleFade } from "./HeroTitleFade";
@@ -47,16 +49,27 @@ export function HeroSection({
   return (
     <section
       ref={posterRef}
-      className="relative w-full h-svh min-h-[min(560px,100svh)] flex items-center text-black overflow-hidden border-b border-sand/20"
+      className="relative w-full min-h-svh flex items-center text-black overflow-hidden border-b border-sand/20"
       aria-label="Department Hero Poster"
     >
-      <div className="relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto flex items-center justify-start h-full pt-40">
+      <div className="relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto flex flex-col items-start justify-center gap-5 pt-40 pb-24">
+        <nav aria-label="Student association and club" className="flex w-fit max-w-full items-stretch divide-x divide-black/20 rounded-sm bg-white/90 shadow-sm">
+          <Link href="/student-life/it-association" className="flex flex-col items-center justify-center gap-1 px-4 py-2 text-xs font-bold sm:px-6">
+            <Image src="/images/logos/tecra-flame.webp" alt="" width={60} height={60} className="h-12 w-16 object-contain sm:h-16" />
+            TECRA Association
+          </Link>
+          <Link href="/clubs/technexus" className="flex flex-col items-center justify-center gap-1 px-4 py-2 text-xs font-bold sm:px-6">
+            <Image src="/images/clubs/technexus-brand.webp" alt="" width={120} height={60} className="h-12 w-24 object-contain sm:h-16 sm:w-28" />
+            TechNexus Club
+          </Link>
+        </nav>
         <HeroTitleFade
           paused={paused}
           lineOne={lineOne}
           lineTwo={lineTwo}
           secondsPerText={secondsPerText}
         />
+        <p className="max-w-xl border-l-4 border-black bg-white/90 px-4 py-2 font-serif text-lg italic sm:text-2xl">“Bring TECRA the question you kept thinking about after class.”</p>
       </div>
 
       <button
