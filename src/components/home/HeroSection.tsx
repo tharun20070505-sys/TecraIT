@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { Pause, Play } from "lucide-react";
 import type { HeroSlide } from "@/types";
 import { HeroTitleFade } from "./HeroTitleFade";
@@ -52,14 +51,6 @@ export function HeroSection({
       aria-label="Department Hero Poster"
     >
       <div className="relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto flex flex-col items-start justify-center gap-5 pt-40 pb-24">
-        <nav aria-label="Student association and club" className="flex w-fit max-w-full items-stretch divide-x divide-black/20 rounded-sm bg-white/90 shadow-sm">
-          <Link href="/student-life/it-association" className="flex items-center justify-center px-4 py-2 text-sm font-bold text-black sm:px-6">
-            TECRA Association
-          </Link>
-          <Link href="/clubs/technexus" className="flex items-center justify-center px-4 py-2 text-sm font-bold text-black sm:px-6">
-            TechNexus Club
-          </Link>
-        </nav>
         <HeroTitleFade
           paused={paused}
           lineOne={lineOne}

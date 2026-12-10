@@ -51,3 +51,24 @@
   background: rgb(255 255 255 / 84%);
   font-weight: 800;
 }
+
+/* Academic content runs from the Why IT section through the campus reel. */
+.home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
+  :where(h2, h3, h4, p, span, div, li, dt, dd, strong, small, time, a, button, figcaption) {
+  color: #101010;
+}
+
+/* Give dark text a light surface on panels, badges and controls. */
+.home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
+  :where([class*="bg-midnight"], [class*="bg-deep-navy"], [class*="bg-[#0B132B]"],
+    [class*="bg-teal-deep"], [class*="bg-burgundy-deep"], a[class*="bg-"],
+    button[class*="bg-"], [class*="bg-"][class*="text-white"]) {
+  background: #f4f3ef;
+  border-color: #c9c8c4;
+}
+
+.home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
+  :where(a, button):hover {
+  color: #000;
+  text-decoration: underline;
+}
