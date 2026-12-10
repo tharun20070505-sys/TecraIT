@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import type { HeroSlide } from "@/types";
 import { HeroTitleFade } from "./HeroTitleFade";
-import { HeroSlideshow } from "./HeroSlideshow";
+import Image from "next/image";
 
 interface HeroSectionProps {
   slides: HeroSlide[];
@@ -17,10 +17,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({
-  slides,
-  intervalSeconds,
   overlayMinimum,
-  initialIndex,
   lineOne = "TECRA",
   lineTwo = "Department of Information Technology",
   secondsPerText = 3,
@@ -55,13 +52,12 @@ export function HeroSection({
       className="relative w-full h-svh min-h-[min(560px,100svh)] flex items-center bg-midnight text-white overflow-hidden border-b border-sand/20"
       aria-label="Department Hero Poster"
     >
-      <HeroSlideshow
-        slides={slides}
-        intervalSeconds={intervalSeconds}
-        overlayMinimum={overlayMinimum}
-        initialIndex={initialIndex}
-        paused={paused}
-      />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 [clip-path:inset(0)]">
+        <div className="fixed inset-x-0 top-0 h-svh">
+          <Image src="/images/home-campus-evening.webp" alt="" fill priority unoptimized className="object-cover" />
+          <div className="absolute inset-0 bg-midnight" style={{ opacity: overlayMinimum }} />
+        </div>
+      </div>
 
       {/* 3. Hero Title: Reserved-space drift-corrected title switcher */}
       <div className="relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto flex items-center justify-start h-full pt-40">
