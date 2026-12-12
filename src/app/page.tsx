@@ -34,18 +34,12 @@ export default async function HomePage() {
     getLogoReelData(),
   ]);
 
-  const initialHeroIndex = 0;
-
   return (
     <div className={styles.home}>
       <div className={styles.backdrop} aria-hidden="true">
-        <Image src="/images/home-campus-day.webp" alt="" fill priority unoptimized className="object-cover" />
+        <Image src="/images/home-campus-day.webp" alt="" fill preload sizes="100vw" quality={80} className="object-cover" />
       </div>
       <HeroSection
-        slides={heroPresentation.slides}
-        intervalSeconds={heroPresentation.intervalSeconds}
-        overlayMinimum={heroPresentation.overlayMinimum}
-        initialIndex={initialHeroIndex}
         lineOne={heroPresentation.heroTitleLineOne}
         lineTwo={heroPresentation.heroTitleLineTwo}
         secondsPerText={heroPresentation.heroTextSeconds}

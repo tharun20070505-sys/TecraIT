@@ -2,14 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import type { HeroSlide } from "@/types";
 import { HeroTitleFade } from "./HeroTitleFade";
 
 interface HeroSectionProps {
-  slides: HeroSlide[];
-  intervalSeconds: number;
-  overlayMinimum: number;
-  initialIndex: number;
   lineOne?: string;
   lineTwo?: string;
   secondsPerText?: number;

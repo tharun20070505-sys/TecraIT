@@ -1,29 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { siteSettings } from "@/data/site";
+import { useTneaCode } from "@/components/common/useTneaCode";
 import { Reveal } from "@/components/common/Reveal";
 import { RevealText } from "@/components/common/RevealText";
 
 export function TneaCounsellingHighlight() {
-  const [tneaCode, setTneaCode] = useState(siteSettings.tneaCode ?? "");
-
-  useEffect(() => {
-    let cancelled = false;
-
-    fetch("/api/admin/settings", { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (!cancelled && data?.settings?.tneaCode) {
-          setTneaCode(data.settings.tneaCode);
-        }
-      })
-      .catch(() => {});
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const tneaCode = useTneaCode();
 
   if (!tneaCode || tneaCode === "2738") return null;
 

@@ -9,9 +9,12 @@ import { siteSettings } from "@/data/site";
 import { defaultNavItems } from "@/data/navItems";
 import { clubsData } from "@/data/clubs";
 import { WordReelStrip } from "./WordReelStrip";
-import { NavDrawer } from "./NavDrawer";
+import dynamic from "next/dynamic";
+import { useTneaCode } from "@/components/common/useTneaCode";
 import "./reference-header.css";
 import type { Club, DbNavItem } from "@/types";
+
+const NavDrawer = dynamic(() => import("./NavDrawer").then((module) => module.NavDrawer));
 
 interface NavbarProps {
   clubs?: Club[];
@@ -107,7 +110,7 @@ function DropdownPanel({
     >
       {/* Category header */}
       <div style={{ borderBottom: "1px solid rgba(255,255,255,0.10)", padding: "10px 16px", background: "rgba(255,255,255,0.03)" }}>
-        <Link
+        <Link prefetch={false}
           href={item.href}
           onClick={onClose}
           style={{
@@ -140,7 +143,7 @@ function DropdownPanel({
           const logo      = clubMatch?.logoUrl;
 
           return (
-            <Link
+            <Link prefetch={false}
               key={child.href}
               href={child.href}
               role="menuitem"
@@ -288,7 +291,7 @@ function NavLink({
 
   if (!hasDropdown) {
     return (
-      <Link
+      <Link prefetch={false}
         href={item.href}
         className={`nav-hover-underline${isActive ? " nav-active" : ""}`}
         style={labelStyle}
@@ -357,28 +360,14 @@ function NavLink({
 export function Navbar({ clubs = [] }: NavbarProps) {
   const pathname = usePathname();
   const navItems = useNavItems(clubs);
-  const [tneaCode, setTneaCode] = useState(siteSettings.tneaCode ?? "");
+  const tneaCode = useTneaCode();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [prevPathname, setPrevPathname] = useState(pathname);
   const navRef = useRef<HTMLElement>(null);
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/admin/settings", { cache: "no-store" })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data) => {
-        if (!cancelled && data?.settings?.tneaCode) {
-          setTneaCode(data.settings.tneaCode);
-        }
-      })
-      .catch(() => {});
 
-    return () => {
-      cancelled = true;
-    };
-  }, [pathname]);
 
   // Close dropdown on route change
   if (prevPathname !== pathname) {
@@ -436,11 +425,11 @@ export function Navbar({ clubs = [] }: NavbarProps) {
         {tneaCode && tneaCode !== "2738" && <span>TNEA {tneaCode}</span>}
       </div>
       <Link href="/" className="tecra-brand">
-        <Image priority unoptimized className="tecra-symbol" width={236} height={210} src="/images/logos/college-symbol.webp" alt="Rathinam college logo" />
-        <Image priority unoptimized className="tecra-wordmark" width={550} height={203} src="/images/logos/college-wordmark.webp" alt="Rathinam Institute of Technology (Autonomous)" />
-        <Image priority unoptimized className="tecra-accreditation" width={267} height={210} src="/images/logos/naac-accredited.webp" alt="NAAC A+ accredited" />
-        <Image priority unoptimized className="tecra-accreditation" style={{ filter: "brightness(0.68)" }} width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
-        <Image priority unoptimized width={220} height={220} className="tecra-emblem" src="/images/logos/tecra-dragon-phoenix.webp"
+        <Image loading="eager" unoptimized className="tecra-symbol" width={236} height={210} src="/images/logos/college-symbol.webp" alt="Rathinam college logo" />
+        <Image loading="eager" unoptimized className="tecra-wordmark" width={550} height={203} src="/images/logos/college-wordmark.webp" alt="Rathinam Institute of Technology (Autonomous)" />
+        <Image loading="eager" unoptimized className="tecra-accreditation" width={267} height={210} src="/images/logos/naac-accredited.webp" alt="NAAC A+ accredited" />
+        <Image loading="eager" unoptimized className="tecra-accreditation" style={{ filter: "brightness(0.68)" }} width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
+        <Image loading="eager" unoptimized width={220} height={220} className="tecra-emblem" src="/images/logos/tecra-dragon-phoenix.webp"
           alt="TECRA" />
         <span className="tecra-dept"><strong>TECRA</strong><br />Department of Information Technology</span>
       </Link>
@@ -461,6 +450,8 @@ export function Navbar({ clubs = [] }: NavbarProps) {
       </nav>
       <div className="tecra-strip"><WordReelStrip fullWidth /></div>
     </header>
-    <NavDrawer isOpen={drawerOpen} onClose={() => setDrawerOpen(false)} clubs={clubs} navItems={visibleItems} />
+    {drawerOpen && (
+      <NavDrawer isOpen onClose={() => setDrawerOpen(false)} clubs={clubs} navItems={visibleItems} />
+    )}
   </>;
 }

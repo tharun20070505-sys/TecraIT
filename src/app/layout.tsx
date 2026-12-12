@@ -6,7 +6,6 @@ import { Footer } from "@/components/footer/Footer";
 import { ScrollProgress } from "@/components/common/ScrollProgress";
 import { MotionInitializer } from "@/components/common/MotionInitializer";
 import { DepartmentJsonLd } from "@/components/seo/DepartmentJsonLd";
-import { getClubs } from "@/lib/db-data";
 import { getHeroPresentation } from "@/lib/hero-data";
 
 const manrope = localFont({
@@ -96,10 +95,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [clubs, heroPresentation] = await Promise.all([
-    getClubs(),
-    getHeroPresentation(),
-  ]);
+  const heroPresentation = await getHeroPresentation();
 
   return (
     <html

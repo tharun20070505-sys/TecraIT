@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -22,8 +22,11 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
   const pathname = usePathname();
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
 
-  // Close on route change
-  useEffect(() => { onClose(); }, [pathname]); // eslint-disable-line react-hooks/exhaustive-deps
+  const previousPath = useRef(pathname);
+  useEffect(() => {
+    if (previousPath.current !== pathname) onClose();
+    previousPath.current = pathname;
+  }, [pathname, onClose]);
 
   // Escape key
   useEffect(() => {

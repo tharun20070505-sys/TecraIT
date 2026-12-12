@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Exclude unused alternative layouts from Tailwind's utility scan. */
+@source not "../components/navbar/ProfessionalNavbar.tsx";
+@source not "../components/navbar/NavbarAccreditationBadges.tsx";
+@source not "../components/home/HeroSlideshow.tsx";
+
 @theme inline {
   --font-heading: var(--type-display), "Segoe UI", sans-serif;
   --font-body: var(--type-body), "Segoe UI", sans-serif;
@@ -463,11 +468,6 @@ small,
   scrollbar-width: none;
 }
 
-@keyframes hero-image-crossfade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
 @keyframes reel-marquee {
   from {
     transform: translate3d(0, 0, 0);
@@ -484,20 +484,6 @@ small,
 
 .reel-marquee-track:hover {
   animation-play-state: paused;
-}
-
-.hero-slide-image {
-  object-position: var(--hero-focal-desktop, 50% 50%);
-}
-
-.hero-crossfade-layer {
-  animation: hero-image-crossfade var(--hero-crossfade-duration) ease-in-out both;
-}
-
-@media (max-width: 767px) {
-  .hero-slide-image {
-    object-position: var(--hero-focal-mobile, 50% 50%);
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
