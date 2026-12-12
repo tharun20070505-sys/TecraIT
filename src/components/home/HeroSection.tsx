@@ -45,7 +45,7 @@ export function HeroSection({
       className="relative w-full min-h-svh flex items-center text-black overflow-hidden border-b border-sand/20"
       aria-label="Department Hero Poster"
     >
-      <div className="relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto flex flex-col items-start justify-center gap-5 pt-40 pb-24">
+      <div className="relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto flex flex-col items-start justify-center gap-5 pt-64 lg:pt-40 pb-24">
         <HeroTitleFade
           paused={paused}
           lineOne={lineOne}

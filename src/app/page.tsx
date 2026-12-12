@@ -8,7 +8,6 @@ import { WhyITSection } from "@/components/home/WhyITSection";
 import { ProgramOverviewSection } from "@/components/home/ProgramOverviewSection";
 import { CareerOpportunitiesSection } from "@/components/home/CareerOpportunitiesSection";
 import { ClubsHomeSection } from "@/components/home/ClubsHomeSection";
-import { FacultyHomeSection } from "@/components/home/FacultyHomeSection";
 import { EventsHomeSection } from "@/components/home/EventsHomeSection";
 import { AssociationHomeSection } from "@/components/home/AssociationHomeSection";
 import { ImageReel } from "@/components/reels/ImageReel";
@@ -23,15 +22,15 @@ import {
   homeReelImages,
 } from "@/data/site";
 import { associationData } from "@/data/association";
-import { getFaculty, getEvents, getClubs, getLogoReelData } from "@/lib/db-data";
+import { getEvents, getClubs, getLogoReelData } from "@/lib/db-data";
 import { getHeroPresentation } from "@/lib/hero-data";
 
 function loadUpdates() {
-  return Promise.all([getFaculty(), getEvents(), getClubs(), getLogoReelData()]);
+  return Promise.all([getEvents(), getClubs(), getLogoReelData()]);
 }
 
 async function DepartmentUpdates({ data }: { data: ReturnType<typeof loadUpdates> }) {
-  const [faculty, events, clubs, reelData] = await data;
+  const [events, clubs, reelData] = await data;
   return (
     <>
       {/* 6. Clubs Information and LogoReel */}
@@ -41,10 +40,7 @@ async function DepartmentUpdates({ data }: { data: ReturnType<typeof loadUpdates
         reelSettings={reelData.settings}
       />
 
-      {/* 7. Faculty Intro and 4 Featured Faculty Cards */}
-      <FacultyHomeSection faculty={faculty} />
-
-      {/* 8. Events (Department and College Scope) */}
+      {/* 7. Events (Department and College Scope) */}
       <EventsHomeSection events={events} />
     </>
   );
@@ -84,10 +80,10 @@ export default async function HomePage() {
         <DepartmentUpdates data={updates} />
       </Suspense>
 
-      {/* 9. IT Association Intro */}
+      {/* 8. IT Association Intro */}
       <AssociationHomeSection association={associationData} />
 
-      {/* 10. Home Image Reel Section */}
+      {/* 9. Home Image Reel Section */}
       <section className="py-20 lg:py-24 bg-sky-wash border-t border-sand text-text" aria-label="Campus Life Reel">
         <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto space-y-8">
           <SectionHeading

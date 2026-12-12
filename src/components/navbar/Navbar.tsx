@@ -417,8 +417,8 @@ export function Navbar({ clubs = [] }: NavbarProps) {
   return <>
     <header ref={navRef} className="tecra-head" data-home={pathname === "/"}>
       <div className="tecra-tools">
-        <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`}><Phone />{phone}</a>
-        <a href="mailto:it@rathinam.ac.in"><Mail />it@rathinam.ac.in</a>
+        <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`}><Phone /><span>{phone}</span></a>
+        <a href="mailto:it@rathinam.ac.in"><Mail /><span>it@rathinam.ac.in</span></a>
         <a href="https://rathinam.global/"><House />Rathinam Home</a>
         <a href="https://portal.rathinam.in/"><GraduationCap />Student Portal</a>
         <span>NAAC A+</span><span>NBA</span>
@@ -434,13 +434,13 @@ export function Navbar({ clubs = [] }: NavbarProps) {
         <span className="tecra-dept"><strong>TECRA</strong><br />Department of Information Technology</span>
       </Link>
       <nav className="tecra-pill" aria-label="Department navigation">
-        <button className="tecra-mobile" onClick={() => setDrawerOpen(true)}><Menu /> Menu</button>
+        <button className="tecra-mobile" aria-haspopup="dialog" aria-expanded={drawerOpen} onClick={() => { setSearchOpen(false); setDrawerOpen(true); }}><Menu /> Menu</button>
         {visibleItems.map((item, index) => <div className="tecra-desktop" key={item.id}>
           <NavLink item={item} isActive={isActive(item.href)} isOpen={openDropdown === item.id}
             alignRight={index >= visibleItems.length - 3} clubs={clubs}
             onToggle={() => handleToggle(item.id)} onClose={handleClose} />
         </div>)}
-        <a className="tecra-download" href={brochureUrl} download><Download />Download Brochure</a>
+        <a className="tecra-download" aria-label="Download Brochure" href={brochureUrl} download><Download /><span>Download</span> Brochure</a>
         <button aria-label="Search site navigation" aria-expanded={searchOpen} onClick={() => {setSearchOpen(!searchOpen); setQuery(""); handleClose();}}><Search /></button>
         {searchOpen && <div className="tecra-search">
           <input autoFocus aria-label="Search pages" placeholder="Search pages" value={query} onChange={e => setQuery(e.target.value)} />
