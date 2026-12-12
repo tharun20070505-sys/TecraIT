@@ -427,7 +427,7 @@ export function Navbar({ clubs = [] }: NavbarProps) {
       <Link href="/" className="tecra-brand">
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-symbol" width={236} height={210} src="/images/logos/college-symbol.webp" alt="Rathinam college logo" />
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-wordmark" width={550} height={203} src="/images/logos/college-wordmark.webp" alt="Rathinam Institute of Technology (Autonomous)" />
-        <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={267} height={210} src="/images/logos/naac-accredited.webp" alt="NAAC A+ accredited" />
+        <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={1140} height={700} src="/images/logos/naac-grade-a-plus.svg" alt="NAAC A+ accredited" />
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" style={{ filter: "brightness(0.68)" }} width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
         <Image loading="eager" fetchPriority="low" unoptimized width={220} height={220} className="tecra-emblem" src="/images/logos/tecra-dragon-phoenix.webp"
           alt="TECRA" />
