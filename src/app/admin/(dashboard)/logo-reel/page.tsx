@@ -18,7 +18,7 @@ import {
   MoveDown,
   Sliders,
   ExternalLink,
-  Sparkles,
+  CircleCheck as SectionIcon,
   AlertTriangle,
   X,
   Play,
@@ -848,7 +848,7 @@ export default function AdminLogoReelPage() {
           <div className="bg-[#0B132B] border border-white/15 rounded-2xl max-w-lg w-full p-6 space-y-5 overflow-hidden shadow-2xl">
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <h3 className="text-sm font-bold text-sand font-heading flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-gold" />
+                <SectionIcon className="w-4 h-4 text-gold" />
                 <span>Upload Extra Logo Item</span>
               </h3>
               <button

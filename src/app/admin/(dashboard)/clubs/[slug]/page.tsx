@@ -24,7 +24,7 @@ import {
   Target,
   ExternalLink,
   ChevronLeft,
-  Sparkles,
+  CircleCheck as SectionIcon,
 } from "lucide-react";
 
 interface ClubData {
@@ -983,7 +983,7 @@ export default function AdminClubDetailPage() {
                   : "border-transparent text-sand/60 hover:text-sand hover:bg-white/5"
               }`}
             >
-              <Sparkles className="w-4 h-4" />
+              <SectionIcon className="w-4 h-4" />
               <span>Official Emblem and Info</span>
             </button>
           </div>

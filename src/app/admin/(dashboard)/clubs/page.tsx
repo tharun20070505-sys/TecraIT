@@ -11,7 +11,7 @@ import {
   ExternalLink,
   Loader2,
   Film,
-  Sparkles,
+  CircleCheck as SectionIcon,
   ShieldAlert,
   Edit3,
 } from "lucide-react";
@@ -125,7 +125,7 @@ export default function AdminClubsPage() {
           >
             <div className="flex items-center gap-4">
               <div className="w-12 h-12 rounded-xl bg-royal-blue/20 text-sand border border-royal-blue/40 flex items-center justify-center">
-                <Sparkles className="w-6 h-6 text-gold" />
+                <SectionIcon className="w-6 h-6 text-gold" />
               </div>
               <div>
                 <h2 className="text-sm font-bold text-sand group-hover:text-gold transition-colors font-heading">

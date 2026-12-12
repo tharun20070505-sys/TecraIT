@@ -12,7 +12,7 @@ import {
   Award,
   BookOpenCheck,
   CheckCircle2,
-  Sparkles,
+  CircleCheck as SectionIcon,
 } from "lucide-react";
 
 interface ProgramOutcomesSectionProps {
@@ -233,7 +233,7 @@ export function ProgramOutcomesSection({
                     <span className="text-xs font-bold px-3 py-1 rounded-[2px] bg-[#0E525B] text-white">
                       {pso.code}
                     </span>
-                    <Sparkles className="w-4 h-4 text-text-muted group-hover:text-teal transition-colors" aria-hidden="true" />
+                    <SectionIcon className="w-4 h-4 text-text-muted group-hover:text-teal transition-colors" aria-hidden="true" />
                   </div>
 
                   <p className="text-[15px] sm:text-[16px] text-text font-medium leading-relaxed">

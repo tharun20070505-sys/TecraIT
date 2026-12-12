@@ -17,7 +17,7 @@ import {
   ChevronRight,
   Navigation,
   Film,
-  Sparkles,
+  Users as SectionIcon,
 } from "lucide-react";
 
 interface AdminSidebarProps {
@@ -72,7 +72,7 @@ const NAV_ITEMS = [
   {
     name: "IT Association",
     href: "/admin/it-association",
-    icon: Sparkles,
+    icon: SectionIcon,
     badge: null,
   },
   {

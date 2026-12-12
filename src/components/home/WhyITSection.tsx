@@ -5,7 +5,7 @@ import { RevealText } from "@/components/common/RevealText";
 import { Stagger } from "@/components/common/Stagger";
 import {
   Code2,
-  BrainCircuit,
+  ChartColumn,
   DatabaseZap,
   ShieldCheck,
   CloudCog,
@@ -19,7 +19,7 @@ interface WhyITSectionProps {
 
 const iconMap: Record<string, LucideIcon> = {
   Code2,
-  BrainCircuit,
+  ChartColumn,
   DatabaseZap,
   ShieldCheck,
   CloudCog,

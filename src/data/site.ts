@@ -123,7 +123,7 @@ export const whyItCards: WhyItCard[] = [
     id: "w2",
     title: "Machine Learning & Applied Intelligence",
     description: "Train real-world models on edge GPUs, spanning computer vision, natural language understanding, and automated decision systems.",
-    iconName: "BrainCircuit",
+    iconName: "ChartColumn",
   },
   {
     id: "w3",

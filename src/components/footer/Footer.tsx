@@ -63,6 +63,8 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
           {heroImageSrc && (
             <Image
               src={heroImageSrc}
+              loading="lazy"
+              fetchPriority="low"
               alt=""
               aria-hidden="true"
               fill

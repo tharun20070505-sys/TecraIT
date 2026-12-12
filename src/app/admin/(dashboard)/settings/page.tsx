@@ -15,7 +15,7 @@ import {
   Loader2,
   Phone,
   FileText,
-  Sparkles,
+  CircleCheck as SectionIcon,
   Plus,
   ArrowUp,
   ArrowDown,
@@ -670,7 +670,7 @@ export default function AdminSettingsPage() {
           <div className="border-b border-sand/15 pb-4 flex flex-wrap items-center justify-between gap-4">
             <div>
               <h2 className="font-heading font-bold text-xl text-white flex items-center gap-2">
-                <Sparkles className="w-5 h-5 text-gold" />
+                <SectionIcon className="w-5 h-5 text-gold" />
                 <span>Hero Title & Text Switch Animation</span>
               </h2>
               <p className="text-[13px] text-sand/75 mt-1">
