@@ -20,7 +20,7 @@ const examples = [
     question: "Which data gives a fairer test of the model?",
     choices: ["The same trips used for training", "Trips the model has never seen"], correct: 1,
     explanation: "Unseen trips test whether the model can handle new situations instead of repeating its training examples.",
-    url: "https://catalog.mit.edu/degree-charts/artifical-intelligence-decision-making-course-6-4/", link: "View MIT degree requirements", art: "Helix"
+    url: "https://catalog.mit.edu/degree-charts/artifical-intelligence-decision-making-course-6-4/", link: "View MIT degree requirements", art: "Globe"
   },
   {
     country: "Switzerland", university: "ETH Zurich", topic: "Algorithms and programming",

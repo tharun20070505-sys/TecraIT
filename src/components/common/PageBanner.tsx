@@ -1,3 +1,4 @@
+import { CampusRobots } from "./CampusRobots";
 import { BannerArt } from "./BannerArt";
 import Image from "next/image";
 import { Breadcrumbs, BreadcrumbItem } from "./Breadcrumbs";
@@ -31,6 +32,7 @@ export function PageBanner({
   description,
   campusImageSrc,
 }: PageBannerProps) {
+  const robot = title === "About Department" ? "department" : title === "Student Clubs and Societies" ? "club" : undefined;
   const shape = artByTitle[title];
   const cleanEyebrow = eyebrow
     ? eyebrow.replace(/[•|/&]/g, " ").replace(/\s+/g, " ").trim()
@@ -86,7 +88,7 @@ export function PageBanner({
             </Reveal>
           )}
         </div>
-        {shape && <BannerArt shape={shape} />}
+        {robot ? <CampusRobots scene={robot} /> : shape && <BannerArt shape={shape} />}
       </div>
     </section>
   );
