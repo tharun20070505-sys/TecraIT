@@ -18,8 +18,90 @@ const routes = [
   ["/contact", "Contact", "Nepal", "Himalayas", "#321a56", "#ef9dbf", "#ffe8ed"],
 ];
 
-function Landscape({ index, paused, entering }: { index: number; paused: boolean; entering: boolean }) {
+const climates = ["Monsoon rain","Desert wind","Alpine snow","Cherry blossoms","Winter sleet","Northern lights","Golden haze","Tropical shower","Mountain mist"];
+
+function cosmos(c: CanvasRenderingContext2D,w:number,h:number,t:number,pan:number) {
+  const f=Math.min(w,h), x=w*.68+pan*f*.16, y=h*.42;
+  const nebula=c.createRadialGradient(x,y,0,x,y,Math.max(w,h)*.75);
+  nebula.addColorStop(0,"#764190"); nebula.addColorStop(.36,"#231e54"); nebula.addColorStop(1,"#03061b");
+  c.fillStyle=nebula;c.fillRect(0,0,w,h);
+  for(let i=1;i<=460;i++){
+    const z=1-((i*.618034+t*.095)%1);
+    const a=i*2.39996;
+    const px=w*.5+(Math.cos(a)*w*.55+pan*18)/(.14+z*3);
+    const py=h*.5+Math.sin(a)*h*.55/(.14+z*3);
+    const size=.45/(z+.13);
+    c.fillStyle=i%7?"#fff9eecc":"#83edff";
+    c.fillRect(px,py,size,size);
+  }
+  const r=f*.19*(1+.06*Math.sin(t));
+  c.save();c.translate(x,y);c.rotate(-.32);
+  function rings(front:boolean){
+    for(let j=0;j<20;j++){
+      if(j===12 || j===13)continue;
+      c.strokeStyle=j%3?"#fcd6ac99":"#ccbaff88";
+      c.lineWidth=r*.028;
+      c.beginPath();c.ellipse(0,0,r*(1.29+j*.042),r*(.26+j*.009),0,front?0:Math.PI,front?Math.PI:Math.PI*2);c.stroke();
+    }
+  }
+  rings(false);
+  const surface=c.createRadialGradient(-r*.53,-r*.55,0,0,0,r);
+  surface.addColorStop(0,"#fff0cb");surface.addColorStop(.38,"#fa9e8d");surface.addColorStop(.82,"#713780");surface.addColorStop(1,"#211444");
+  c.fillStyle=surface;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
+  c.save();c.clip();
+  for(let i=-8;i<9;i++){
+    c.beginPath();c.ellipse(0,i*r*.12-r*.14,r*1.1,r*.17,0,0,Math.PI);
+    c.lineWidth=r*(.01+.025*Math.abs(Math.sin(i)));c.strokeStyle="#ffdbb62e";c.stroke();
+  }
+  const shade=c.createLinearGradient(-r,-r,r,r);
+  shade.addColorStop(.4,"#08083000");shade.addColorStop(.8,"#090a35e8");
+  c.fillStyle=shade;c.fillRect(-r,-r,r*2,r*2);c.restore();
+  rings(true);
+  c.restore();
+  const a=t*.56, scale=1/(1-.22*Math.sin(a));
+  c.fillStyle="#b2e9ff";c.beginPath();
+  c.arc(w*.36+r*1.28*Math.cos(a),h*.31+r*.42*Math.sin(a),r*.128*scale,0,Math.PI*2);c.fill();
+}
+
+function weather(c:CanvasRenderingContext2D,w:number,h:number,index:number,t:number,rand:(i:number)=>number){
+  const rain=index===0||index===4||index===7;
+  const haze=index===8||index===6||index===1;
+  c.save();
+  if(haze||index===0){
+    for(let i=0;i<6;i++){
+      const x=((rand(i+7)+t*.026)%1)*w*1.8-w*.4;
+      const y=h*(.39+.24*rand(i+20));
+      c.save();c.translate(x,y);c.scale(1,.23);
+      const mist=c.createRadialGradient(0,0,0,0,0,w*.48);
+      mist.addColorStop(0,index===8?"#e1efffa6":index===0?"#b3e6ef55":"#ffd29477");
+      mist.addColorStop(1,"#ffffed00");
+      c.fillStyle=mist;c.fillRect(-w,-w,2*w,2*w);c.restore();
+    }
+  }
+  for(let i=0;i<(rain?175:82);i++){
+    const d=.3+rand(i+143)*1.3;
+    const wind=index===1?.17:index===4?-.13:index===7?-.015:.024;
+    const speed=rain?(index===0?.67:index===7?.93:.36):index===6?-.027:haze?.008:.055;
+    const x=((rand(i+56)+wind*t*d+.032*Math.sin(i+t*d)+1000)%1)*(w+56)-28;
+    const y=((rand(i+6)+speed*t*d+1000)%1)*(h+54)-27;
+    c.globalAlpha=.22+d*.34;
+    if(rain){
+      c.strokeStyle=index===4?"#f8efff":"#bbf4ff";c.lineWidth=.75*d;
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+wind*60*d,y+speed*21*d);c.stroke();
+    }else if(index===3){
+      c.fillStyle=i%2?"#ffb5d4":"#fff1ef";c.beginPath();
+      c.ellipse(x,y,4*d,1.9*d,t*d+i,0,Math.PI*2);c.fill();
+    }else{
+      c.fillStyle=haze&&index!==8?"#ffdc92":"#eaffff";
+      c.beginPath();c.arc(x,y,d*(index===2?1.9:.86),0,Math.PI*2);c.fill();
+    }
+  }
+  c.restore();
+}
+
+function Landscape({ index, paused, entering, space }: { space:boolean; index: number; paused: boolean; entering: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const clock = useRef(0);
   const distance = useRef(0);
   useEffect(() => {
     const canvas = ref.current;
@@ -38,6 +120,7 @@ function Landscape({ index, paused, entering }: { index: number; paused: boolean
       
       if (!still) {
         const dt = Math.min(50, now-last);
+        clock.current += dt/1000;
         distance.current += dt * .00034;
         if (entering) {
           distance.current += dt * .011 * (1 - advance) ** 2;
@@ -47,6 +130,7 @@ function Landscape({ index, paused, entering }: { index: number; paused: boolean
       }
       last = now;
       const travel = distance.current + (still ? 0 : window.scrollY / 460);
+      if(space){cosmos(c,w,h,clock.current+travel,pan);return;}
       const horizon = h * .56;
       const f = Math.min(w * .84, h * .88);
       const center = w * .5 + pan * f * .07;
@@ -149,6 +233,7 @@ function Landscape({ index, paused, entering }: { index: number; paused: boolean
         c.strokeStyle=sky; c.lineWidth=Math.max(3,r*.047); c.stroke();
         c.strokeStyle=light; c.lineWidth=Math.max(1,r*.009); c.stroke();
       }
+      weather(c,w,h,index,clock.current,rand);
     }
     function loop(now:number) {
       if(now-last>=32) draw(now);
@@ -180,13 +265,14 @@ function Landscape({ index, paused, entering }: { index: number; paused: boolean
       document.removeEventListener("visibilitychange",sync);
       motion.removeEventListener("change",sync);
     };
-  },[index,paused,entering]);
+  },[index,paused,entering,space]);
   return <canvas ref={ref} aria-hidden="true" className="voyage-sky" />;
 }
 
 function Journey({ path }: { path: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [entering, setEntering] = useState(false);
+  const [space,setSpace] = useState(false);
   const [paused, setPaused] = useState(false);
   const index = Math.max(0,routes.findIndex(([url]) => path === url || path.startsWith(url+"/")));
   const [, , country, place, , , accent] = routes[index];
@@ -213,18 +299,19 @@ function Journey({ path }: { path: string }) {
     };
   },[path]);
   return (
-    <div className="voyage" data-entry={entering} data-stop={paused}>
-      <Landscape index={index} paused={paused} entering={entering} />
+    <div className="voyage" data-entry={entering} data-space={space} data-stop={paused}>
+      <Landscape space={space} index={index} paused={paused} entering={entering} />
       {entering && <div className="voyage-title">
         <small>TECRA &nbsp; / &nbsp; WORLD {String(index+1).padStart(2,"0")}</small>
-        <strong>{place}</strong>
-        <span>{country}</span>
+        <strong>{space?"Orbit":place}</strong>
+        <span>{space?"Deep space":country+" · "+climates[index]}</span>
         <button onClick={()=>setEntering(false)}>Skip flight →</button>
       </div>}
       <div className="voyage-tools">
         <button onClick={()=>dialog.current?.showModal()} aria-haspopup="dialog">
-          <Globe2 size={18} color={accent}/> Worlds · {country}
+          <Globe2 size={18} color={space?"#d7caff":accent}/> Worlds · {country}
         </button>
+        <button aria-pressed={space} aria-label="Space mode" onClick={()=>setSpace(!space)}>{space?"Earth":"Space"}</button>
         <button className="motion-reduce:hidden" aria-label={paused?"Resume landscape":"Pause landscape"} onClick={()=>setPaused(!paused)}>
           {paused?<Play size={16}/>:<Pause size={16}/>}
         </button>
@@ -232,25 +319,36 @@ function Journey({ path }: { path: string }) {
       <dialog ref={dialog} aria-label="Choose a TECRA world" className="voyage-map">
         <header><span>TECRA / Choose a world</span><button aria-label="Close worlds" onClick={()=>dialog.current?.close()}><X/></button></header>
         <nav aria-label="Worlds">
-          {routes.map(([url,label,nation,city,top,bottom,color])=>(
+          {routes.map(([url,label,nation,city,top,bottom,color],i)=>(
             <Link key={url} href={url} prefetch={false} aria-current={path===url?"page":undefined}
-              onClick={()=>dialog.current?.close()}
+              onClick={()=>{setSpace(false);dialog.current?.close();}}
               style={{background:"linear-gradient(145deg,"+top+","+bottom+"77)"}}>
               <small style={{color}}>{nation}</small>
               <strong>{label}</strong>
-              <span>{city}</span>
+              <span>{city}</span><span>{climates[i]}</span>
             </Link>
           ))}
         </nav>
       </dialog>
       <style>{`
+        body:has(.voyage){--orbit-ink:${space?"#e1d4ff":accent}}
+        body:has(.voyage) #main-content :is(.page-banner,[aria-label="Department Hero Poster"]) h1{color:#fff!important;text-shadow:0 2px 14px #05091b!important;--heading-colors:linear-gradient(105deg,#fff,var(--orbit-ink))!important}
+        body:has(.voyage) #main-content [aria-label="Department Hero Poster"] h1>span[aria-hidden]{color:var(--orbit-ink)!important;text-shadow:0 4px 0 #101a38,0 0 24px #050924!important}
+        body:has(.voyage) #main-content [aria-label="Department Hero Poster"] :is(h1>span:last-child,p){background:#080f29ee!important;color:#fff!important;border-color:var(--orbit-ink)!important}
+        body:has(.voyage) #main-content .page-banner :is(p,a,li){color:#fff!important}
+        body:has(.voyage) #main-content .page-banner .text-gold,.voyage-title small,.voyage-tools button[aria-pressed]{color:var(--orbit-ink)!important}
+        body:has(.voyage) #main-content .page-banner [data-motion-piece]{--heading-colors:linear-gradient(105deg,#fff,var(--orbit-ink))!important}
+        .voyage-tools button[aria-pressed]{border-inline:1px solid #ffffff38}
+        .voyage-title :is(strong,small,span){background:#060d25d9;padding:4px 16px}
+        .voyage-tools button:focus-visible,.voyage-map a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+        @media(max-width:480px){.voyage .voyage-tools{right:6px;max-width:96vw}.voyage .voyage-tools button{padding:0 9px;font-size:12px}}
         .voyage-sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;background:#0b132c}
         body:has(.voyage) #main-content{position:relative;z-index:1;background:transparent}
         body:has(.voyage)>footer{position:relative;z-index:2}
         body:has(.voyage) #main-content>div:has(>section){background:transparent}
         body:has(.voyage) #main-content>div:has(>[aria-label="Department Hero Poster"])>div:first-child{visibility:hidden}
-        body:has(.voyage) #main-content .page-banner{background:linear-gradient(95deg,#04091ddb,transparent 110%);min-height:65svh}
-        body:has(.voyage) #main-content [aria-label="Department Hero Poster"]{background:linear-gradient(100deg,#fff9edb8,transparent 68%)}
+        body:has(.voyage) #main-content .page-banner{background:linear-gradient(95deg,#04091df7,#060c28c9 55%,#04091d55);min-height:65svh}
+        body:has(.voyage) #main-content [aria-label="Department Hero Poster"]{background:linear-gradient(100deg,#04091ddd,#050c2644 72%)}
         body:has(.voyage) #main-content>div>section:not(.page-banner,[aria-label="Department Hero Poster"]){
           margin-block:clamp(26px,6vh,74px);width:96%;margin-inline:auto;border-radius:22px;
           box-shadow:0 20px 46px #01092255;
