@@ -1,3 +1,4 @@
+import { WorldJourney } from "@/components/common/WorldJourney";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
@@ -124,6 +125,7 @@ export default async function RootLayout({
         {/* Schema.org EducationalOrganization structured data */}
         <DepartmentJsonLd />
 
+        <WorldJourney />
         <ScrollProgress />
         <Navbar />
         <main id="main-content" className="site-content flex-1 w-full focus:outline-hidden">
