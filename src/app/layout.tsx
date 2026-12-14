@@ -104,6 +104,18 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col text-text font-body antialiased selection:bg-gold/30 selection:text-ink">
+        {/* Map the logo's dark ink to opaque green and its white matte to transparent. */}
+        <svg aria-hidden="true" width="0" height="0" className="absolute pointer-events-none">
+          <defs>
+            <filter id="aesthetic-ink" colorInterpolationFilters="sRGB">
+              <feColorMatrix type="matrix" values="
+                0 0 0 0 0
+                0 0 0 0 0.135
+                0 0 0 0 0.035
+                -1.65 0 0 0 1.08" />
+            </filter>
+          </defs>
+        </svg>
         <MotionInitializer />
         <noscript>
           <style>{`.motion-pending,[data-motion-state="pending"],[data-motion-state="animating"]{opacity:1!important;transform:none!important;filter:none!important}`}</style>

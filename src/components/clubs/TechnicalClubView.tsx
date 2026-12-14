@@ -66,7 +66,7 @@ export function TechnicalClubView({ club }: TechnicalClubViewProps) {
                 alt={`${club.name} Official Logo`}
                 width={280}
                 height={90}
-                className={club.slug === "aesthetic-ai-club" ? "object-contain mix-blend-multiply" : "object-contain"}
+                className="object-contain" style={club.slug === "aesthetic-ai-club" ? { filter: "url(#aesthetic-ink)" } : undefined}
                 priority
               />
               <div className="absolute -bottom-3 px-3 py-1 bg-deep-navy text-gold text-[10px] font-mono uppercase tracking-widest rounded-[2px] border border-gold/40">

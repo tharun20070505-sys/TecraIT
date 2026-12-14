@@ -81,13 +81,13 @@ export default async function ClubsOverviewPage() {
 
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
-                    <div className={`relative rounded-[3px] p-2 flex items-center justify-center ${club.slug === "technexus" ? "w-28 h-12" : club.slug === "aesthetic-ai-club" ? "w-20 h-14" : "w-14 h-14 bg-mist border border-sand/30"}`}>
+                    <div className={`relative rounded-[3px] p-2 flex items-center justify-center ${club.slug === "technexus" ? "w-28 h-12" : club.slug === "aesthetic-ai-club" ? "w-20 h-16 shrink-0" : "w-14 h-14 bg-mist border border-sand/30"}`}>
                       <Image
                         src={club.logoUrl}
                         alt={`${club.name} logo`}
-                        width={club.slug === "technexus" ? 96 : 40}
-                        height={40}
-                        className={club.slug === "aesthetic-ai-club" ? "object-contain mix-blend-multiply" : "object-contain"}
+                        width={club.slug === "technexus" ? 96 : club.slug === "aesthetic-ai-club" ? 60 : 40}
+                        height={club.slug === "aesthetic-ai-club" ? 45 : 40}
+                        className="object-contain" style={club.slug === "aesthetic-ai-club" ? { filter: "url(#aesthetic-ink)" } : undefined}
                       />
                     </div>
                     <StatusChip label="Technical" color="emerald" size="sm" />
@@ -158,13 +158,13 @@ export default async function ClubsOverviewPage() {
 
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
-                    <div className={`relative rounded-[3px] p-2 flex items-center justify-center ${club.slug === "technexus" ? "w-28 h-12" : club.slug === "aesthetic-ai-club" ? "w-20 h-14" : "w-14 h-14 bg-mist border border-sand/30"}`}>
+                    <div className={`relative rounded-[3px] p-2 flex items-center justify-center ${club.slug === "technexus" ? "w-28 h-12" : club.slug === "aesthetic-ai-club" ? "w-20 h-16 shrink-0" : "w-14 h-14 bg-mist border border-sand/30"}`}>
                       <Image
                         src={club.logoUrl}
                         alt={`${club.name} logo`}
-                        width={club.slug === "technexus" ? 96 : 40}
-                        height={40}
-                        className={club.slug === "aesthetic-ai-club" ? "object-contain mix-blend-multiply" : "object-contain"}
+                        width={club.slug === "technexus" ? 96 : club.slug === "aesthetic-ai-club" ? 60 : 40}
+                        height={club.slug === "aesthetic-ai-club" ? 45 : 40}
+                        className="object-contain" style={club.slug === "aesthetic-ai-club" ? { filter: "url(#aesthetic-ink)" } : undefined}
                       />
                     </div>
                     <StatusChip label="Creative" color="teal" size="sm" />

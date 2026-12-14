@@ -83,7 +83,7 @@ export function LogoReel({
                   alt={`${item.name} emblem`}
                   fill
                   sizes={item.transparent ? "200px" : "120px"}
-                  className={theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp") ? "object-contain mix-blend-multiply" : "object-contain"}
+                  className="object-contain" style={theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp") ? { filter: "url(#aesthetic-ink)" } : undefined}
                 />
               </div>
               <div className="flex flex-col">
@@ -251,7 +251,7 @@ export function LogoReel({
                     alt={`${item.name} emblem`}
                     fill
                     sizes={item.transparent ? "200px" : "120px"}
-                    className={theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp") ? "object-contain mix-blend-multiply" : "object-contain"}
+                    className="object-contain" style={theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp") ? { filter: "url(#aesthetic-ink)" } : undefined}
                   />
                 </div>
                 <div className="flex flex-col">
