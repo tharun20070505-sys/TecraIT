@@ -127,3 +127,15 @@
     max-height:80px;
   }
 }
+
+/* Moderate logo width with the existing compact height. */
+.tecra-head .tecra-brand .tecra-college-lockup {
+  width:88%;
+  justify-self:center;
+}
+@media(max-width:840px) {
+  .tecra-head .tecra-brand .tecra-college-lockup {
+    width:84%;
+    max-width:480px;
+  }
+}
