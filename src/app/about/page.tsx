@@ -178,7 +178,7 @@ export default function AboutPage() {
               </span>
             </div>
 
-            <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-sand">
+            <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-sand">
               {programOverview.details.map((item, idx) => {
                 const isMissing =
                   item.value.includes("Content") ||

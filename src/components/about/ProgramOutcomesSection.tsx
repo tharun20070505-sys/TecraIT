@@ -219,7 +219,7 @@ export function ProgramOutcomesSection({
             </span>
           </div>
 
-          <Stagger className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <Stagger className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {psos.map((pso, idx) => (
               <div
                 key={pso.id || idx}
