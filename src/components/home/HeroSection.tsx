@@ -1,3 +1,4 @@
+import { RobotGuide } from "@/components/common/RobotGuide";
 import { CardMotion } from "@/components/common/CardMotion";
 import Image from "next/image";
 import { CampusRobots } from "@/components/common/CampusRobots";
@@ -18,7 +19,7 @@ export function HeroSection({ lineOne, lineTwo }: { lineOne?: string; lineTwo?: 
           <a href="#curriculum-lab" className="mt-7 inline-flex rounded-full px-6 py-3 font-bold" style={{background:"#b7f6de",color:"#052d34"}}>Explore AI projects and curricula ↓</a>
           <CardMotion />
         </div>
-        <CampusRobots />
+        <RobotGuide title="Home"><CampusRobots /></RobotGuide>
       </div>
     </section>
   );

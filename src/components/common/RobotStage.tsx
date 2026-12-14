@@ -1,5 +1,6 @@
 "use client";
 
+import { useRobotSpeaking } from "./RobotGuide";
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { CampusRobots } from "./CampusRobots";
@@ -17,10 +18,12 @@ attribute vec3 pos, normal, color;
 attribute float glow;
 uniform vec3 offset;
 uniform vec4 pose;
+uniform float talking;
 varying vec3 tint;
 mat2 turn(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
 void main(){
   vec3 p=pos, n=normal;
+  if(glow>1.5) p.y-=talking*max(0.,1.-abs(p.x)*5.);
   p.xy=turn(pose.z)*p.xy;
   n.xy=turn(pose.z)*n.xy;
   p.xz=turn(pose.y)*p.xz;
@@ -37,7 +40,7 @@ void main(){
   float lambert=max(dot(n,light),0.0);
   float spec=pow(max(dot(n,normalize(light+vec3(0.,0.,1.))),0.),32.);
   float rim=pow(1.-clamp(n.z,0.,1.),3.);
-  tint=mix(color*(vec3(.38,.47,.56)+.72*lambert)+spec*.43+rim*vec3(.1,.2,.25),color,glow);
+  tint=mix(color*(vec3(.38,.47,.56)+.72*lambert)+spec*.43+rim*vec3(.1,.2,.25),color,min(glow,1.));
 }`;
 const fragment = `
 precision mediump float;
@@ -91,7 +94,7 @@ function model(role: Role) {
       box([.69,.28,.79],[.22,.1,.08],.04,led,1);
     }else{
       for(const side of [-1,1])box([side*.41,.06,.793],[.17,.32,.07],.035,led,1);
-      for(let i=-4;i<=4;i++)orb(.046*i,-.245+i*i*.004,.79,.029,led,1);
+      for(let i=-4;i<=4;i++)orb(.046*i,-.245+i*i*.004,.79,.029,led,2);
     }
     if(role==="faculty"||role==="alumni"){
       box([0,.69,0],[1.58,.3,1.12],.12,ink);
@@ -172,11 +175,13 @@ function setup(gl:WebGLRenderingContext,role:Role){
     gl.vertexAttribPointer(loc,i===3?1:3,gl.FLOAT,false,40,i*12);
   });
   const pose=gl.getUniformLocation(program,"pose");
+  const talking=gl.getUniformLocation(program,"talking");
   const offset=gl.getUniformLocation(program,"offset");
   gl.enable(gl.DEPTH_TEST);
   gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight);
   return {
-    draw(t:number,turn:number){
+    draw(t:number,turn:number,speaking=false){
+      gl.uniform1f(talking,speaking ? .064+.04*Math.sin(25*t)+.021*Math.cos(39*t) : 0);
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
       const beat=role==="events"?Math.sin(t*4):0;
       for(const {joint,origin,first,count} of parts){
@@ -187,7 +192,7 @@ function setup(gl:WebGLRenderingContext,role:Role){
         const angle=head ? .075*Math.sin(t*1.5)+beat*.09:
           joint==="left"?-.39+.12*Math.sin(t*2):
           joint==="right"?(wave?1.9+.38*Math.sin(t*3):.44+.13*Math.cos(t*2)):0;
-        const bounce=bar ? .055*Math.sin(5*t+Number(joint[3])):0;
+        const bounce=bar ? (speaking ? .12 : .055)*Math.sin((speaking?20:5)*t+Number(joint[3])):0;
         gl.uniform3f(offset,x,y+bounce,z);
         gl.uniform4f(pose,.26+turn+.25*Math.sin(t*.73),head ? .19*Math.cos(t):0,angle,.09*Math.sin(t*1.65)+beat*.05);
         gl.drawArrays(gl.TRIANGLES,first,count);
@@ -198,6 +203,9 @@ function setup(gl:WebGLRenderingContext,role:Role){
 }
 
 export function RobotStage({role}:{role:Role}){
+  const speaking=useRobotSpeaking();
+  const voice=useRef(false);
+  useEffect(()=>{voice.current=speaking;},[speaking]);
   const canvas=useRef<HTMLCanvasElement>(null);
   const [fallback,setFallback]=useState(false);
   const [paused,setPaused]=useState(false);
@@ -215,13 +223,13 @@ export function RobotStage({role}:{role:Role}){
       if(now-previous>=33){
         t+=Math.min(60,now-previous)/1000;previous=now;
         turn+=(target-turn)*.12;
-        rig.draw(t,turn);
+        rig.draw(t,turn,voice.current);
       }
       frame=requestAnimationFrame(tick);
     };
     const sync=()=>{
       cancelAnimationFrame(frame);
-      rig.draw(t,turn);
+      rig.draw(t,turn,voice.current);
       if(visible&&!manual.current&&!document.hidden&&!motion.matches)frame=requestAnimationFrame(tick);
     };
     refresh.current=sync;

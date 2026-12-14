@@ -1,3 +1,4 @@
+import { RobotGuide } from "./RobotGuide";
 import { CardMotion } from "./CardMotion";
 import { CampusRobots } from "./CampusRobots";
 import { RobotStage } from "./RobotStage";
@@ -88,7 +89,9 @@ export function PageBanner({
           )}
           <CardMotion />
         </div>
-        {robot ? <CampusRobots scene={robot} /> : role ? <RobotStage role={role} /> : <CampusRobots scene="club" />}
+        <RobotGuide title={title} key={title}>
+          {robot ? <CampusRobots scene={robot} /> : role ? <RobotStage role={role} /> : <CampusRobots scene="club" />}
+        </RobotGuide>
       </div>
     </section>
   );

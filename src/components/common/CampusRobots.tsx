@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
+import { useRobotSpeaking } from "./RobotGuide";
 import { Pause, Play } from "lucide-react";
 
 type Scene = "campus" | "department" | "club";
 
 export function CampusRobots({ scene = "campus" }: { scene?: Scene }) {
+  const speaking=useRobotSpeaking();
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const svg = useRef<SVGSVGElement>(null);
   const [paused, setPaused] = useState(false);
@@ -128,7 +130,9 @@ export function CampusRobots({ scene = "campus" }: { scene?: Scene }) {
                 <animate attributeName="height" values="32;32;3;32;32" keyTimes="0;.46;.49;.52;1" dur="4.1s" repeatCount="indefinite"/>
                 <animate attributeName="y" values="145;145;160;145;145" keyTimes="0;.46;.49;.52;1" dur="4.1s" repeatCount="indefinite"/>
               </rect>)}
-              <path d="M257 186q14 14 29 0" stroke={accent} strokeWidth="5" strokeLinecap="round" fill="none"/>
+              {speaking ? <ellipse cx="271" cy="191" rx="13" ry="5" fill={accent}>
+                <animate attributeName="ry" values="3;9;4;7;2;8;3" dur=".72s" repeatCount="indefinite"/>
+              </ellipse> : <path d="M257 186q14 14 29 0" stroke={accent} strokeWidth="5" strokeLinecap="round" fill="none"/>}
             </g>
           </g>
         </g>
