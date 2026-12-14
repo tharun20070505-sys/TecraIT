@@ -3,53 +3,8 @@
   isolation: isolate;
   overflow-x: clip;
 }
-
-
-
-.home > section {
-  background: transparent;
+@media screen {
+  .home > section:not(:first-of-type) {background-color: #233448;}
+  .home > section:nth-of-type(even) {background-color: #293e52;}
+  .home section[aria-labelledby="why-it-heading"] {background-color:#203346;}
 }
-
-.home > section:not(:first-of-type) {
-  background-color: #f7fbfc;
-}
-
-.home section[aria-labelledby="why-it-heading"] header :is(h2, span, p) {
-  color: #0c334b;
-}
-
-.home {
-  --color-text: #102a40;
-  --color-text-muted: #193e50;
-}
-
-.home :global(.text-text) {
-  color: #102a40;
-}
-
-.home :global(.text-text-muted) {
-  color: #193e50;
-}
-
-/* Academic content runs from the Why IT section through the campus reel. */
-.home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
-  :where(h2, h3, h4, p, span, div, li, dt, dd, strong, small, time, a, button, figcaption) {
-  color: #102e42;
-}
-
-/* Give dark text a light surface on panels, badges and controls. */
-.home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
-  :where([class*="bg-midnight"], [class*="bg-deep-navy"], [class*="bg-[#0B132B]"],
-    [class*="bg-teal-deep"], [class*="bg-burgundy-deep"], a[class*="bg-"],
-    button[class*="bg-"], [class*="bg-"][class*="text-white"]) {
-  background: #e7f4f9;
-  border-color: #c9dfe8;
-}
-
-.home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
-  :where(a, button):hover {
-  color: #005b6a;
-  text-decoration: underline;
-}
-
-.home > section:nth-of-type(even):not(:first-of-type) { background-color: #ebf5fa; }

@@ -47,7 +47,7 @@ export function CurriculumLab(){
   const [answer,respond]=useState<number|null>(null);
   const item=examples[selected];
   return (
-    <section id="curriculum-lab" aria-labelledby="lab-title" className="px-5 py-14 md:px-12" style={{background:"#e8f6fa",color:"#112f43"}}>
+    <section id="curriculum-lab" aria-labelledby="lab-title" className="px-5 py-14 md:px-12">
       <div className="mx-auto max-w-6xl">
         <p className="text-xs font-bold tracking-[.2em] uppercase">Global perspectives · B.Tech IT</p>
         <h2 id="lab-title" className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">AI-integrated learning and international curricula</h2>
@@ -55,11 +55,11 @@ export function CurriculumLab(){
         <div role="group" aria-label="Choose a curriculum example" className="flex flex-wrap gap-2">
           {examples.map((entry,i)=><button type="button" key={entry.country} aria-pressed={selected===i}
             onClick={()=>{select(i);respond(null);}}
-            className="rounded-full border border-[#00576b] px-5 py-3 font-semibold"
-            style={{background:selected===i?"#005a67":"transparent",color:selected===i?"white":"#005a67"}}>{entry.country}</button>)}
+            className="rounded-full border border-[#7393a5] px-5 py-3 font-semibold"
+            style={{background:selected===i?"#9ce4d8":"transparent",color:selected===i?"#172e40":"#edf6fc"}}>{entry.country}</button>)}
         </div>
         <div className="mt-6 grid overflow-hidden rounded-3xl bg-white shadow-sm lg:grid-cols-[35%_1fr]">
-          <div className="flex flex-col justify-center gap-4 p-6 md:p-9" style={{background:"linear-gradient(145deg,#052339,#004c57)",color:"white"}}>
+          <div className="flex flex-col justify-center gap-4 p-6 md:p-9" style={{background:"linear-gradient(145deg,#203449,#255461)",color:"white"}}>
             <BannerArt shape={item.art}/>
             <p className="text-sm font-medium" style={{color:"#ffcaa6"}}>{item.university}</p>
             <h3 className="text-3xl font-bold" style={{color:"white"}}>{item.topic}</h3>
@@ -69,11 +69,11 @@ export function CurriculumLab(){
             <p>{item.overview}</p>
             <h4 className="font-bold">Try this project</h4>
             <p>{item.project}</p>
-            <fieldset className="border-t border-slate-200 pt-3">
+            <fieldset className="border-t border-slate-500 pt-3">
               <legend className="font-semibold">{item.question}</legend>
               {item.choices.map((choice,i)=><button type="button" key={choice} aria-pressed={answer===i}
                 className="mb-2 block w-full rounded-xl border px-4 py-3 text-left"
-                style={{borderColor:answer===i?"#006566":"#c7dce2",background:answer===i?"#def6f2":"white"}}
+                style={{borderColor:answer===i?"#94e1d5":"#688096",background:answer===i?"#26545a":"#293d51"}}
                 onClick={()=>respond(i)}>{choice}</button>)}
             </fieldset>
             <p role="status" className="min-h-20 text-sm">{answer!==null && <><b>{answer===item.correct?"Correct. ":"Try again. "}</b>{item.explanation}</>}</p>

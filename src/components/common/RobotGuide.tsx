@@ -138,15 +138,15 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
   return (
     <div className="mx-auto flex w-full min-w-0 flex-col items-center md:max-w-[320px] md:shrink-0 lg:max-w-[390px]">
       <Speaking.Provider value={talking}>{children}</Speaking.Provider>
-      <div className="relative mt-2 w-full max-w-[390px] rounded-2xl border border-[#86dedb]/40 px-4 py-3 shadow-lg" style={{background:"#072d41f7",color:"#fff"}}>
-        <span aria-hidden="true" className="absolute -top-2 left-1/2 size-4 rotate-45 border-l border-t border-[#86dedb]/40 bg-[#072d41]" />
+      <div className="relative mt-2 w-full max-w-[390px] rounded-2xl border border-[#86dedb]/40 px-4 py-3 shadow-lg" style={{background:"#243b50f7",color:"#fff"}}>
+        <span aria-hidden="true" className="absolute -top-2 left-1/2 size-4 rotate-45 border-l border-t border-[#86dedb]/40 bg-[#243b50]" />
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest" style={{color:"#ffcaa0"}}>
           <span aria-hidden="true" className={"size-2 rounded-full bg-current "+(talking?"motion-safe:animate-pulse":"")}/>
           TECRA guide
         </div>
         <p className="my-2 text-sm leading-relaxed" style={{color:"#f7fcff"}}>{line}</p>
         {supported && <div data-guide-controls="" className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#ffc399] px-4 text-sm font-bold" style={{color:"#082a40"}}>
+          <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#a1e9dc] px-4 text-sm font-bold" style={{color:"#082a40"}}>
             {enabled?<VolumeX size={16}/>:<Volume2 size={16}/>}
             {enabled?"Mute guide":"Enable voice"}
           </button>

@@ -33,11 +33,11 @@ export function SectionHeading({
     emerald: "text-emerald-text",
     gold: "text-gold-text",
     teal: "text-teal-text",
-    indigo: "text-[#1E1B4B]",
-    midnight: "text-[#0C1535]",
-    "status-success": "text-[#3B6D11]",
-    "status-warning": "text-[#854F0B]",
-    "status-error": "text-[#A32D2D]",
+    indigo: "text-teal-text",
+    midnight: "text-teal-text",
+    "status-success": "text-teal-text",
+    "status-warning": "text-teal-text",
+    "status-error": "text-teal-text",
     "status-info": "text-blue-text",
   };
   const ruleColors: Record<ChipColor, string> = {

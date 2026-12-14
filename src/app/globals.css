@@ -515,11 +515,11 @@ small,
 }
 
 .site-content section:not(.admin-content *, .text-white, .bg-ink, .bg-midnight, .bg-deep-navy) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #094b70, #006260 55%, #9c3920);
+  --heading-colors: linear-gradient(100deg, #f3f8fb, #b3eee4 70%, #9cdcd5);
 }
 
 .site-content section:is(.text-white, .bg-ink, .bg-midnight, .bg-deep-navy):not(.admin-content *) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #f0f7ff, #98f3e4 55%, #ffc39d);
+  --heading-colors: linear-gradient(100deg, #fff, #c4f6ef 75%, #a2e6dc);
 }
 
 @media (forced-colors: none) {
@@ -531,7 +531,7 @@ small,
 }
 
 .site-content .page-banner {
-  background-image: linear-gradient(100deg, #051e30f2, #075360c9), var(--lab-image);
+  background-image: linear-gradient(100deg, #1c3045f2, #25495bd6), var(--lab-image);
   background-position: center;
   background-size: cover;
 }
@@ -615,20 +615,54 @@ html { font-size: 96%; }
   .site-content :is([data-robot-grid="true"] > div,.robot-tile)::after { display:none; }
 }
 
-/* Department palette for the public card grids. */
-.site-content :is(.robot-tile, [data-robot-grid="true"] > div) > :is(div,article,a).bg-white {
-  background: linear-gradient(145deg, #fff 58%, #effafa);
-  border-color: #d4e4ea;
-  box-shadow: 0 7px 22px rgb(9 53 77 / 7%);
+
+/* Slate surfaces for public pages only. */
+@media screen {
+  .site-content:not(:has(.admin-content)) {
+    color-scheme: dark;
+    --color-ivory: #233448;
+    --color-mist: #2d4156;
+    --color-placeholder: #40566b;
+    --color-text: #f2f6fa;
+    --color-text-muted: #c6d4e0;
+    --color-ink: #1d2e40;
+    --color-midnight: #1e3248;
+    --color-deep-navy: #28445c;
+    --color-sky-wash: #293e54;
+    --color-mint-wash: #263e4c;
+    --color-teal-wash: #253c4e;
+    --color-rose-wash: #29394e;
+    --color-amber-wash: #2b3b4f;
+    --color-blue-text: #a5d7ff;
+    --color-teal-text: #8ce4d9;
+    --color-emerald-text: #94ebc4;
+    --color-burgundy-text: #ffc2ac;
+    --color-gold-text: #ffce8b;
+    --color-gold: #ffd28f;
+    background:var(--color-ivory);
+    color:var(--color-text);
+  }
+  .site-content:not(:has(.admin-content)) .bg-white {background-color:#31465b}
+  .site-content:not(:has(.admin-content)) section.bg-white {background-color:#26394d}
+  .site-content:not(:has(.admin-content)) :is(.border-sand,.border-black) {border-color:#4e667b}
+  .site-content:not(:has(.admin-content)) :is(.text-black,.text-midnight,.text-deep-navy,.text-indigo-deep,.text-ink):not(.bg-gold) {color:var(--color-text)}
+  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#92e6dd}
+  .site-content:not(:has(.admin-content)) :is(.text-burgundy,.text-burgundy-deep,.text-coral) {color:#ffc1ab}
+  .site-content:not(:has(.admin-content)) :is(.bg-gold,.bg-amber-100) {color:#192d40}
+  .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div) > :is(div,article,a).bg-white {
+    background:linear-gradient(145deg,#354b60,#2d4155);
+    border:1px solid #4e667b;
+    border-radius:16px;
+    box-shadow:0 6px 18px rgb(8 24 40 / 14%);
+  }
+  .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div):is(:hover,:focus-within) > .bg-white {border-color:#80cfc5}
+  .site-content:not(:has(.admin-content)) :is(input:not([type="checkbox"],[type="radio"],[type="submit"]),textarea,select) {
+    background:#213449;
+    color:#f2f6fa;
+    border-color:#71899e;
+  }
+  .site-content:not(:has(.admin-content)) :is(input,textarea)::placeholder {color:#b6cbd8;opacity:1}
+  .site-content:not(:has(.admin-content)) :focus-visible {outline-color:#94e6d9}
+  .site-content:not(:has(.admin-content)) ::selection {background:#a6eee2;color:#162e40}
+  body > footer {--color-ink:#192c3e;--color-midnight:#20374b;--color-deep-navy:#284557}
 }
-.site-content [data-robot-grid="true"] > div:nth-child(3n + 2) > .bg-white {
-  background: linear-gradient(145deg, #fff 58%, #fff1e8);
-}
-.site-content [data-robot-grid="true"] > div:nth-child(3n) > .bg-white {
-  background: linear-gradient(145deg, #fff 58%, #edf6ff);
-}
-.site-content :is(.robot-tile,[data-robot-grid="true"] > div):is(:hover,:focus-within) > .bg-white {
-  border-color: #318692;
-  box-shadow: 0 12px 30px rgb(5 78 94 / 14%);
-}
-.site-content ::selection { background: #ffcfac; color: #052a40; }
