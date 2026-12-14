@@ -47,7 +47,7 @@ export const clubsData: Club[] = [
     slug: "aesthetic-ai-club",
     name: "Aesthetic AI Club",
     type: "technical",
-    logoUrl: "/images/clubs/aesthetic-ai-logo.png",
+    logoUrl: "/images/clubs/aesthetic-ai-logo.webp",
     shortDescription: "Exploring the intersection of modern machine learning, generative intelligence, neural aesthetics, and computer vision.",
     about: "The Aesthetic AI Club explores foundational and frontier artificial intelligence models, computer vision architectures, and generative machine intelligence.",
     vision: "To demystify modern artificial intelligence through rigorous practical experimentation, creative compute, and applied model building.",

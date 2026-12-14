@@ -166,7 +166,14 @@ export async function getGalleryItems(): Promise<GalleryItem[]> {
   return galleryItems;
 }
 
+const aestheticLogo = clubsData.find((club) => club.slug === "aesthetic-ai-club")?.logoUrl;
 const techNexusLogo = clubsData.find((club) => club.slug === "technexus")?.logoUrl;
+
+function clubLogo(slug: string, fallback: string) {
+  if (slug === "aesthetic-ai-club") return aestheticLogo ?? fallback;
+  if (slug === "technexus") return techNexusLogo ?? fallback;
+  return fallback;
+}
 
 /**
  * Fetch Clubs from MongoDB with resilient fallback.
@@ -182,7 +189,7 @@ export async function getClubs(): Promise<ClubType[]> {
           slug: doc.slug,
           name: doc.name,
           type: doc.type,
-          logoUrl: doc.slug === "technexus" ? techNexusLogo ?? doc.logoUrl : doc.logoUrl,
+          logoUrl: clubLogo(doc.slug, doc.logoUrl),
           shortDescription: doc.shortDescription,
           about: doc.about,
           vision: doc.vision,
@@ -251,7 +258,7 @@ export async function getClubBySlug(slug: string): Promise<ClubType | null> {
           slug: base.slug,
           name: base.name,
           type: base.type,
-          logoUrl: base.slug === "technexus" ? techNexusLogo ?? base.logoUrl : base.logoUrl,
+          logoUrl: clubLogo(base.slug, base.logoUrl),
           shortDescription: base.shortDescription,
           about: base.about,
           vision: base.vision,
@@ -486,7 +493,7 @@ export async function getLogoReelData(): Promise<{
           items: validItems.map((i) => ({
             id: String(i._id),
             name: i.label,
-            logoUrl: i.logoUrl,
+            logoUrl: i.href === "/clubs/aesthetic-ai-club" || /aesthetic-ai-logo\.png$/i.test(i.logoUrl) ? aestheticLogo ?? i.logoUrl : i.logoUrl,
             logoDarkUrl: i.logoDarkUrl || "",
             href: i.href || "",
           })),
