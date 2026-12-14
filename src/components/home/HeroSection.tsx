@@ -1,69 +1,26 @@
-"use client";
+import { RobotGuide } from "@/components/common/RobotGuide";
+import { CardMotion } from "@/components/common/CardMotion";
+import Image from "next/image";
+import { CampusRobots } from "@/components/common/CampusRobots";
 
-import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
-import { HeroTitleFade } from "./HeroTitleFade";
-
-interface HeroSectionProps {
-  lineOne?: string;
-  lineTwo?: string;
-  secondsPerText?: number;
-}
-
-export function HeroSection({
-  lineOne = "TECRA",
-  lineTwo = "Department of Information Technology",
-  secondsPerText = 3,
-}: HeroSectionProps) {
-  const posterRef = useRef<HTMLElement>(null);
-  const [manualPaused, setManualPaused] = useState(false);
-  const [tabHidden, setTabHidden] = useState(false);
-  const [posterVisible, setPosterVisible] = useState(true);
-  const paused = manualPaused || tabHidden || !posterVisible;
-
-  useEffect(() => {
-    const poster = posterRef.current;
-    if (!poster) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setPosterVisible(Boolean(entry?.isIntersecting)),
-      { threshold: 0.01 }
-    );
-    observer.observe(poster);
-
-    const onVisibilityChange = () => setTabHidden(document.hidden);
-    onVisibilityChange();
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-    };
-  }, []);
-
+export function HeroSection({ lineOne, lineTwo }: { lineOne?: string; lineTwo?: string }) {
   return (
-    <section
-      ref={posterRef}
-      className="relative w-full min-h-svh flex items-center text-black overflow-hidden border-b border-sand/20"
-      aria-label="Department Hero Poster"
-    >
-      <div className="relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto flex flex-col items-start justify-center gap-5 pt-64 lg:pt-40 pb-24">
-        <HeroTitleFade
-          paused={paused}
-          lineOne={lineOne}
-          lineTwo={lineTwo}
-          secondsPerText={secondsPerText}
-        />
-        <p className="max-w-xl border-l-4 border-black bg-white/90 px-4 py-2 font-serif text-lg font-semibold italic sm:text-2xl">“Bring TECRA the question you kept thinking about after class.”</p>
+    <section className="relative isolate overflow-hidden" aria-label="Department Hero Poster">
+      <Image src="/images/home-campus-day.webp" alt="" fill preload sizes="100vw" quality={80} className="object-cover object-center" />
+      <div aria-hidden="true" className="absolute inset-0" style={{background:"linear-gradient(105deg,rgba(3,27,45,.94),rgba(5,52,69,.78) 60%,rgba(0,76,82,.48))"}} />
+      <div className="relative mx-auto grid min-h-[65svh] max-w-[1400px] items-center gap-6 px-6 py-12 md:grid-cols-[minmax(0,1fr)_36%] md:px-12 lg:py-16" style={{color:"white"}}>
+        <div>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[.18em]" style={{color:"#ffd0b0"}}>AI-integrated learning · B.Tech IT</p>
+          <h1 className="font-heading" style={{color:"white"}}>
+            <span className="block text-[clamp(3rem,9vw,8rem)] font-extrabold leading-none tracking-[-.055em]">{lineOne || "TECRA"}</span>
+            <span className="mt-4 block text-2xl font-semibold md:text-4xl">{lineTwo || "Department of Information Technology"}</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed">Build an AI-powered campus help desk, test its answers with a faculty mentor and explore computing courses from around the world.</p>
+          <a href="#curriculum-lab" className="mt-7 inline-flex rounded-full px-6 py-3 font-bold" style={{background:"#ffc399",color:"#082a40"}}>Explore AI projects and curricula ↓</a>
+          <CardMotion />
+        </div>
+        <RobotGuide title="Home"><CampusRobots /></RobotGuide>
       </div>
-
-      <button
-        type="button"
-        onClick={() => setManualPaused((current) => !current)}
-        aria-label={manualPaused ? "Play hero animation" : "Pause hero animation"}
-        aria-pressed={manualPaused}
-        className="absolute bottom-6 left-[clamp(20px,3.5vw,64px)] z-20 flex h-11 w-11 items-center justify-center rounded-full border border-sand/40 bg-midnight/85 text-gold backdrop-blur-xs transition-colors motion-reduce:hidden hover:bg-deep-navy hover:text-white focus-visible:outline-2 focus-visible:outline-gold focus-visible:outline-offset-2"
-      >
-        {manualPaused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
-      </button>
     </section>
   );
 }

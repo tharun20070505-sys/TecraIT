@@ -38,7 +38,7 @@ export default function ContactPage() {
             </div>
 
             {/* Headquarters Details Column (5 cols) */}
-            <div className="lg:col-span-5">
+            <div className="robot-tile lg:col-span-5">
               <HeadquartersSection />
             </div>
           </div>

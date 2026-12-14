@@ -76,7 +76,7 @@ export default function CampusLifePage() {
 
                   {/* Image Visual (6 cols) */}
                   <div
-                    className={`lg:col-span-6 ${
+                    className={`robot-tile lg:col-span-6 ${
                       isReversed ? "lg:order-1" : "lg:order-2"
                     }`}
                   >

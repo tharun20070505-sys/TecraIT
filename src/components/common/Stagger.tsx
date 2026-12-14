@@ -103,6 +103,7 @@ export function Stagger({
   });
   const props = {
     className,
+    "data-robot-grid": as === "div" && kind === "cards" && !directItems && className?.split(" ").includes("grid") && !className.includes("divide-") ? "true" : undefined,
     "data-motion-kind": "group",
     "data-motion-effect": config.effect,
     "data-motion-state": "pending",

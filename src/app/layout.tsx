@@ -85,7 +85,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070B18",
+  themeColor: "#051e30",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -101,7 +101,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${manrope.variable} ${dmSans.variable}`}
+      className={`${manrope.variable} ${dmSans.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-screen flex flex-col text-text font-body antialiased selection:bg-gold/30 selection:text-ink">

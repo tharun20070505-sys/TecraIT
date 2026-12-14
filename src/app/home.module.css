@@ -1,61 +1,40 @@
 .home {
   position: relative;
   isolation: isolate;
-  clip-path: inset(0);
+  overflow-x: clip;
 }
 
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
+
 
 .home > section {
   background: transparent;
 }
 
 .home > section:not(:first-of-type) {
-  background-color: rgb(255 255 255 / 72%);
+  background-color: #f7fbfc;
 }
 
 .home section[aria-labelledby="why-it-heading"] header :is(h2, span, p) {
-  color: black;
+  color: #0c334b;
 }
 
 .home {
-  --color-text: #080808;
-  --color-text-muted: #242424;
+  --color-text: #102a40;
+  --color-text-muted: #193e50;
 }
 
 .home :global(.text-text) {
-  color: #080808;
+  color: #102a40;
 }
 
 .home :global(.text-text-muted) {
-  color: #242424;
-}
-
-.home h1 {
-  color: black;
-  text-shadow: none;
-}
-
-.home h1 > span[aria-hidden] {
-  text-shadow: 1px 1px 0 black;
-}
-
-.home h1 > span:last-child {
-  display: table;
-  padding: 0.08em 0.25em;
-  background: rgb(255 255 255 / 84%);
-  font-weight: 800;
+  color: #193e50;
 }
 
 /* Academic content runs from the Why IT section through the campus reel. */
 .home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
   :where(h2, h3, h4, p, span, div, li, dt, dd, strong, small, time, a, button, figcaption) {
-  color: #101010;
+  color: #102e42;
 }
 
 /* Give dark text a light surface on panels, badges and controls. */
@@ -63,12 +42,14 @@
   :where([class*="bg-midnight"], [class*="bg-deep-navy"], [class*="bg-[#0B132B]"],
     [class*="bg-teal-deep"], [class*="bg-burgundy-deep"], a[class*="bg-"],
     button[class*="bg-"], [class*="bg-"][class*="text-white"]) {
-  background: #f4f3ef;
-  border-color: #c9c8c4;
+  background: #e7f4f9;
+  border-color: #c9dfe8;
 }
 
 .home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
   :where(a, button):hover {
-  color: #000;
+  color: #005b6a;
   text-decoration: underline;
 }
+
+.home > section:nth-of-type(even):not(:first-of-type) { background-color: #ebf5fa; }
