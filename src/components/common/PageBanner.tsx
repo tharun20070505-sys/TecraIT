@@ -1,21 +1,19 @@
 import { CampusRobots } from "./CampusRobots";
-import { BannerArt } from "./BannerArt";
+import { RobotStage } from "./RobotStage";
 import Image from "next/image";
 import { Breadcrumbs, BreadcrumbItem } from "./Breadcrumbs";
 import { Reveal } from "./Reveal";
 import { RevealText } from "./RevealText";
 import { motionTokens } from "@/lib/motion";
 
-const artByTitle: Record<string, string> = {
-  "About Department": "Globe",
-  "Faculty Directory": "Neural network",
-  "Department Gallery": "Frames",
-  "Department and College Events": "Firework",
-  "Student Clubs and Societies": "Neural network",
-  "Career and Placements": "Ascent",
-  "Inquiry Portal and Contact": "Signal",
-  "Alumni Network": "Globe",
-};
+const roles = {
+  "Faculty Directory": "faculty",
+  "Department Gallery": "gallery",
+  "Department and College Events": "events",
+  "Career and Placements": "careers",
+  "Inquiry Portal and Contact": "contact",
+  "Alumni Network": "alumni",
+} as const;
 
 interface PageBannerProps {
   title: string;
@@ -33,7 +31,7 @@ export function PageBanner({
   campusImageSrc,
 }: PageBannerProps) {
   const robot = title === "About Department" ? "department" : title === "Student Clubs and Societies" ? "club" : undefined;
-  const shape = artByTitle[title];
+  const role = Object.prototype.hasOwnProperty.call(roles,title) ? roles[title as keyof typeof roles] : undefined;
   const cleanEyebrow = eyebrow
     ? eyebrow.replace(/[•|/&]/g, " ").replace(/\s+/g, " ").trim()
     : undefined;
@@ -57,7 +55,7 @@ export function PageBanner({
       <div className="brand-spectrum absolute inset-x-0 bottom-0 h-1" aria-hidden="true" />
 
       {/* Full Laptop/Desktop Width Coverage */}
-      <div className={`relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto ${shape ? "flex flex-col items-center gap-5 md:flex-row md:justify-between" : ""}`}>
+      <div className={`relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto ${robot || role ? "flex flex-col items-center gap-5 md:flex-row md:justify-between" : ""}`}>
         <div className="max-w-4xl space-y-3 text-left">
           {/* Breadcrumbs */}
           <Reveal effect="fade" delay={motionTokens.breadcrumbDelay} duration={motionTokens.durationFast} animateOnMount className="mb-2">
@@ -88,7 +86,7 @@ export function PageBanner({
             </Reveal>
           )}
         </div>
-        {robot ? <CampusRobots scene={robot} /> : shape && <BannerArt shape={shape} />}
+        {robot ? <CampusRobots scene={robot} /> : role && <RobotStage role={role} />}
       </div>
     </section>
   );
