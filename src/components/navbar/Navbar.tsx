@@ -99,10 +99,10 @@ function DropdownPanel({
         ...(alignRight ? { right: 0 } : { left: 0 }),
         minWidth: "290px",
         zIndex: 100,
-        background: "#1c1135",
+        background: "#072840",
         border: "1px solid rgba(255,255,255,0.18)",
         borderRadius: "10px",
-        boxShadow: "0 20px 50px rgba(31,16,55,0.97), 0 4px 20px rgba(0,0,0,0.5)",
+        boxShadow: "0 20px 50px rgba(5,33,52,0.42), 0 4px 20px rgba(0,0,0,0.5)",
         overflow: "hidden",
       }}
       onClick={(e) => e.stopPropagation()}
@@ -202,7 +202,7 @@ function DropdownPanel({
                       style={{
                         fontSize: "11px",
                         fontFamily: "var(--font-body)",
-                        color: "rgba(255,255,255,0.60)",
+                        color: "rgba(255,255,255,0.86)",
                         lineHeight: 1.35,
                         marginTop: "2px",
                       }}
@@ -428,7 +428,7 @@ export function Navbar({ clubs = [] }: NavbarProps) {
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-symbol" width={236} height={210} src="/images/logos/college-symbol.webp" alt="Rathinam college logo" />
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-wordmark" width={550} height={203} src="/images/logos/college-wordmark.webp" alt="Rathinam Institute of Technology (Autonomous)" />
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={342} height={210} src="/images/logos/naac-grade-a-plus.png" alt="NAAC A+ accredited" />
-        <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" style={{ filter: "brightness(0.68)" }} width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
+        <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
         <Image loading="eager" fetchPriority="low" unoptimized width={220} height={220} className="tecra-emblem" src="/images/logos/tecra-dragon-phoenix.webp"
           alt="TECRA" />
         <span className="tecra-dept"><strong>TECRA</strong><br />Department of Information Technology</span>

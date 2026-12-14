@@ -114,7 +114,7 @@ export function BannerArt({ shape }: { shape: string }) {
         const k = 4 / (4 - depth * ct - y * st);
         const pulse = .5 + .5 * cos(i % 96 * tau / 96 - 4 * t);
         ctx.globalAlpha = Math.min(1, .18 + (k - .75) * 1.2 + pulse * .35);
-        ctx.fillStyle = pulse > .94 ? "#ffe5c7" : i < 576 ? "#ff9e8d" : "#cfb6ff";
+        ctx.fillStyle = pulse > .94 ? "#ffe5c7" : i < 576 ? "#ff9e8d" : "#91e6fc";
         ctx.beginPath();
         ctx.arc(240 + (x * c + z * s) * 170 * k, 240 + (y * ct - depth * st) * 170 * k, (1.6 + pulse * 1.55) * k, 0, tau);
         ctx.fill();
@@ -181,7 +181,7 @@ export function BannerArt({ shape }: { shape: string }) {
       <canvas ref={canvas} width={480} height={480} tabIndex={0} role="img"
         aria-label={shape + " in 3D. Drag horizontally or use arrow keys to turn."}
         className="block aspect-square w-full touch-pan-y cursor-grab rounded-full active:cursor-grabbing"
-        style={{ background: "radial-gradient(circle, #25123def 0%, #25123dad 50%, transparent 72%)" }} />
+        style={{ background: "radial-gradient(circle, #07273aef 0%, #07273aad 50%, transparent 72%)" }} />
       <button type="button" onClick={() => setPaused(!paused)}
         aria-label={paused ? "Play sculpture animation" : "Pause sculpture animation"}
         className="absolute bottom-0 right-0 grid size-10 place-items-center rounded-full border border-white/30 bg-black/70 text-white motion-reduce:hidden">

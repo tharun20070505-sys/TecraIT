@@ -11,9 +11,9 @@ export function CampusRobots({ scene = "campus" }: { scene?: Scene }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const svg = useRef<SVGSVGElement>(null);
   const [paused, setPaused] = useState(false);
-  const [accent, trim] = scene === "club" ? ["#ffc6f5","#99e6ff"] :
-    scene === "department" ? ["#ffddb0","#bca4ff"] : ["#ffd193","#dfc1ff"];
-  const shell=scene==="campus"?["#c6acff","#9866ec","#552293"]:scene==="club"?["#ffaece","#e969ab","#85236d"]:["#ffcc9c","#fc845e","#9a3856"];
+  const [accent, trim] = scene === "club" ? ["#9fffe8","#99e6ff"] :
+    scene === "department" ? ["#ffddb0","#8feafe"] : ["#ffd193","#93f4f5"];
+  const shell=scene==="campus"?["#91e8ff","#2198cf","#055477"]:scene==="club"?["#8af2de","#12b89b","#00645b"]:["#ffcc9c","#fc845e","#963e1c"];
   const paint = (name: string) => "url(#"+uid+name+")";
 
   useEffect(() => {
@@ -48,13 +48,13 @@ export function CampusRobots({ scene = "campus" }: { scene?: Scene }) {
             <stop stopColor="#fff"/><stop offset=".46" stopColor={shell[0]}/><stop offset=".8" stopColor={shell[1]}/><stop offset="1" stopColor={shell[2]}/>
           </linearGradient>
           <linearGradient id={uid+"visor"} x2=".22" y2="1">
-            <stop stopColor="#493367"/><stop offset=".38" stopColor="#1e1235"/><stop offset="1" stopColor="#0e071e"/>
+            <stop stopColor="#28506a"/><stop offset=".38" stopColor="#0b263d"/><stop offset="1" stopColor="#031522"/>
           </linearGradient>
           <radialGradient id={uid+"halo"}>
             <stop stopColor={accent} stopOpacity=".42"/><stop offset="1" stopColor={accent} stopOpacity="0"/>
           </radialGradient>
           <radialGradient id={uid+"core"} cx=".34" cy=".22" r=".8">
-            <stop stopColor="#fff"/><stop offset=".32" stopColor={accent}/><stop offset="1" stopColor="#8f4099"/>
+            <stop stopColor="#fff"/><stop offset=".32" stopColor={accent}/><stop offset="1" stopColor="#06667d"/>
           </radialGradient>
         </defs>
         <ellipse cx="266" cy="223" rx="250" ry="219" fill={paint("halo")}/>
@@ -76,7 +76,7 @@ export function CampusRobots({ scene = "campus" }: { scene?: Scene }) {
             <path d="M0-21v-17" stroke="#c8eef5" strokeWidth="4"/>
             <circle cy="-39" r="6" fill={trim}/>
             <path d="M-22 23L0 61 22 23" fill={paint("halo")}/>
-            <rect x="-48" y="-10" width="96" height="23" rx="10" fill="#482c6b"/>
+            <rect x="-48" y="-10" width="96" height="23" rx="10" fill="#104861"/>
             <rect x="-39" y="-27" width="78" height="57" rx="23" fill={paint("shell")}/>
             <rect x="-30" y="-18" width="63" height="37" rx="17" fill={paint("visor")}/>
             <path d="M-10 0v6M15 0v6" stroke={trim} strokeLinecap="round" strokeWidth="6"/>
@@ -89,13 +89,13 @@ export function CampusRobots({ scene = "campus" }: { scene?: Scene }) {
           <ellipse cx="278" cy="359" rx="44" ry="44" fill={paint("halo")}/>
           <path d="M239 311l16 42q22 16 46 0l16-42" fill={paint("visor")}/>
           <ellipse cx="278" cy="353" rx="21" ry="5" fill={accent}/>
-          <path d="M204 236Q274 207 353 236L331 312Q281 365 228 318Z" fill={paint("shell")} stroke="#efe5ff" strokeWidth="2"/>
+          <path d="M204 236Q274 207 353 236L331 312Q281 365 228 318Z" fill={paint("shell")} stroke="#dcffff" strokeWidth="2"/>
           <path d="M223 246Q278 267 331 246L321 280Q277 311 233 280Z" fill={paint("visor")}/>
           <path d="M262 262l-9 8 9 8m30-16 9 8-9 8m-12-19-6 22" stroke={accent} strokeWidth="4" strokeLinecap="round" fill="none"/>
           <circle cx="278" cy="315" r="8" fill={paint("core")}/>
 
           {/* Jointed arm supporting the hologram. */}
-          <path d="M210 252L173 310 115 287" fill="none" stroke="#392254" strokeWidth="31" strokeLinejoin="round"/>
+          <path d="M210 252L173 310 115 287" fill="none" stroke="#07334b" strokeWidth="31" strokeLinejoin="round"/>
           <rect x="172" y="241" width="36" height="62" rx="18" transform="rotate(32 190 272)" fill={paint("shell")}/>
           <circle cx="172" cy="307" r="15" fill={paint("core")}/>
           <path d="M158 293L121 276Q90 264 84 286Q101 311 149 318Z" fill={paint("shell")}/>
@@ -104,14 +104,14 @@ export function CampusRobots({ scene = "campus" }: { scene?: Scene }) {
 
           <g>
             <animateTransform attributeName="transform" type="rotate" values="0 349 252;-8 349 252;0 349 252" dur="4s" repeatCount="indefinite"/>
-            <path d="M347 250l39 42 30-55" fill="none" stroke="#2d204c" strokeWidth="32" strokeLinejoin="round"/>
+            <path d="M347 250l39 42 30-55" fill="none" stroke="#092f47" strokeWidth="32" strokeLinejoin="round"/>
             <rect x="342" y="237" width="37" height="61" rx="18" transform="rotate(-43 361 268)" fill={paint("shell")}/>
             <circle cx="389" cy="290" r="15" fill={paint("core")}/>
             <g>
               <animateTransform attributeName="transform" type="rotate" values="0 389 290;-16 389 290;6 389 290;-16 389 290;0 389 290;0 389 290" keyTimes="0;.12;.24;.36;.48;1" dur="5s" repeatCount="indefinite"/>
               <rect x="388" y="224" width="36" height="59" rx="17" transform="rotate(23 406 254)" fill={paint("shell")}/>
               <g transform="translate(423 216) rotate(18)">
-                <path d="M-16-6v-25M0-6v-32M16-6v-24M-19 6l-13-14" stroke="#e7dbff" strokeLinecap="round" strokeWidth="11"/>
+                <path d="M-16-6v-25M0-6v-32M16-6v-24M-19 6l-13-14" stroke="#e6f8ff" strokeLinecap="round" strokeWidth="11"/>
                 <rect x="-23" y="-15" width="46" height="40" rx="16" fill={paint("shell")}/>
                 <circle cy="4" r="10" fill={paint("visor")}/><circle cy="4" r="6" fill={accent}/>
               </g>
@@ -120,10 +120,10 @@ export function CampusRobots({ scene = "campus" }: { scene?: Scene }) {
 
           <g>
             <animateTransform attributeName="transform" type="rotate" values="-4 275 198;3 275 198;-4 275 198" dur="6s" repeatCount="indefinite"/>
-            <rect x="155" y="138" width="244" height="62" rx="22" fill="#2b174b"/>
+            <rect x="155" y="138" width="244" height="62" rx="22" fill="#092740"/>
             <rect x="159" y="148" width="235" height="41" rx="17" fill={accent}/>
             <rect x="170" y="88" width="214" height="153" rx="66" fill={paint("shell")} stroke="#fff" strokeWidth="2"/>
-            <rect x="181" y="109" width="183" height="112" rx="49" fill={paint("visor")} stroke="#66548e" strokeWidth="4"/>
+            <rect x="181" y="109" width="183" height="112" rx="49" fill={paint("visor")} stroke="#41667e" strokeWidth="4"/>
             <path d="M202 139Q215 118 250 120H313" stroke="#e6fffe" opacity=".32" strokeWidth="5" strokeLinecap="round" fill="none"/>
             <g>
               <animateTransform attributeName="transform" type="translate" values="0 0;-9 4;0 0" dur="6s" repeatCount="indefinite"/>
@@ -140,7 +140,7 @@ export function CampusRobots({ scene = "campus" }: { scene?: Scene }) {
 
         {/* Orbiting nodes trace the meridians of the network globe. */}
         <g transform="translate(104 206) rotate(-18)">
-          <circle r="48" fill="#231538" fillOpacity=".87" stroke={accent} strokeWidth="2"/>
+          <circle r="48" fill="#092336" fillOpacity=".87" stroke={accent} strokeWidth="2"/>
           <g fill="none" stroke={accent} opacity=".74">
             <ellipse rx="48" ry="14"/><ellipse rx="38" ry="48"/>
             <ellipse rx="16" ry="48"><animate attributeName="rx" values="16;47;16;2;16" dur="5s" repeatCount="indefinite"/></ellipse>

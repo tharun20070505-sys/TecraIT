@@ -7,11 +7,11 @@ import { CampusRobots } from "./CampusRobots";
 
 const accents = {
   faculty: [1,.88,.56], gallery: [.99,.91,.63],
-  events: [.79,1,.96], careers: [.99,.85,1],
+  events: [.79,1,.96], careers: [.99,.93,.68],
   contact: [1,.79,.54], alumni: [.77,.94,1],
 };
 const shells = {
-  faculty: [.67,.46,1], gallery: [1,.42,.67],
+  faculty: [.2,.72,1], gallery: [1,.42,.28],
   events: [1,.43,.22], careers: [.38,.63,1],
   contact: [.13,.86,.75], alumni: [1,.73,.22],
 };
@@ -56,7 +56,7 @@ void main(){gl_FragColor=vec4(tint,1.0);}`;
 function model(role: Role) {
   const data:number[]=[];
   const parts: {first:number;count:number;origin:V; joint:string}[]=[];
-  const ice=shells[role], ink=[.075,.035,.14], steel=[.27,.18,.42], led=accents[role];
+  const ice=shells[role], ink=[.025,.10,.16], steel=[.13,.31,.42], led=accents[role];
   function part(joint:string,origin:V,build:()=>void) {
     const first=data.length/10;
     build();
