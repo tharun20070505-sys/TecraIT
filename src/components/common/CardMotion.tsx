@@ -20,7 +20,7 @@ export function CardMotion() {
   return (
     <div className="mt-3 motion-reduce:hidden">
       <button type="button" onClick={toggle}
-        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 bg-slate-950/70 px-4 text-sm font-semibold text-white hover:bg-slate-900">
+        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 bg-ink/70 px-4 text-sm font-semibold text-white hover:bg-deep-navy">
         {paused ? <Play size={14} /> : <Pause size={14} />}
         {paused ? "Resume floating cards" : "Pause floating cards"}
       </button>

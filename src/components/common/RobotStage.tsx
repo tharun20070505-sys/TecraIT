@@ -6,9 +6,14 @@ import { Pause, Play } from "lucide-react";
 import { CampusRobots } from "./CampusRobots";
 
 const accents = {
-  faculty: [0.32, 0.97, 0.85], gallery: [0.8, 0.66, 1],
-  events: [1, 0.55, 0.34], careers: [1, 0.81, 0.36],
-  contact: [0.34, 0.87, 1], alumni: [0.99, 0.74, 0.42],
+  faculty: [1,.88,.56], gallery: [.99,.91,.63],
+  events: [.79,1,.96], careers: [.99,.85,1],
+  contact: [1,.79,.54], alumni: [.77,.94,1],
+};
+const shells = {
+  faculty: [.67,.46,1], gallery: [1,.42,.67],
+  events: [1,.43,.22], careers: [.38,.63,1],
+  contact: [.13,.86,.75], alumni: [1,.73,.22],
 };
 type Role = keyof typeof accents;
 type V = [number, number, number];
@@ -51,7 +56,7 @@ void main(){gl_FragColor=vec4(tint,1.0);}`;
 function model(role: Role) {
   const data:number[]=[];
   const parts: {first:number;count:number;origin:V; joint:string}[]=[];
-  const ice=[.89,.96,1], ink=[.035,.09,.16], steel=[.19,.32,.44], led=accents[role];
+  const ice=shells[role], ink=[.075,.035,.14], steel=[.27,.18,.42], led=accents[role];
   function part(joint:string,origin:V,build:()=>void) {
     const first=data.length/10;
     build();
@@ -137,7 +142,7 @@ function model(role: Role) {
     if(role==="faculty"){
       for(const s of [-1,1]){
         box([s*.38,-.24,.88],[.74,.59,.12],.055,led);
-        box([s*.38,-.22,.956],[.65,.51,.05],.02,ice);
+        box([s*.38,-.22,.956],[.65,.51,.05],.02,[1,.95,.88]);
         for(let n=0;n<3;n++)box([s*.38,-.1-n*.1,.992],[.43,.026,.02],.01,steel);
       }
     }
@@ -267,7 +272,7 @@ export function RobotStage({role}:{role:Role}){
       <canvas ref={canvas} aria-hidden="true" width={600} height={600} className="relative block aspect-square h-auto w-full touch-pan-y"/>
       <button type="button" aria-label={paused?"Play robot animation":"Pause robot animation"}
         onClick={()=>{manual.current=!manual.current;setPaused(manual.current);refresh.current();}}
-        className="absolute bottom-0 right-0 grid size-11 place-items-center rounded-full border border-white/30 bg-slate-950/85 text-white motion-reduce:hidden">
+        className="absolute bottom-0 right-0 grid size-11 place-items-center rounded-full border border-white/30 bg-ink/85 text-white motion-reduce:hidden">
         {paused?<Play size={16}/>:<Pause size={16}/>}
       </button>
     </div>

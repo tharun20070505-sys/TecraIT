@@ -90,10 +90,10 @@ export function BannerArt({ shape }: { shape: string }) {
         for(let l=0;l<3;l++) for(let i=0;i<3;i++) for(let j=0;j<3;j++){
           const [x,y]=project((l-1.5)*.51,(i-1)*.55,.26*cos(l+i));
           const [u,v]=project((l-.5)*.51,(j-1)*.55,.26*cos(l+1+j));
-          pen.globalAlpha=.34;pen.strokeStyle="#96eae2";pen.lineWidth=1.6;
+          pen.globalAlpha=.34;pen.strokeStyle="#ffc6a3";pen.lineWidth=1.6;
           pen.beginPath();pen.moveTo(x,y);pen.lineTo(u,v);pen.stroke();
           const f=(t*1.2+i*.19+j*.15+3-l)%3;
-          if(f<1){pen.globalAlpha=1;pen.fillStyle="#ffdc94";pen.beginPath();pen.arc(x+(u-x)*f,y+(v-y)*f,3.2,0,tau);pen.fill();}
+          if(f<1){pen.globalAlpha=1;pen.fillStyle="#ffb88d";pen.beginPath();pen.arc(x+(u-x)*f,y+(v-y)*f,3.2,0,tau);pen.fill();}
         }
       }
       if(shape==="Globe"){
@@ -104,9 +104,9 @@ export function BannerArt({ shape }: { shape: string }) {
             const r=1+.21*sin(Math.PI*f);
             const [x,y]=project(r*cos(a)*sin(b),-r*sin(a),r*cos(a)*cos(b));
             pen.lineTo(x,y);
-            if(i===48||i===0||i===Math.floor(t*24)%48){pen.fillStyle="#ffdf9c";pen.globalAlpha=1;pen.fillRect(x-4,y-4,8,8);}
+            if(i===48||i===0||i===Math.floor(t*24)%48){pen.fillStyle="#ffd4a2";pen.globalAlpha=1;pen.fillRect(x-4,y-4,8,8);}
           }
-          pen.strokeStyle="#ffdf9c";pen.globalAlpha=.8;pen.lineWidth=2;pen.stroke();
+          pen.strokeStyle="#ffd4a2";pen.globalAlpha=.8;pen.lineWidth=2;pen.stroke();
         }
       }
       points.forEach(([x, y, z], i) => {
@@ -114,7 +114,7 @@ export function BannerArt({ shape }: { shape: string }) {
         const k = 4 / (4 - depth * ct - y * st);
         const pulse = .5 + .5 * cos(i % 96 * tau / 96 - 4 * t);
         ctx.globalAlpha = Math.min(1, .18 + (k - .75) * 1.2 + pulse * .35);
-        ctx.fillStyle = pulse > .94 ? "#fff2bc" : i < 576 ? "#54edff" : "#c3adff";
+        ctx.fillStyle = pulse > .94 ? "#ffe5c7" : i < 576 ? "#ff9e8d" : "#cfb6ff";
         ctx.beginPath();
         ctx.arc(240 + (x * c + z * s) * 170 * k, 240 + (y * ct - depth * st) * 170 * k, (1.6 + pulse * 1.55) * k, 0, tau);
         ctx.fill();
@@ -181,7 +181,7 @@ export function BannerArt({ shape }: { shape: string }) {
       <canvas ref={canvas} width={480} height={480} tabIndex={0} role="img"
         aria-label={shape + " in 3D. Drag horizontally or use arrow keys to turn."}
         className="block aspect-square w-full touch-pan-y cursor-grab rounded-full active:cursor-grabbing"
-        style={{ background: "radial-gradient(circle, #101935ef 0%, #101935ad 50%, transparent 72%)" }} />
+        style={{ background: "radial-gradient(circle, #25123def 0%, #25123dad 50%, transparent 72%)" }} />
       <button type="button" onClick={() => setPaused(!paused)}
         aria-label={paused ? "Play sculpture animation" : "Pause sculpture animation"}
         className="absolute bottom-0 right-0 grid size-10 place-items-center rounded-full border border-white/30 bg-black/70 text-white motion-reduce:hidden">

@@ -11,30 +11,30 @@
 }
 
 .home > section:not(:first-of-type) {
-  background-color: rgb(255 255 255 / 72%);
+  background-color: #faf8ff;
 }
 
 .home section[aria-labelledby="why-it-heading"] header :is(h2, span, p) {
-  color: black;
+  color: #301b52;
 }
 
 .home {
-  --color-text: #080808;
-  --color-text-muted: #242424;
+  --color-text: #24183d;
+  --color-text-muted: #302145;
 }
 
 .home :global(.text-text) {
-  color: #080808;
+  color: #24183d;
 }
 
 .home :global(.text-text-muted) {
-  color: #242424;
+  color: #302145;
 }
 
 /* Academic content runs from the Why IT section through the campus reel. */
 .home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
   :where(h2, h3, h4, p, span, div, li, dt, dd, strong, small, time, a, button, figcaption) {
-  color: #101010;
+  color: #302244;
 }
 
 /* Give dark text a light surface on panels, badges and controls. */
@@ -42,12 +42,14 @@
   :where([class*="bg-midnight"], [class*="bg-deep-navy"], [class*="bg-[#0B132B]"],
     [class*="bg-teal-deep"], [class*="bg-burgundy-deep"], a[class*="bg-"],
     button[class*="bg-"], [class*="bg-"][class*="text-white"]) {
-  background: #f4f3ef;
-  border-color: #c9c8c4;
+  background: #f4eeff;
+  border-color: #d8c9ec;
 }
 
 .home > :is(section[aria-labelledby="why-it-heading"], section[aria-labelledby="why-it-heading"] ~ section)
   :where(a, button):hover {
-  color: #000;
+  color: #53298d;
   text-decoration: underline;
 }
+
+.home > section:nth-of-type(even):not(:first-of-type) { background-color: #f3effc; }

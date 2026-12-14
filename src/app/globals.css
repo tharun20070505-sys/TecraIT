@@ -12,43 +12,43 @@
 
 @theme {
   /* Neutrals */
-  --color-ivory: #F8F6F0;
+  --color-ivory: #faf8ff;
   --color-white: #FFFFFF;
-  --color-mist: #EDF1F7;
-  --color-sand: #E3DED2;
-  --color-placeholder: #E8E4D8;
-  --color-text: #0F172A;
-  --color-text-muted: #475569;
+  --color-mist: #f0ecfa;
+  --color-sand: #e1d9ee;
+  --color-placeholder: #ece6f4;
+  --color-text: #251c3b;
+  --color-text-muted: #5f536f;
 
-  --color-sky-wash: #EEF4FF;
-  --color-mint-wash: #ECF8F2;
-  --color-teal-wash: #EBF7F7;
-  --color-rose-wash: #FCEDF3;
-  --color-amber-wash: #FFF5E2;
+  --color-sky-wash: #f1efff;
+  --color-mint-wash: #f8f0ff;
+  --color-teal-wash: #eef1ff;
+  --color-rose-wash: #fff0f4;
+  --color-amber-wash: #fff2ea;
 
   /* Dark colours */
-  --color-ink: #070B18;
-  --color-midnight: #0C1535;
-  --color-deep-navy: #11224F;
-  --color-burgundy-deep: #3E0F25;
-  --color-teal-deep: #06363F;
-  --color-emerald-deep: #0B3B2E;
-  --color-indigo-deep: #1E1B4B;
+  --color-ink: #180f2d;
+  --color-midnight: #291b49;
+  --color-deep-navy: #39245d;
+  --color-burgundy-deep: #532548;
+  --color-teal-deep: #382467;
+  --color-emerald-deep: #372654;
+  --color-indigo-deep: #32214f;
 
   /* Brand colours */
-  --color-royal-blue: #2447C0;
-  --color-teal: #0F7F86;
-  --color-burgundy: #8C1F46;
-  --color-emerald: #1C8A5B;
-  --color-gold: #D9A441;
-  --color-coral: #E4572E;
+  --color-royal-blue: #6136af;
+  --color-teal: #5742a5;
+  --color-burgundy: #982d62;
+  --color-emerald: #34685d;
+  --color-gold: #ffb888;
+  --color-coral: #c94f3e;
 
   /* Text-safe versions for light backgrounds */
-  --color-blue-text: #1E3A8A;
-  --color-teal-text: #0B5F66;
-  --color-burgundy-text: #8C1F46;
-  --color-emerald-text: #146C43;
-  --color-gold-text: #8A6212;
+  --color-blue-text: #432882;
+  --color-teal-text: #623390;
+  --color-burgundy-text: #982d62;
+  --color-emerald-text: #285c52;
+  --color-gold-text: #914021;
 
   /* Admin status colours */
   --color-status-success: #3B6D11;
@@ -62,8 +62,8 @@
 }
 
 :root {
-  --bg-primary: #F8F6F0;
-  --text-primary: #0F172A;
+  --bg-primary: #faf8ff;
+  --text-primary: #251c3b;
   --hero-overlay-opacity: 0.70;
   --hero-crossfade-duration: 1200ms;
 
@@ -97,15 +97,15 @@
   --nav-right-hero:     transparent;
 
   /* Pills / hamburger / call button */
-  --nav-pill-alpha:     rgba(0, 0, 0, 0.40);
+  --nav-pill-alpha:     rgba( 29, 16, 53, 0.40);
   --nav-pill-border:    rgba(255, 255, 255, 0.45);
 
   /* Reel strip */
-  --nav-strip-alpha:    rgba(0, 0, 0, 0.35);
+  --nav-strip-alpha:    rgba( 29, 16, 53, 0.35);
   --nav-strip-border:   rgba(255, 255, 255, 0.25);
 
   /* Dropdown panels — nearly solid for readability over any page content */
-  --nav-dropdown-alpha: rgba(7, 11, 24, 0.92);
+  --nav-dropdown-alpha: rgba( 29, 16, 53, 0.92);
 
   /* 1 px divider between pill row and menu row */
   --nav-divider-alpha:  rgba(255, 255, 255, 0.70);
@@ -118,13 +118,13 @@
 
   /* Readability scrim — dark top-fade behind the full navbar zone.
      Increase this if any hero image makes the menu text hard to read.   */
-  --nav-scrim-top:      rgba(7, 11, 24, 0.78);
+  --nav-scrim-top:      rgba( 29, 16, 53, 0.78);
 }
 
 html {
   scroll-behavior: auto;
-  background-color: #F8F6F0;
-  color: #0F172A;
+  background-color: #faf8ff;
+  color: #251c3b;
 }
 
 /* Motion starts hidden only after the beforeInteractive script runs. */
@@ -208,9 +208,9 @@ html.reader-mode.motion-js [data-motion-piece] {
 @supports not (backdrop-filter: blur(1px)) {
   :root {
     --nav-left-alpha:     rgba(255, 255, 255, 0.97);
-    --nav-pill-alpha:     rgba(0, 0, 0, 0.60);
-    --nav-strip-alpha:    rgba(0, 0, 0, 0.60);
-    --nav-dropdown-alpha: rgba(7, 11, 24, 0.96);
+    --nav-pill-alpha:     rgba( 29, 16, 53, 0.60);
+    --nav-strip-alpha:    rgba( 29, 16, 53, 0.60);
+    --nav-dropdown-alpha: rgba( 29, 16, 53, 0.96);
     --nav-blur:           none;
   }
 }
@@ -224,11 +224,11 @@ html.reader-mode.motion-js [data-motion-piece] {
     --nav-pill-border:    rgba(255,255,255,0.30);
     --nav-strip-alpha:    #5A5A5A;
     --nav-strip-border:   rgba(255,255,255,0.20);
-    --nav-dropdown-alpha: #070B18;
+    --nav-dropdown-alpha: #180f2d;
     --nav-divider-alpha:  #FFFFFF;
     --nav-outline-alpha:  rgba(255,255,255,0.30);
     --nav-blur:           none;
-    --nav-scrim-top:      rgba(7, 11, 24, 0.90);
+    --nav-scrim-top:      rgba( 29, 16, 53, 0.90);
   }
 }
 
@@ -255,7 +255,7 @@ body {
   line-height: 1.6;
   background-color: transparent;
   background-image: none;
-  color: #0F172A;
+  color: #251c3b;
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -264,7 +264,7 @@ body {
 }
 
 @utility brand-spectrum {
-  background-image: linear-gradient(90deg, #65B6FF, #58DBC4 36%, #F6C56B 68%, #F990B8);
+  background-image: linear-gradient(90deg, #b39aff, #a361ea 36%, #ff9076 68%, #ffc69d);
 }
 
 /* Shared heading typography */
@@ -305,7 +305,7 @@ small,
   width: 56px;
   height: 4px;
   border-radius: 1px;
-  background-color: #D9A441;
+  background-color: #ffb888;
   margin-top: 10px;
   margin-bottom: 14px;
 }
@@ -339,7 +339,7 @@ small,
   left: 0;
   right: 0;
   height: 4px;
-  background-color: #2447C0;
+  background-color: #6136af;
 }
 
 .editorial-card-bar-gold::before {
@@ -349,7 +349,7 @@ small,
   left: 0;
   right: 0;
   height: 4px;
-  background-color: #D9A441;
+  background-color: #ffb888;
 }
 
 .editorial-card-bar-teal::before {
@@ -359,7 +359,7 @@ small,
   left: 0;
   right: 0;
   height: 4px;
-  background-color: #0F7F86;
+  background-color: #5742a5;
 }
 
 .editorial-card-bar-burgundy::before {
@@ -369,7 +369,7 @@ small,
   left: 0;
   right: 0;
   height: 4px;
-  background-color: #8C1F46;
+  background-color: #982d62;
 }
 
 .editorial-card-bar-emerald::before {
@@ -379,17 +379,17 @@ small,
   left: 0;
   right: 0;
   height: 4px;
-  background-color: #1C8A5B;
+  background-color: #34685d;
 }
 
 /* Focus outline standards */
 :focus-visible {
-  outline: 2px solid #2447C0;
+  outline: 2px solid #6136af;
   outline-offset: 2px;
 }
 
 .focus-dark:focus-visible {
-  outline: 2px solid #D9A441;
+  outline: 2px solid #ffb888;
   outline-offset: 2px;
 }
 
@@ -515,11 +515,11 @@ small,
 }
 
 .site-content section:not(.admin-content *, .text-white, .bg-ink, .bg-midnight, .bg-deep-navy) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #1e3a8a, #0b5f66 55%, #8c1f46);
+  --heading-colors: linear-gradient(100deg, #432882, #623390 55%, #982d62);
 }
 
 .site-content section:is(.text-white, .bg-ink, .bg-midnight, .bg-deep-navy):not(.admin-content *) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #f0f7ff, #86ead8 55%, #f9cc86);
+  --heading-colors: linear-gradient(100deg, #f0f7ff, #d8bfff 55%, #ffc39d);
 }
 
 @media (forced-colors: none) {
@@ -531,7 +531,7 @@ small,
 }
 
 .site-content .page-banner {
-  background-image: linear-gradient(100deg, #031529ed, #06223999), var(--lab-image);
+  background-image: linear-gradient(100deg, #180d31f2, #402260c9), var(--lab-image);
   background-position: center;
   background-size: cover;
 }
@@ -585,7 +585,7 @@ html { font-size: 96%; }
   width: 50px;
   height: 44px;
   background: var(--bot-image) center / contain no-repeat;
-  filter: drop-shadow(0 4px 3px rgb(13 49 72 / .16));
+  filter: drop-shadow(0 4px 3px rgb(58 27 93 / .21));
 }
 .site-content [data-robot-grid="true"] > .robot-tile > div { height: 100%; }
 @keyframes tecra-card-hover {
@@ -614,3 +614,21 @@ html { font-size: 96%; }
   .site-content :is([data-robot-grid="true"] > div,.robot-tile) { animation: none; margin-block-start: 0; }
   .site-content :is([data-robot-grid="true"] > div,.robot-tile)::after { display:none; }
 }
+
+/* Department palette for the public card grids. */
+.site-content :is(.robot-tile, [data-robot-grid="true"] > div) > :is(div,article,a).bg-white {
+  background: linear-gradient(145deg, #fff 58%, #f6f1ff);
+  border-color: #ded4ed;
+  box-shadow: 0 7px 22px rgb(50 25 91 / 7%);
+}
+.site-content [data-robot-grid="true"] > div:nth-child(3n + 2) > .bg-white {
+  background: linear-gradient(145deg, #fff 58%, #fff1e8);
+}
+.site-content [data-robot-grid="true"] > div:nth-child(3n) > .bg-white {
+  background: linear-gradient(145deg, #fff 58%, #f0efff);
+}
+.site-content :is(.robot-tile,[data-robot-grid="true"] > div):is(:hover,:focus-within) > .bg-white {
+  border-color: #9670d6;
+  box-shadow: 0 12px 30px rgb(69 37 114 / 14%);
+}
+.site-content ::selection { background: #ffcfac; color: #241638; }

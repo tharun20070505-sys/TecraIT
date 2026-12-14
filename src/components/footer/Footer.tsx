@@ -56,7 +56,7 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
     office.phone.includes("Content");
 
   return (
-    <footer className="relative bg-ink text-sand border-t border-sand/20 overflow-hidden">
+    <footer className="relative bg-linear-to-br from-ink via-midnight to-deep-navy text-sand border-t border-sand/20 overflow-hidden">
       {/* Footer Top Band with 20% Opacity Campus Image */}
       <div className="relative w-full h-24 border-b border-sand/15 overflow-hidden bg-midnight">
         <div className="absolute inset-0 opacity-20 pointer-events-none">
