@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import Image from "next/image";
 import { Club } from "@/types";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -37,6 +38,7 @@ export function MediaClubView({ club }: MediaClubViewProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* About Media Club Text on the LEFT (7 cols) */}
           <div className="lg:col-span-7 space-y-6">
+            <div className="h-28 w-full max-w-xs"><ClubWordmark url={club.logoUrl} name={club.name} href={club.slug} /></div>
             <div className="flex items-center gap-2">
               <StatusChip label="Digital Media and Production" color="teal" size="sm" icon={<Video className="w-3.5 h-3.5" aria-hidden="true" />} />
               <span className="text-xs font-mono text-text-muted">
@@ -50,7 +52,7 @@ export function MediaClubView({ club }: MediaClubViewProps) {
 
             <Reveal animateOnMount><p className="text-base sm:text-lg text-text-muted leading-relaxed">{club.about}</p></Reveal>
 
-            <div className="pt-2 flex flex-wrap gap-3 text-xs font-mono text-[#0B5F66]">
+            <div className="pt-2 flex flex-wrap gap-3 text-xs font-mono text-teal-text">
               <span className="px-3.5 py-1.5 rounded-[3px] bg-mist border border-sand">
                 Event Cinematography and Coverage
               </span>

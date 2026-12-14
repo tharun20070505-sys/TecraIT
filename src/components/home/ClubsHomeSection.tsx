@@ -74,8 +74,8 @@ export function ClubsHomeSection({
                 <div className="absolute top-0 left-0 right-0 h-1 bg-emerald" />
 
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
-                    <div className="h-12 w-28 max-w-[48%] p-2">
+                  <div className="flex flex-col items-start gap-4">
+                    <div className="h-32 w-full">
                       <ClubWordmark url={club.logoUrl} name={club.name} href={club.slug} />
                     </div>
                     <StatusChip

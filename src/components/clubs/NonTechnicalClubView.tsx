@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import { Club } from "@/types";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
@@ -43,18 +43,8 @@ export function NonTechnicalClubView({ club }: NonTechnicalClubViewProps) {
 
           {/* Large Logo Poster */}
           <div className="lg:col-span-4 robot-tile flex justify-center">
-            <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-[3px] bg-midnight border-2 border-gold/40 shadow-md p-8 flex items-center justify-center">
-              <Image
-                src={club.logoUrl}
-                alt={`${club.name} Official Logo`}
-                width={160}
-                height={160}
-                className="object-contain"
-                priority
-              />
-              <div className="absolute -bottom-3 px-3 py-1 bg-deep-navy text-gold text-[10px] font-mono uppercase tracking-widest rounded-[2px] border border-gold/40">
-                Official Emblem
-              </div>
+            <div className="h-44 w-full max-w-xs">
+              <ClubWordmark url={club.logoUrl} name={club.name} href={club.slug} />
             </div>
           </div>
         </div>

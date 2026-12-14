@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import { Club } from "@/types";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Stagger } from "@/components/common/Stagger";
@@ -60,18 +60,8 @@ export function TechnicalClubView({ club }: TechnicalClubViewProps) {
 
           {/* Club Logo Poster (4 cols) */}
           <div className="lg:col-span-4 robot-tile flex justify-center">
-            <div className={`relative w-full max-w-xs min-h-36 rounded-[3px] p-8 flex items-center justify-center ${club.slug === "technexus" || club.slug === "aesthetic-ai-club" ? "" : "bg-white border-2 border-gold/40 shadow-md"}`}>
-              <Image
-                src={club.logoUrl}
-                alt={`${club.name} Official Logo`}
-                width={280}
-                height={90}
-                className="object-contain" style={club.slug === "aesthetic-ai-club" ? { filter: "url(#aesthetic-ink)" } : undefined}
-                priority
-              />
-              <div className="absolute -bottom-3 px-3 py-1 bg-deep-navy text-gold text-[10px] font-mono uppercase tracking-widest rounded-[2px] border border-gold/40">
-                Official Emblem
-              </div>
+            <div className="h-44 w-full max-w-xs">
+              <ClubWordmark url={club.logoUrl} name={club.name} href={club.slug} />
             </div>
           </div>
         </div>

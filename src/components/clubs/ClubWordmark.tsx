@@ -13,25 +13,21 @@ export function clubKey(url: string, href = "", name = "") {
 export function ClubWordmark({ url, name, href }: { url: string; name: string; href?: string }) {
   const key = clubKey(url, href, name);
   const Icon = key === "arts" ? Palette : Clapperboard;
+  const accent = key === "arts" ? "#006655" : "#173f9c";
   return (
-    <span role="img" aria-label={name + " logo"} className="relative flex h-full w-full items-center justify-center" style={{ containerType: "inline-size" }}>
-      {key === "tech" || !key ? (
-        <Image src={url} alt="" fill sizes="180px" className="object-contain" />
-      ) : (
-        <span aria-hidden="true" className="flex items-center whitespace-nowrap font-bold uppercase tracking-tight" style={{ gap: "3cqw", fontSize: "9cqw", color: "#111827" }}>
-          {key === "ai" ? (
-            <span className="relative block overflow-hidden" style={{ width: "26cqw", height: "30cqw" }}>
-              <Image src="/images/clubs/aesthetic-ai-logo.webp" alt="" width={240} height={179}
-                className="absolute max-w-none" style={{ width: "63cqw", height: "auto", left: "-17.5cqw", top: "-5.5cqw", filter: "url(#aesthetic-ink)" }} />
+    <span role="img" aria-label={name + " logo"} className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl" style={{ background: "#fff" }}>
+      <span className="relative flex h-[90%] w-[90%] max-w-[260px] items-center justify-center" style={{ containerType: "inline-size" }}>
+        {key === "arts" || key === "media" ? (
+          <span aria-hidden="true" className="flex items-center whitespace-nowrap font-bold uppercase tracking-tight" style={{ gap: "4cqw", fontSize: "10cqw", color: "#101826" }}>
+            <Icon size="26cqw" strokeWidth={1.9} color={accent} />
+            <span>{key === "arts" ? "Fine & " : "Media "}
+              <span style={{ color: accent }}>{key === "arts" ? "Arts" : "Club"}</span>
             </span>
-          ) : (
-            <Icon size="29cqw" strokeWidth={1.8} color={key === "arts" ? "#087d70" : "#254cb4"} />
-          )}
-          <span>{key === "ai" ? "Aesthetic" : key === "arts" ? "Fine & " : "Media "}
-            <span style={{ color: key === "media" ? "#254cb4" : "#08765b" }}>{key === "ai" ? " AI" : key === "arts" ? "Arts" : "Club"}</span>
           </span>
-        </span>
-      )}
+        ) : (
+          <Image src={url} alt="" fill sizes="260px" className="object-contain" />
+        )}
+      </span>
     </span>
   );
 }

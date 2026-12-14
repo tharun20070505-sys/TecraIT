@@ -624,7 +624,7 @@ html { font-size: 96%; }
     --color-mist: #39302b;
     --color-placeholder: #50423a;
     --color-text: #fff8ed;
-    --color-text-muted: #e2d4c5;
+    --color-text-muted: #f1e5da;
     --color-ink: #161514;
     --color-midnight: #27201c;
     --color-deep-navy: #423027;
@@ -633,8 +633,8 @@ html { font-size: 96%; }
     --color-teal-wash: #2d241f;
     --color-rose-wash: #32231f;
     --color-amber-wash: #382a20;
-    --color-blue-text: #ffc189;
-    --color-teal-text: #ffb775;
+    --color-blue-text: #ffd192;
+    --color-teal-text: #89eadd;
     --color-emerald-text: #bbe3bf;
     --color-burgundy-text: #ffaf98;
     --color-gold-text: #ffce82;
@@ -659,7 +659,7 @@ html { font-size: 96%; }
   .site-content:not(:has(.admin-content)) :is(.text-burgundy,.text-burgundy-deep,.text-coral) {color:#ffb7a2}
   .site-content:not(:has(.admin-content)) :is(.bg-gold,.bg-amber-100) {color:#221710}
   .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div) > :is(div,article,a).bg-white {
-    background:linear-gradient(145deg,#40332b,#332a25);
+    background:linear-gradient(145deg,#352921,#29211e);
     border:1px solid #685044;
     border-radius:16px;
     box-shadow:0 6px 18px rgb(20 11 7 / 14%);
@@ -681,5 +681,6 @@ html { font-size: 96%; }
   .site-content:not(:has(.admin-content)) [data-robot-grid] > div:nth-child(3n) > .bg-white {background:linear-gradient(145deg,#36332b,#2b2924)}
   .site-content:not(:has(.admin-content)) :is(a,button).bg-royal-blue {color:#fff}
   .site-content:not(:has(.admin-content)) :is(.text-sand\/60,.text-sand\/70) {color:#e5d5c5}
-  .site-content:not(:has(.admin-content)) img[alt$="Official Logo"] {background:#fff9f0;border-radius:12px;padding:8px}
+  .site-content:not(:has(.admin-content)) :is(.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#89eadd}
+  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-blue-text) {color:#ffd192}
 }

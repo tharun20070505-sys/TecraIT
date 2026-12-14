@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, Mail, House, GraduationCap, Download, Search } from "lucide-react";
@@ -164,8 +165,8 @@ function DropdownPanel({
                 <span
                   style={{
                     flexShrink: 0,
-                    width: "30px",
-                    height: "30px",
+                    width: logo ? "86px" : "30px",
+                    height: logo ? "48px" : "30px",
                     borderRadius: "6px",
                     background: "rgba(255,255,255,0.10)",
                     display: "flex",
@@ -179,7 +180,7 @@ function DropdownPanel({
                   aria-hidden="true"
                 >
                   {logo ? (
-                    <Image src={logo} alt="" width={20} height={20} style={{ objectFit: "contain", background:"#fff9f0", borderRadius:4 }} />
+                    <ClubWordmark url={logo} name={clubMatch?.name ?? "Club"} href={child.href} />
                   ) : (
                     "›"
                   )}
