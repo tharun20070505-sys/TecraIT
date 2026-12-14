@@ -61,7 +61,7 @@ export function MediaClubView({ club }: MediaClubViewProps) {
           </div>
 
           {/* Video Poster on the RIGHT (5 cols) */}
-          <div className="lg:col-span-5 flex justify-center">
+          <div className="lg:col-span-5 robot-tile flex justify-center">
             <div className="relative w-full max-w-md aspect-[16/10] rounded-[3px] overflow-hidden border border-sand shadow-md bg-midnight group">
               <Image
                 src={club.videoPoster || "/images/clubs/club-placeholder.png"}

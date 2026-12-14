@@ -94,10 +94,10 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
       {/* Grid of Gallery Items */}
       {displayedItems.length > 0 ? (
         <Reveal key={selectedCategory} effect="fade" duration={motionTokens.durationFilter} observe={false}>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div data-robot-grid="true" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {displayedItems.map((item, idx) => (
-            <div
-              key={item.id}
+            <div key={item.id} className="robot-tile">
+              <div
               onClick={() => setActiveLightboxIndex(idx)}
               className="group relative bg-white rounded-xl border border-sand shadow-xs overflow-hidden cursor-pointer flex flex-col justify-between"
             >
@@ -146,6 +146,7 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
                   </span>
                 </div>
               </div>
+            </div>
             </div>
           ))}
         </div>

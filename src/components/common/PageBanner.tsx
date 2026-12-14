@@ -1,3 +1,4 @@
+import { CardMotion } from "./CardMotion";
 import { CampusRobots } from "./CampusRobots";
 import { RobotStage } from "./RobotStage";
 import Image from "next/image";
@@ -55,7 +56,7 @@ export function PageBanner({
       <div className="brand-spectrum absolute inset-x-0 bottom-0 h-1" aria-hidden="true" />
 
       {/* Full Laptop/Desktop Width Coverage */}
-      <div className={`relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto ${robot || role ? "flex flex-col items-center gap-5 md:flex-row md:justify-between" : ""}`}>
+      <div className={`relative z-10 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto flex flex-col items-center gap-5 md:flex-row md:justify-between`}>
         <div className="max-w-4xl space-y-3 text-left">
           {/* Breadcrumbs */}
           <Reveal effect="fade" delay={motionTokens.breadcrumbDelay} duration={motionTokens.durationFast} animateOnMount className="mb-2">
@@ -85,8 +86,9 @@ export function PageBanner({
               </p>
             </Reveal>
           )}
+          <CardMotion />
         </div>
-        {robot ? <CampusRobots scene={robot} /> : role && <RobotStage role={role} />}
+        {robot ? <CampusRobots scene={robot} /> : role ? <RobotStage role={role} /> : <CampusRobots scene="club" />}
       </div>
     </section>
   );

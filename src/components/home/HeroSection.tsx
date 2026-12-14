@@ -1,3 +1,4 @@
+import { CardMotion } from "@/components/common/CardMotion";
 import Image from "next/image";
 import { CampusRobots } from "@/components/common/CampusRobots";
 
@@ -15,6 +16,7 @@ export function HeroSection({ lineOne, lineTwo }: { lineOne?: string; lineTwo?: 
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed">Build an AI-powered campus help desk, test its answers with a faculty mentor and explore computing courses from around the world.</p>
           <a href="#curriculum-lab" className="mt-7 inline-flex rounded-full px-6 py-3 font-bold" style={{background:"#b7f6de",color:"#052d34"}}>Explore AI projects and curricula ↓</a>
+          <CardMotion />
         </div>
         <CampusRobots />
       </div>

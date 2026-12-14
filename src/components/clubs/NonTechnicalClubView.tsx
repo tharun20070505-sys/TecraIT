@@ -42,7 +42,7 @@ export function NonTechnicalClubView({ club }: NonTechnicalClubViewProps) {
           </div>
 
           {/* Large Logo Poster */}
-          <div className="lg:col-span-4 flex justify-center">
+          <div className="lg:col-span-4 robot-tile flex justify-center">
             <div className="relative w-48 h-48 sm:w-56 sm:h-56 rounded-[3px] bg-midnight border-2 border-gold/40 shadow-md p-8 flex items-center justify-center">
               <Image
                 src={club.logoUrl}

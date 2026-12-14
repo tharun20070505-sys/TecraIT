@@ -152,14 +152,14 @@ export function EventsDirectoryClient({ events }: EventsDirectoryClientProps) {
       {/* 3. Notification-style Event Cards Grid */}
       {filteredEvents.length > 0 ? (
         <Reveal key={`${activeTab}-${scopeFilter}`} effect="fade" duration={motionTokens.durationFilter} observe={false}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div data-robot-grid="true" className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredEvents.map((evt) => {
             const dateObj = formatDate(evt.date);
             const isDept = evt.scope === "Department";
 
             return (
+              <div key={evt.id} className="robot-tile">
               <div
-                key={evt.id}
                 className="relative bg-white p-6 rounded-xl border border-sand shadow-xs flex flex-col sm:flex-row gap-5 overflow-hidden group justify-between"
               >
                 {/* 3px Top Border in Burgundy or Royal Blue */}
@@ -223,6 +223,7 @@ export function EventsDirectoryClient({ events }: EventsDirectoryClientProps) {
                   </div>
                 </div>
               </div>
+            </div>
             );
           })}
         </div>

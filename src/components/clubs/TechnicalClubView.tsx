@@ -59,7 +59,7 @@ export function TechnicalClubView({ club }: TechnicalClubViewProps) {
           </div>
 
           {/* Club Logo Poster (4 cols) */}
-          <div className="lg:col-span-4 flex justify-center">
+          <div className="lg:col-span-4 robot-tile flex justify-center">
             <div className={`relative w-full max-w-xs min-h-36 rounded-[3px] p-8 flex items-center justify-center ${club.slug === "technexus" || club.slug === "aesthetic-ai-club" ? "" : "bg-white border-2 border-gold/40 shadow-md"}`}>
               <Image
                 src={club.logoUrl}

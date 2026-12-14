@@ -75,10 +75,10 @@ export function AchievementsGridClient({ achievements }: AchievementsGridClientP
       {/* Grid of Achievement Cards */}
       {filtered.length > 0 ? (
         <Reveal key={selectedYear} effect="fade" duration={motionTokens.durationFilter} observe={false}>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div data-robot-grid="true" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filtered.map((item) => (
-            <div
-              key={item.id}
+            <div key={item.id} className="robot-tile">
+              <div
               className="relative bg-white rounded-xl border border-sand shadow-xs flex flex-col justify-between overflow-hidden group"
             >
               {/* 3px Top Card Border in Gold */}
@@ -135,6 +135,7 @@ export function AchievementsGridClient({ achievements }: AchievementsGridClientP
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
+            </div>
             </div>
           ))}
         </div>

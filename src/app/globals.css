@@ -559,3 +559,58 @@ html { font-size: 96%; }
 .association-page .page-banner .max-w-4xl { margin-inline: auto; text-align: center; }
 .association-page .page-banner p { margin-inline: auto; }
 .association-page .page-banner h1, .association-page h2.max-w-3xl { text-align: center; }
+
+/* Animated companions live in the card's own margin, outside clipped photos. */
+.site-content :is([data-robot-grid="true"] > div, .robot-tile) {
+  --bot-image: url("/robots/mint.svg");
+  --bot-phase: -.8s;
+  position: relative;
+  min-width: 0;
+  margin-block-start: 46px;
+}
+.site-content :is([data-robot-grid="true"] > div,.robot-tile):nth-child(3n + 2) {
+  --bot-image: url("/robots/amber.svg");
+  --bot-phase: -2.35s;
+}
+.site-content :is([data-robot-grid="true"] > div,.robot-tile):nth-child(3n) {
+  --bot-image: url("/robots/violet.svg");
+  --bot-phase: -4.1s;
+}
+.site-content :is([data-robot-grid="true"] > div,.robot-tile)::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  right: 12px;
+  top: -43px;
+  width: 50px;
+  height: 44px;
+  background: var(--bot-image) center / contain no-repeat;
+  filter: drop-shadow(0 4px 3px rgb(13 49 72 / .16));
+}
+.site-content [data-robot-grid="true"] > .robot-tile > div { height: 100%; }
+@keyframes tecra-card-hover {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+@keyframes tecra-bot-patrol {
+  0%,100% { transform: translate3d(0,0,0) rotate(4deg); }
+  50% { transform: translate3d(-10px,-5px,0) rotate(-6deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site-content :is([data-robot-grid="true"] > div,.robot-tile) {
+    animation: tecra-card-hover 6s ease-in-out var(--bot-phase) infinite;
+  }
+  .site-content :is([data-robot-grid="true"] > div,.robot-tile)::after {
+    animation: tecra-bot-patrol 4s ease-in-out var(--bot-phase) infinite;
+  }
+  .site-content :is([data-robot-grid="true"] > div,.robot-tile):hover,
+  .site-content :is([data-robot-grid="true"] > div,.robot-tile):focus-within,
+  html[data-cards-paused="true"] .site-content :is([data-robot-grid="true"] > div,.robot-tile) {
+    animation-play-state: paused;
+  }
+  .site-content :is([data-robot-grid="true"] > div,.robot-tile)::after { animation-play-state: inherit; }
+}
+@media print {
+  .site-content :is([data-robot-grid="true"] > div,.robot-tile) { animation: none; margin-block-start: 0; }
+  .site-content :is([data-robot-grid="true"] > div,.robot-tile)::after { display:none; }
+}

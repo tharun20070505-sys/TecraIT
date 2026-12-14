@@ -111,10 +111,10 @@ export function FacultyDirectoryClient({ faculty }: FacultyDirectoryClientProps)
       {/* Mirrored Faculty Cards Grid: Image on LEFT, Details on RIGHT */}
       {filteredList.length > 0 ? (
         <Reveal key={`${searchQuery}-${designationFilter}`} effect="fade" duration={motionTokens.durationFilter} observe={false}>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div data-robot-grid="true" className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {filteredList.map((member) => (
-            <div
-              key={member.id}
+            <div key={member.id} className="robot-tile">
+              <div
               className="relative bg-white rounded-xl border border-sand shadow-xs p-6 flex flex-col sm:flex-row gap-6 overflow-hidden group"
             >
               {/* 3px Top Card Border in Royal Blue */}
@@ -191,6 +191,7 @@ export function FacultyDirectoryClient({ faculty }: FacultyDirectoryClientProps)
                   )}
                 </div>
               </div>
+            </div>
             </div>
           ))}
         </div>
