@@ -430,8 +430,7 @@ export function Navbar({ clubs = [] }: NavbarProps) {
         {tneaCode && tneaCode !== "2738" && <span>TNEA {tneaCode}</span>}
       </div>
       <Link href="/" className="tecra-brand">
-        <Image loading="eager" fetchPriority="low" unoptimized className="tecra-symbol" width={236} height={210} src="/images/logos/college-symbol.webp" alt="Rathinam college logo" />
-        <Image loading="eager" fetchPriority="low" unoptimized className="tecra-wordmark" width={550} height={203} src="/images/logos/college-wordmark.webp" alt="Rathinam Institute of Technology (Autonomous)" />
+        <Image priority unoptimized className="tecra-college-lockup" width={2160} height={720} src="/images/logos/rathinam-transparent.png" alt="Rathinam Institute of Technology – Athipalayam. Celebrate life." />
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={342} height={210} src="/images/logos/naac-grade-a-plus.png" alt="NAAC A+ accredited" />
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
         <Image loading="eager" fetchPriority="low" unoptimized width={220} height={220} className="tecra-emblem" src="/images/logos/tecra-dragon-phoenix.webp"

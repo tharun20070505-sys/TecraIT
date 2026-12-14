@@ -97,3 +97,7 @@
 .tecra-head .tecra-brand:focus-visible {outline-color:#9b3900}
 .tecra-head .tecra-pill .tecra-mobile, .tecra-head .tecra-pill > button {color:white}
 .tecra-head .tecra-tools a:hover {color:#ffd196}
+
+/* Full college identity occupies the original symbol and wordmark columns. */
+.tecra-brand .tecra-college-lockup {grid-column:span 2;width:100%;height:auto;max-height:100px;object-fit:contain}
+@media(max-width:840px){.tecra-brand .tecra-college-lockup{max-height:80px}}
