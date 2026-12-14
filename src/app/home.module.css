@@ -1,15 +1,10 @@
 .home {
   position: relative;
   isolation: isolate;
-  clip-path: inset(0);
+  overflow-x: clip;
 }
 
-.backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-}
+
 
 .home > section {
   background: transparent;
@@ -34,22 +29,6 @@
 
 .home :global(.text-text-muted) {
   color: #242424;
-}
-
-.home h1 {
-  color: black;
-  text-shadow: none;
-}
-
-.home h1 > span[aria-hidden] {
-  text-shadow: 1px 1px 0 black;
-}
-
-.home h1 > span:last-child {
-  display: table;
-  padding: 0.08em 0.25em;
-  background: rgb(255 255 255 / 84%);
-  font-weight: 800;
 }
 
 /* Academic content runs from the Why IT section through the campus reel. */

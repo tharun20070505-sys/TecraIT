@@ -14,6 +14,12 @@ function sculpture(shape: string, i: number): Point {
   const b = tau * j / 12;
   const v = j / 11 - 0.5;
   switch (shape) {
+    case "Neural network": {
+      const layer = Math.floor(j / 3);
+      const node = j % 3;
+      const r = .083 + .02 * sin(7*a);
+      return [(layer-1.5)*.51 + r*cos(a), (node-1)*.55+r*sin(a), .26*cos(layer+node)+r*sin(3*a)];
+    }
     case "Globe": {
       const y = 2 * i / 1152 - 1;
       const r = Math.sqrt(1 - y * y);
@@ -70,10 +76,39 @@ export function BannerArt({ shape }: { shape: string }) {
     function paint() {
       if (!ctx) return;
       const t = phase.current;
-      const yaw = .48 + (shape === "Signal" || shape === "Frames" ? .45 * sin(t) : t);
+      const yaw = shape === "Neural network" ? .36*sin(t) : .48 + (shape === "Signal" || shape === "Frames" ? .45 * sin(t) : t);
       const tilt = -.27 + .22 * sin(t * 1.5);
       const c = cos(yaw), s = sin(yaw), ct = cos(tilt), st = sin(tilt);
       ctx.clearRect(0, 0, 480, 480);
+      const pen = ctx;
+      function project(x:number,y:number,z:number) {
+        const depth=z*c-x*s;
+        const k=4/(4-depth*ct-y*st);
+        return [240+(x*c+z*s)*170*k,240+(y*ct-depth*st)*170*k] as const;
+      }
+      if(shape==="Neural network"){
+        for(let l=0;l<3;l++) for(let i=0;i<3;i++) for(let j=0;j<3;j++){
+          const [x,y]=project((l-1.5)*.51,(i-1)*.55,.26*cos(l+i));
+          const [u,v]=project((l-.5)*.51,(j-1)*.55,.26*cos(l+1+j));
+          pen.globalAlpha=.34;pen.strokeStyle="#96eae2";pen.lineWidth=1.6;
+          pen.beginPath();pen.moveTo(x,y);pen.lineTo(u,v);pen.stroke();
+          const f=(t*1.2+i*.19+j*.15+3-l)%3;
+          if(f<1){pen.globalAlpha=1;pen.fillStyle="#ffdc94";pen.beginPath();pen.arc(x+(u-x)*f,y+(v-y)*f,3.2,0,tau);pen.fill();}
+        }
+      }
+      if(shape==="Globe"){
+        for(const [lat,lon] of [[42,-71],[47,8],[1,104]]){
+          pen.beginPath();
+          for(let i=0;i<=48;i++){
+            const f=i/48, a=(11+(lat-11)*f)*tau/360, b=(77+(lon-77)*f-60)*tau/360;
+            const r=1+.21*sin(Math.PI*f);
+            const [x,y]=project(r*cos(a)*sin(b),-r*sin(a),r*cos(a)*cos(b));
+            pen.lineTo(x,y);
+            if(i===48||i===0||i===Math.floor(t*24)%48){pen.fillStyle="#ffdf9c";pen.globalAlpha=1;pen.fillRect(x-4,y-4,8,8);}
+          }
+          pen.strokeStyle="#ffdf9c";pen.globalAlpha=.8;pen.lineWidth=2;pen.stroke();
+        }
+      }
       points.forEach(([x, y, z], i) => {
         const depth = z * c - x * s;
         const k = 4 / (4 - depth * ct - y * st);
@@ -145,7 +180,7 @@ export function BannerArt({ shape }: { shape: string }) {
     <div className="relative mx-auto w-40 shrink-0 sm:w-52 lg:w-64">
       <canvas ref={canvas} width={480} height={480} tabIndex={0} role="img"
         aria-label={shape + " in 3D. Drag horizontally or use arrow keys to turn."}
-        className="block w-full touch-pan-y cursor-grab rounded-full active:cursor-grabbing"
+        className="block aspect-square w-full touch-pan-y cursor-grab rounded-full active:cursor-grabbing"
         style={{ background: "radial-gradient(circle, #101935ef 0%, #101935ad 50%, transparent 72%)" }} />
       <button type="button" onClick={() => setPaused(!paused)}
         aria-label={paused ? "Play sculpture animation" : "Pause sculpture animation"}

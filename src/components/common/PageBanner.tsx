@@ -6,11 +6,11 @@ import { RevealText } from "./RevealText";
 import { motionTokens } from "@/lib/motion";
 
 const artByTitle: Record<string, string> = {
-  "About Department": "Ribbon",
-  "Faculty Directory": "Helix",
+  "About Department": "Globe",
+  "Faculty Directory": "Neural network",
   "Department Gallery": "Frames",
   "Department and College Events": "Firework",
-  "Student Clubs and Societies": "Knot",
+  "Student Clubs and Societies": "Neural network",
   "Career and Placements": "Ascent",
   "Inquiry Portal and Contact": "Signal",
   "Alumni Network": "Globe",

@@ -153,34 +153,17 @@ export function animateMotion(element: Element, options: MotionOptions): Animati
     return null;
   }
   const css = getComputedStyle(document.documentElement);
-  const distance = css.getPropertyValue("--motion-distance").trim() || `${motionTokens.distance}px`;
-  const smallDistance = css.getPropertyValue("--motion-distance-small").trim() || `${motionTokens.smallDistance}px`;
   const easing = css.getPropertyValue("--motion-ease").trim() || motionTokens.ease;
   const safeDelay = reduced ? 0 : delay;
-  const safeDuration = reduced ? Math.min(duration, motionTokens.durationReduced) : duration;
+  const safeDuration = reduced ? 0 : Math.min(duration, 360);
 
   let frames: Keyframe[];
   if (effect === "bar") {
     frames = [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }];
-  } else if (effect === "row" || effect === "fade" || reduced) {
-    frames = [{ opacity: 0 }, { opacity: 1 }];
-  } else if (effect === "eyebrow") {
-    frames = [
-      { opacity: 0, transform: `translate3d(0, ${smallDistance}, 0)` },
-      { opacity: 1, transform: "translate3d(0, 0, 0)" },
-    ];
   } else {
-    frames = [
-      { opacity: 0, transform: `translate3d(0, ${distance}, 0)` },
-      { opacity: 1, transform: "translate3d(0, 0, 0)" },
-    ];
+    frames = [{ opacity: .65 }, { opacity: 1 }];
   }
-
-  element.style.willChange = effect === "row" || effect === "fade"
-    ? "opacity"
-    : effect === "bar"
-      ? "transform"
-      : "opacity, transform";
+  element.style.willChange = effect === "bar" ? "transform" : "opacity";
   const animation = element.animate(frames, {
     duration: safeDuration,
     delay: safeDelay,

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import Image from "next/image";
+import { CurriculumLab } from "@/components/common/CurriculumLab";
 import styles from "./home.module.css";
 import { HeroSection } from "@/components/home/HeroSection";
 import { TneaCounsellingHighlight } from "@/components/home/TneaCounsellingHighlight";
@@ -52,17 +52,15 @@ export default async function HomePage() {
 
   return (
     <div className={styles.home}>
-      <div className={styles.backdrop} aria-hidden="true">
-        <Image src="/images/home-campus-day.webp" alt="" fill preload sizes="100vw" quality={80} className="object-cover" />
-      </div>
       <HeroSection
         lineOne={heroPresentation.heroTitleLineOne}
         lineTwo={heroPresentation.heroTitleLineTwo}
-        secondsPerText={heroPresentation.heroTextSeconds}
       />
 
       {/* Prominent, centered TNEA counselling information */}
       <TneaCounsellingHighlight />
+
+      <CurriculumLab />
 
       {/* 2. Quick Metrics in Deep-Navy Band */}
       <QuickMetrics metrics={quickMetrics} />
