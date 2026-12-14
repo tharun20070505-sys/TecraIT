@@ -55,11 +55,11 @@ export function CurriculumLab(){
         <div role="group" aria-label="Choose a curriculum example" className="flex flex-wrap gap-2">
           {examples.map((entry,i)=><button type="button" key={entry.country} aria-pressed={selected===i}
             onClick={()=>{select(i);respond(null);}}
-            className="rounded-full border border-[#7393a5] px-5 py-3 font-semibold"
-            style={{background:selected===i?"#9ce4d8":"transparent",color:selected===i?"#172e40":"#edf6fc"}}>{entry.country}</button>)}
+            className="rounded-full border border-[#b08a6c] px-5 py-3 font-semibold"
+            style={{background:selected===i?"#ffac63":"transparent",color:selected===i?"#20150c":"#fff3df"}}>{entry.country}</button>)}
         </div>
         <div className="mt-6 grid overflow-hidden rounded-3xl bg-white shadow-sm lg:grid-cols-[35%_1fr]">
-          <div className="flex flex-col justify-center gap-4 p-6 md:p-9" style={{background:"linear-gradient(145deg,#203449,#255461)",color:"white"}}>
+          <div className="flex flex-col justify-center gap-4 p-6 md:p-9" style={{background:"linear-gradient(145deg,#211d1a,#55301d)",color:"white"}}>
             <BannerArt shape={item.art}/>
             <p className="text-sm font-medium" style={{color:"#ffcaa6"}}>{item.university}</p>
             <h3 className="text-3xl font-bold" style={{color:"white"}}>{item.topic}</h3>
@@ -73,7 +73,7 @@ export function CurriculumLab(){
               <legend className="font-semibold">{item.question}</legend>
               {item.choices.map((choice,i)=><button type="button" key={choice} aria-pressed={answer===i}
                 className="mb-2 block w-full rounded-xl border px-4 py-3 text-left"
-                style={{borderColor:answer===i?"#94e1d5":"#688096",background:answer===i?"#26545a":"#293d51"}}
+                style={{borderColor:answer===i?"#ffb371":"#947761",background:answer===i?"#633619":"#342b24"}}
                 onClick={()=>respond(i)}>{choice}</button>)}
             </fieldset>
             <p role="status" className="min-h-20 text-sm">{answer!==null && <><b>{answer===item.correct?"Correct. ":"Try again. "}</b>{item.explanation}</>}</p>

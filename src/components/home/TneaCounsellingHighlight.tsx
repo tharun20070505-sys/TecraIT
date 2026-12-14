@@ -15,7 +15,7 @@ export function TneaCounsellingHighlight() {
       aria-labelledby="tnea-highlight-title"
     >
       <Reveal className="mx-auto w-full max-w-5xl" animateOnMount>
-      <div className="rounded-2xl border border-gold/40 bg-gradient-to-br from-midnight via-[#142451] to-midnight px-6 py-7 text-center text-white shadow-[0_18px_55px_rgba(12,21,53,0.18)] sm:px-10 sm:py-9">
+      <div className="rounded-2xl border border-gold/40 bg-gradient-to-br from-midnight via-[#452c20] to-midnight px-6 py-7 text-center text-white shadow-[0_18px_55px_rgba(40,22,11,0.18)] sm:px-10 sm:py-9">
         <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-gold sm:text-sm">
           Important Admission Information
         </p>

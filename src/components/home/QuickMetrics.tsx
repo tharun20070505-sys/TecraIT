@@ -46,7 +46,7 @@ export function QuickMetrics({ metrics }: QuickMetricsProps) {
                     </span>
                   )}
                 </div>
-                <span aria-hidden="true" className="mt-3 h-1 w-9 origin-left bg-[#88dfd3] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-x-150" />
+                <span aria-hidden="true" className="mt-3 h-1 w-9 origin-left bg-[#ff9a50] motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-x-150" />
                 <Reveal effect="fade" className="mt-2">
                   <div className="text-[15px] font-black tracking-wide text-text uppercase text-left">
                     {metric.label}

@@ -111,7 +111,7 @@ export function WordReelStrip({ items: propItems, className, style, fullWidth = 
       style={{
         width: "100%",
         height: fullWidth ? "38px" : "40px",
-        background: fullWidth ? "#374151" : "rgba(0, 0, 0, 0.90)",
+        background: fullWidth ? "#33251e" : "rgba(0, 0, 0, 0.90)",
         border: fullWidth ? "none" : "1px solid rgba(255, 255, 255, 0.15)",
         borderBottom: fullWidth ? "1px solid rgba(255, 255, 255, 0.15)" : undefined,
         borderRadius: fullWidth ? "0px" : "6px",

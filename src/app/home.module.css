@@ -4,7 +4,7 @@
   overflow-x: clip;
 }
 @media screen {
-  .home > section:not(:first-of-type) {background-color: #233448;}
-  .home > section:nth-of-type(even) {background-color: #293e52;}
-  .home section[aria-labelledby="why-it-heading"] {background-color:#203346;}
+  .home > section:not(:first-of-type) {background-color: #201c19;}
+  .home > section:nth-of-type(even) {background-color: #2a221e;}
+  .home section[aria-labelledby="why-it-heading"] {background-color:#191817;}
 }

@@ -99,10 +99,10 @@ function DropdownPanel({
         ...(alignRight ? { right: 0 } : { left: 0 }),
         minWidth: "290px",
         zIndex: 100,
-        background: "#072840",
+        background: "#231c18",
         border: "1px solid rgba(255,255,255,0.18)",
         borderRadius: "10px",
-        boxShadow: "0 20px 50px rgba(5,33,52,0.42), 0 4px 20px rgba(0,0,0,0.5)",
+        boxShadow: "0 20px 50px rgba(24,14,8,0.42), 0 4px 20px rgba(0,0,0,0.5)",
         overflow: "hidden",
       }}
       onClick={(e) => e.stopPropagation()}
@@ -179,7 +179,7 @@ function DropdownPanel({
                   aria-hidden="true"
                 >
                   {logo ? (
-                    <Image src={logo} alt="" width={20} height={20} style={{ objectFit: "contain" }} />
+                    <Image src={logo} alt="" width={20} height={20} style={{ objectFit: "contain", background:"#fff9f0", borderRadius:4 }} />
                   ) : (
                     "›"
                   )}

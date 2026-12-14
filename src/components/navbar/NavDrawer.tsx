@@ -111,10 +111,10 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
       />
 
       {/* Drawer panel */}
-      <div className="relative z-10 w-full max-w-[400px] bg-[#082e47] text-white flex flex-col h-full overflow-y-auto border-l border-[#006a70]">
+      <div className="relative z-10 w-full max-w-[400px] bg-[#2b1c13] text-white flex flex-col h-full overflow-y-auto border-l border-[#963e0a]">
 
         {/* ── Header ──────────────────────────────────────────────────────── */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-[#006a70] shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[#963e0a] shrink-0">
           <Link
             href="/"
             onClick={onClose}
@@ -122,7 +122,7 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
             aria-label="TECRA home"
           >
             <div className="relative h-9 w-9 bg-white p-0.5 shrink-0 flex items-center justify-center">
-              <Image src={logoSrc} alt="TECRA logo" width={36} height={36} className="object-contain" />
+              <Image src={logoSrc} alt="TECRA logo" width={36} height={36} className="rounded-md bg-[#fff9f0] object-contain p-0.5" />
             </div>
             <div>
               <div
@@ -144,7 +144,7 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="w-[44px] h-[44px] flex items-center justify-center bg-[#006a70] text-white hover:bg-[#00525c] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 shrink-0"
+            className="w-[44px] h-[44px] flex items-center justify-center bg-[#963e0a] text-white hover:bg-[#793009] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
@@ -152,11 +152,11 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
 
         {/* ── Utility buttons ──────────────────────────────────────────────── */}
         {(isPhoneValid || brochureUrl) && (
-          <div className="px-5 py-4 border-b border-[#006a70] space-y-2.5 shrink-0">
+          <div className="px-5 py-4 border-b border-[#963e0a] space-y-2.5 shrink-0">
             {isPhoneValid && (
               <a
                 href={`tel:${phone.replace(/[^0-9+]/g, "")}`}
-                className="w-full min-h-[48px] flex items-center justify-center gap-2.5 rounded-full bg-[#006a70] text-white font-body font-bold text-[14px] hover:bg-[#00525c] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                className="w-full min-h-[48px] flex items-center justify-center gap-2.5 rounded-full bg-[#963e0a] text-white font-body font-bold text-[14px] hover:bg-[#793009] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
               >
                 <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Call us</span>
@@ -170,7 +170,7 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full min-h-[48px] flex items-center justify-center gap-2.5 rounded-full border border-[#006a70] text-white font-body font-bold text-[14px] hover:bg-[#12475b] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                className="w-full min-h-[48px] flex items-center justify-center gap-2.5 rounded-full border border-[#963e0a] text-white font-body font-bold text-[14px] hover:bg-[#543723] transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
               >
                 <FileText className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <span>Department Brochure</span>
@@ -217,7 +217,7 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
                     expanded
                       ? "bg-white/10 text-white border border-white/15 shadow-sm"
                       : active
-                      ? "bg-[#12475b] text-white border-l-[3px] border-gold"
+                      ? "bg-[#543723] text-white border-l-[3px] border-gold"
                       : "text-white/90 hover:bg-white/5 hover:text-white"
                   }`}
                 >
@@ -272,7 +272,7 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
         </nav>
 
         {/* ── Footer: privacy + social ────────────────────────────────────── */}
-        <div className="px-5 py-4 border-t border-[#006a70] space-y-3 shrink-0">
+        <div className="px-5 py-4 border-t border-[#963e0a] space-y-3 shrink-0">
           <div className="flex items-center justify-between text-[13px] text-[#BDBDBD]">
             <Link
               href="/privacy"
@@ -293,7 +293,7 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="px-3 py-1.5 text-[12px] font-semibold text-[#BDBDBD] border border-[#006a70] hover:text-white hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                  className="px-3 py-1.5 text-[12px] font-semibold text-[#BDBDBD] border border-[#963e0a] hover:text-white hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                 >
                   LinkedIn
                 </a>
@@ -304,7 +304,7 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="px-3 py-1.5 text-[12px] font-semibold text-[#BDBDBD] border border-[#006a70] hover:text-white hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                  className="px-3 py-1.5 text-[12px] font-semibold text-[#BDBDBD] border border-[#963e0a] hover:text-white hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                 >
                   Instagram
                 </a>
@@ -315,7 +315,7 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Twitter / X"
-                  className="px-3 py-1.5 text-[12px] font-semibold text-[#BDBDBD] border border-[#006a70] hover:text-white hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                  className="px-3 py-1.5 text-[12px] font-semibold text-[#BDBDBD] border border-[#963e0a] hover:text-white hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                 >
                   Twitter
                 </a>
@@ -326,7 +326,7 @@ export function NavDrawer({ isOpen, onClose, clubs = [], navItems = [] }: NavDra
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="YouTube"
-                  className="px-3 py-1.5 text-[12px] font-semibold text-[#BDBDBD] border border-[#006a70] hover:text-white hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+                  className="px-3 py-1.5 text-[12px] font-semibold text-[#BDBDBD] border border-[#963e0a] hover:text-white hover:border-white transition-colors focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
                 >
                   YouTube
                 </a>
