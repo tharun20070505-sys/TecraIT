@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ProgramOverview } from "@/types";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { DepartmentContentNotice } from "@/components/common/DepartmentContentNotice";
@@ -59,10 +60,10 @@ export function ProgramOverviewSection({ overview }: ProgramOverviewProps) {
 
           <div className="bg-ivory px-6 py-4 border-t border-sand flex flex-col sm:flex-row items-start sm:items-center justify-between text-[14px] text-text-muted gap-2">
             <span className="text-blue-text font-medium">
-              Syllabus structured according to AICTE Model Curriculum standards.
+              <Link href="/curriculum" className="underline">View semester courses, credits and electives →</Link>
             </span>
             <span className="text-[13px] text-text-muted">
-              Updated regularly in coordination with Board of Studies.
+              Regulations 2024
             </span>
           </div>
         </div>

@@ -43,6 +43,9 @@ function useNavItems(clubs: Club[]): DbNavItem[] {
   const activeClubs = clubs.length > 0 ? clubs : clubsData;
 
   return items.map((item) => {
+    if (item.href === "/about" && item.type === "dropdown" && !item.children?.some(child => child.href === "/curriculum")) {
+      return {...item, children: [...(item.children ?? []), {label:"IT Curriculum", href:"/curriculum", order:6, visible:true}]};
+    }
     if (item.type === "auto" && item.autoSource === "clubs") {
       return {
         ...item,
@@ -60,6 +63,7 @@ function useNavItems(clubs: Club[]): DbNavItem[] {
 
 // ─── Dropdown Metadata for Submenus ──────────────────────────────────────────
 const ITEM_META: Record<string, { desc: string }> = {
+  "/curriculum": { desc: "Semester courses, credits and elective choices" },
   "/about":                       { desc: "Academic profile, history and overview" },
   "/about#vision":                { desc: "Vision, mission and programme goals" },
   "/about#peo-pso":               { desc: "Programme educational objectives and outcomes" },

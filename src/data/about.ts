@@ -10,39 +10,34 @@ export const aboutData: AboutContent = {
   introImageUrl: "/images/about/about-placeholder.png",
   introImageCaption: "Information Technology Computing and Networking Laboratory, Rathinam Institute of Technology",
   visionTitle: "Department Vision",
-  visionText:
-    "To develop into a recognized center of excellence in Information Technology education and research, producing competent, socially responsible, and innovative computing professionals equipped to address regional and global engineering challenges.",
+  visionText: "To be a centre of excellence in Information Technology education and research, fostering innovation, leadership, and technological competence in students, empowering them to address global challenges and contribute to the advancement of society.",
   missionTitle: "Department Mission",
   missionItems: [
-    {
-      id: "m1",
-      number: "Mission 1",
-      title: "Academic Excellence",
-      description:
-        "Deliver a structured, relevant curriculum in computing sciences through focused teaching methodologies, hands-on laboratory experiences, and reliable computing infrastructure.",
-    },
-    {
-      id: "m2",
-      number: "Mission 2",
-      title: "Research and Innovation",
-      description:
-        "Foster an academic research ecosystem encouraging students and faculty to investigate applied computing problems and publish scholarly work.",
-    },
-    {
-      id: "m3",
-      number: "Mission 3",
-      title: "Industry Collaboration",
-      description:
-        "Cultivate sustained partnerships with technology organizations to facilitate internships, technical certifications, real-world project mentorship, and placement opportunities.",
-    },
-    {
-      id: "m4",
-      number: "Mission 4",
-      title: "Ethical and Social Leadership",
-      description:
-        "Instill professional ethics, collaborative teamwork, environmental awareness, and a lifelong commitment to learning in computing engineering practice.",
-    },
-  ],
+  {
+    "id": "m1",
+    "number": "Mission 1",
+    "title": "Provide Quality Education",
+    "description": "To deliver a comprehensive and industry-relevant curriculum that equips students with the technical, analytical, and problem-solving skills necessary for a successful career in IT."
+  },
+  {
+    "id": "m2",
+    "number": "Mission 2",
+    "title": "Promote Research and Innovation",
+    "description": "To encourage research initiatives, innovation, and collaboration with industry and academia, enabling students and faculty to develop cutting-edge technologies and solutions."
+  },
+  {
+    "id": "m3",
+    "number": "Mission 3",
+    "title": "Develop Leadership and Teamwork",
+    "description": "To nurture leadership qualities, communication skills, and teamwork among students, preparing them to excel in multidisciplinary and multicultural environments."
+  },
+  {
+    "id": "m4",
+    "number": "Mission 4",
+    "title": "Continuous Learning and Adaptation",
+    "description": "To promote lifelong learning and adaptability in a rapidly evolving technological world, enabling students to remain competitive in their professional careers."
+  }
+],
   peos: [
     {
       id: "peo-1",
@@ -70,111 +65,85 @@ export const aboutData: AboutContent = {
     },
   ],
   pos: [
-    {
-      id: "po-1",
-      code: "PO 1",
-      title: "Engineering Knowledge",
-      description:
-        "Apply the knowledge of mathematics, science, engineering fundamentals, and an engineering specialization to the solution of complex engineering problems.",
-    },
-    {
-      id: "po-2",
-      code: "PO 2",
-      title: "Problem Analysis",
-      description:
-        "Identify, formulate, review research literature, and analyze complex engineering problems reaching substantiated conclusions using first principles of mathematics, natural sciences, and engineering sciences.",
-    },
-    {
-      id: "po-3",
-      code: "PO 3",
-      title: "Design/Development of Solutions",
-      description:
-        "Design solutions for complex engineering problems and design system components or processes that meet the specified needs with appropriate consideration for the public health and safety, and the cultural, societal, and environmental considerations.",
-    },
-    {
-      id: "po-4",
-      code: "PO 4",
-      title: "Conduct Investigations of Complex Problems",
-      description:
-        "Use research-based knowledge and research methods including design of experiments, analysis and interpretation of data, and synthesis of the information to provide valid conclusions.",
-    },
-    {
-      id: "po-5",
-      code: "PO 5",
-      title: "Modern Tool Usage",
-      description:
-        "Create, select, and apply appropriate techniques, resources, and modern engineering and IT tools including prediction and modeling to complex engineering activities with an understanding of the limitations.",
-    },
-    {
-      id: "po-6",
-      code: "PO 6",
-      title: "The Engineer and Society",
-      description:
-        "Apply reasoning informed by the contextual knowledge to assess societal, health, safety, legal, and cultural issues and the consequent responsibilities relevant to the professional engineering practice.",
-    },
-    {
-      id: "po-7",
-      code: "PO 7",
-      title: "Environment and Sustainability",
-      description:
-        "Understand the impact of the professional engineering solutions in societal and environmental contexts, and demonstrate the knowledge of, and need for sustainable development.",
-    },
-    {
-      id: "po-8",
-      code: "PO 8",
-      title: "Ethics",
-      description:
-        "Apply ethical principles and commit to professional ethics and responsibilities and norms of the engineering practice.",
-    },
-    {
-      id: "po-9",
-      code: "PO 9",
-      title: "Individual and Team Work",
-      description:
-        "Function effectively as an individual, and as a member or leader in diverse teams, and in multidisciplinary settings.",
-    },
-    {
-      id: "po-10",
-      code: "PO 10",
-      title: "Communication",
-      description:
-        "Communicate effectively on complex engineering activities with the engineering community and with society at large, such as, being able to comprehend and write effective reports and design documentation, make effective presentations, and give and receive clear instructions.",
-    },
-    {
-      id: "po-11",
-      code: "PO 11",
-      title: "Project Management and Finance",
-      description:
-        "Demonstrate knowledge and understanding of the engineering and management principles and apply these to one’s own work, as a member and leader in a team, to manage projects and in multidisciplinary environments.",
-    },
-    {
-      id: "po-12",
-      code: "PO 12",
-      title: "Life-Long Learning",
-      description:
-        "Recognize the need for, and have the preparation and ability to engage in independent and life-long learning in the broadest context of technological change.",
-    },
-  ],
+  {
+    "id": "po-1",
+    "code": "PO 1",
+    "title": "Engineering Knowledge",
+    "description": "Apply knowledge of mathematics, natural science, computing, engineering fundamentals and an engineering specialization for the solution of complex engineering problems."
+  },
+  {
+    "id": "po-2",
+    "code": "PO 2",
+    "title": "Problem analysis",
+    "description": "Identify, formulate, review research literature and analyze complex engineering problems reaching substantiated conclusions with consideration for sustainable development."
+  },
+  {
+    "id": "po-3",
+    "code": "PO 3",
+    "title": "Design/ development of solutions",
+    "description": "Design creative solutions for complex engineering problems and design/develop systems/components/processes to meet identified needs with consideration for the public health and safety, whole-life cost, net zero carbon, culture, society and environment as required."
+  },
+  {
+    "id": "po-4",
+    "code": "PO 4",
+    "title": "Conduct investigations of complex problems",
+    "description": "Conduct investigations of complex engineering problems using research-based knowledge including design of experiments, modelling, analysis & interpretation of data to provide valid conclusions."
+  },
+  {
+    "id": "po-5",
+    "code": "PO 5",
+    "title": "Engineering Tool Usage",
+    "description": "Create, select and apply appropriate techniques, resources and modern engineering & IT tools, including prediction and modelling recognizing their limitations to solve complex engineering problems."
+  },
+  {
+    "id": "po-6",
+    "code": "PO 6",
+    "title": "The Engineer and the World",
+    "description": "Analyze and evaluate societal and environmental aspects while solving complex engineering problems for its impact on sustainability with reference to economy, health, safety, legal framework, culture and environment."
+  },
+  {
+    "id": "po-7",
+    "code": "PO 7",
+    "title": "Ethics",
+    "description": "Apply ethical principles and commit to professional ethics, human values, diversity and inclusion; adhere to National & International laws."
+  },
+  {
+    "id": "po-8",
+    "code": "PO 8",
+    "title": "Individual and Collaborative Team Work",
+    "description": "Function effectively as an individual, and as a member or leader in diverse/multi-disciplinary teams."
+  },
+  {
+    "id": "po-9",
+    "code": "PO 9",
+    "title": "Communication",
+    "description": "Communicate effectively and inclusively within the engineering community and society at large, such as being able to comprehend and write effective reports and design documentation, make effective presentations considering cultural, language, and learning differences."
+  },
+  {
+    "id": "po-10",
+    "code": "PO 10",
+    "title": "Project management and finance",
+    "description": "Apply knowledge and understanding of engineering management principles and economic decision-making and apply these to one’s own work, as a member and leader in a team, and to manage projects and in multidisciplinary environments."
+  },
+  {
+    "id": "po-11",
+    "code": "PO 11",
+    "title": "Life-long learning",
+    "description": "Recognize the need for, and have the preparation and ability to engage in independent and life-long learning in the broadest context of technological change."
+  }
+],
   psos: [
-    {
-      id: "pso-1",
-      code: "PSO 1",
-      description:
-        "Have proficiency in programming skills to design, develop, and apply appropriate techniques to solve complex engineering problems.",
-    },
-    {
-      id: "pso-2",
-      code: "PSO 2",
-      description:
-        "Have knowledge to build, automate, and manage business solutions using cutting-edge technologies.",
-    },
-    {
-      id: "pso-3",
-      code: "PSO 3",
-      description:
-        "Have excitement towards research in applied computer technologies.",
-    },
-  ],
+  {
+    "id": "pso-1",
+    "code": "PSO 1",
+    "description": "Have proficiency in programming skills to design, develop and apply appropriate techniques, to solve complex engineering problems."
+  },
+  {
+    "id": "pso-2",
+    "code": "PSO 2",
+    "description": "Have knowledge to build, automate and manage business solutions using cutting edge technologies and excitement towards research in applied computer technologies."
+  }
+],
   reelImages: [
     {
       id: "ar-1",

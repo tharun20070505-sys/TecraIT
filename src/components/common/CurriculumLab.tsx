@@ -6,12 +6,12 @@ import { BannerArt } from "./BannerArt";
 const examples = [
   {
     country: "India", university: "Rathinam Institute of Technology", topic: "AI in the IT curriculum",
-    overview: "Our B.Tech IT programme combines algorithms, artificial intelligence, cloud computing and cybersecurity with practical projects and faculty coaching.",
+    overview: "Semester IV includes Artificial Intelligence and Machine Learning (24CS3491), a four-credit course with three weekly lecture periods and two practical periods.",
     project: "Build a help desk that sorts student questions by topic. Ask an AI assistant to suggest categories, then check its choices with a faculty mentor.",
     question: "The AI is uncertain about a student’s question. What should happen next?",
     choices: ["Send it for human review", "Accept the top guess automatically"], correct: 0,
     explanation: "A person can check ambiguous requests and correct the category before the question reaches the wrong team.",
-    url: "/about", link: "Explore our department", art: "Neural network"
+    url: "/curriculum", link: "Browse all eight semesters", art: "Neural network"
   },
   {
     country: "USA", university: "MIT", topic: "AI and decision making",
@@ -50,8 +50,8 @@ export function CurriculumLab(){
     <section id="curriculum-lab" aria-labelledby="lab-title" className="px-5 py-14 md:px-12">
       <div className="mx-auto max-w-6xl">
         <p className="text-xs font-bold tracking-[.2em] uppercase">Global perspectives · B.Tech IT</p>
-        <h2 id="lab-title" className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">AI-integrated learning and international curricula</h2>
-        <p className="my-5 max-w-3xl">Compare our autonomous curriculum, affiliated to Anna University, with selected courses abroad. Try a practice project and get feedback on your answer.</p>
+        <h2 id="lab-title" className="mt-3 text-3xl font-bold tracking-tight md:text-5xl">IT curriculum and international course examples</h2>
+        <p className="my-5 max-w-3xl">Explore the 2024 IT curriculum alongside selected courses abroad. Try a practice project and get feedback on your answer.</p>
         <div role="group" aria-label="Choose a curriculum example" className="flex flex-wrap gap-2">
           {examples.map((entry,i)=><button type="button" key={entry.country} aria-pressed={selected===i}
             onClick={()=>{select(i);respond(null);}}

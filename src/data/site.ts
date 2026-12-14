@@ -154,14 +154,14 @@ export const whyItCards: WhyItCard[] = [
 export const programOverview: ProgramOverview = {
   title: "Why Choose B.Tech Information Technology at Rathinam Institute of Technology?",
   description:
-    "Engineering education should be active, grounded, and human-first. At Rathinam Institute of Technology, the Department of Information Technology pairs classical computational theory with continuous project work, close faculty mentorship, and active industry problem solving in Coimbatore's thriving industrial corridor.",
+    "Start with C and Python, then study algorithms, operating systems and databases. Semester IV introduces AI and machine learning. Later semesters cover full stack development, networking, distributed computing and project work.",
   details: [
     { label: "Degree Conferred", value: "Bachelor of Technology (B.Tech in Information Technology)" },
-    { label: "Curriculum Standard", value: "Autonomous Scheme affiliated to Anna University, Chennai" },
-    { label: "Programme Duration", value: "4 Academic Years / 8 Intensive Semesters" },
-    { label: "Total Degree Credits", value: "162 Credits (Outcome-Based Education framework)" },
-    { label: "Laboratory Practice", value: "6 Hands-On Computing Laboratories & Open Innovation Hub" },
-    { label: "Industry Immersion", value: "Mandatory Semester Internships & Capstone Projects" },
+    { label: "Curriculum Standard", value: "Regulations 2024 · Choice Based Credit System" },
+    { label: "Programme Duration", value: "4 years · 8 semesters" },
+    { label: "Total Degree Credits", value: "161 credits in the programme summary • See semester tables for differences" },
+    { label: "Laboratory Practice", value: "Programming, databases, operating systems, full stack and mobile development" },
+    { label: "Industry Immersion", value: "Two-week summer internship, mini-project and two-phase project work" },
   ],
 };
 

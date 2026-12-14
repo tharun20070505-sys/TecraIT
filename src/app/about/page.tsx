@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageBanner } from "@/components/common/PageBanner";
@@ -202,7 +203,7 @@ export default function AboutPage() {
 
             <div className="bg-ivory px-6 py-4 border-t border-sand flex items-center justify-between text-[14px] text-text-muted">
               <span className="text-blue-text font-medium">
-                Curriculum aligned with Anna University Regulation standards.
+                <Link href="/curriculum" className="underline">View semester courses, credits and electives →</Link>
               </span>
             </div>
           </div>
