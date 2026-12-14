@@ -44,6 +44,10 @@ export function LogoReel({
   // Filter out logos without a valid image URL
   const validLogos = logos.filter(
     (l) => l.logoUrl && !l.logoUrl.includes("placeholder") && l.logoUrl.trim() !== ""
+  ).map((item) =>
+    theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp")
+      ? { ...item, transparent: true }
+      : item
   );
 
   // If it has none, hide the reel completely
@@ -79,7 +83,7 @@ export function LogoReel({
                   alt={`${item.name} emblem`}
                   fill
                   sizes={item.transparent ? "200px" : "120px"}
-                  className="object-contain"
+                  className={theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp") ? "object-contain mix-blend-multiply" : "object-contain"}
                 />
               </div>
               <div className="flex flex-col">
@@ -247,7 +251,7 @@ export function LogoReel({
                     alt={`${item.name} emblem`}
                     fill
                     sizes={item.transparent ? "200px" : "120px"}
-                    className="object-contain"
+                    className={theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp") ? "object-contain mix-blend-multiply" : "object-contain"}
                   />
                 </div>
                 <div className="flex flex-col">
