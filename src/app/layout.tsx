@@ -7,6 +7,7 @@ import { ScrollProgress } from "@/components/common/ScrollProgress";
 import { MotionInitializer } from "@/components/common/MotionInitializer";
 import { DepartmentJsonLd } from "@/components/seo/DepartmentJsonLd";
 import { getHeroPresentation } from "@/lib/hero-data";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const manrope = localFont({
   src: "./fonts/manrope-latin.woff2",
@@ -129,6 +130,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer heroImageSrc={heroPresentation.slides[0]?.url ?? null} />
+        <SpeedInsights />
       </body>
     </html>
   );
