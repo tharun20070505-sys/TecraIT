@@ -33,17 +33,19 @@ function guideVoice(voices: SpeechSynthesisVoice[]) {
 const Speaking=createContext(false);
 export function useRobotSpeaking(){return useContext(Speaking);}
 const key="tecra-voice-guide";
-let enabledThisTab=false;
+let enabledThisTab=true;
 function remember(value:boolean){
   enabledThisTab=value;
-  try { sessionStorage.setItem(key,value?"on":"off"); } catch {}
+  try { localStorage.setItem(key,value?"on":"off"); } catch {}
+  try { sessionStorage.removeItem(key); } catch {}
 }
 
 export function RobotGuide({title,children}:{title:string;children:ReactNode}){
   const line=lines.get(title) ?? "Welcome to "+title+". Explore this page to learn more about our IT community.";
   const current=useRef<SpeechSynthesisUtterance|null>(null);
   const [supported,setSupported]=useState(true);
-  const [enabled,setEnabled]=useState(false);
+  const [enabled,setEnabled]=useState(true);
+  const pending=useRef(false);
   const [talking,setTalking]=useState(false);
   const [notice,setNotice]=useState("");
   const stop=useCallback(()=>{
@@ -55,7 +57,8 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     }
     setTalking(false);
   },[]);
-  const play=useCallback(()=>{
+  const play=useCallback((automatic=false)=>{
+    pending.current=automatic;
     stop();
     setNotice("");
     try {
@@ -68,15 +71,15 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       speech.pitch=1.1;
       speech.volume=.9;
       current.current=speech;
-      speech.onstart=()=>{if(current.current===speech)setTalking(true);};
+      speech.onstart=()=>{if(current.current===speech){pending.current=false;setTalking(true);}};
       speech.onend=()=>{
-        if(current.current===speech){current.current=null;setTalking(false);}
+        if(current.current===speech){pending.current=false;current.current=null;setTalking(false);}
       };
       speech.onerror=()=>{
         if(current.current!==speech)return;
         current.current=null;
         setTalking(false);
-        setNotice("Audio could not start. Tap Replay to try again.");
+        setNotice(pending.current ? "Tap the page to hear your guide." : "Audio could not start. Tap Replay to try again.");
       };
       synth.speak(speech);
     } catch {
@@ -91,20 +94,35 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       setNotice("This browser supports text introductions only.");
       return;
     }
-    // Start loading installed voices before the first user gesture.
-    window.speechSynthesis.getVoices();
-    let on=enabledThisTab;
-    try { on=sessionStorage.getItem(key)==="on"; } catch {}
-    setEnabled(on);
-    const timer=window.setTimeout(()=>{
-      if(on && enabledThisTab && !document.hidden && !current.current)play();
-    },220);
-    enabledThisTab=on;
-    function visibility(){if(document.hidden)stop();}
+    let saved:string|null=null;
+    try { saved=localStorage.getItem(key); } catch {}
+    if(saved===null){
+      try { saved=sessionStorage.getItem(key); } catch {}
+    }
+    if(saved!==null) enabledThisTab=saved!=="off";
+    setEnabled(enabledThisTab);
+    pending.current=enabledThisTab;
+    function introduce(){
+      if(pending.current && enabledThisTab && !document.hidden && !current.current) play(true);
+    }
+    // Some engines silently queue narration until a user gesture.
+    function unlock(event:Event){
+      if(!pending.current || !enabledThisTab || document.hidden || !event.isTrusted)return;
+      if(event.target instanceof Element && event.target.closest("[data-guide-controls]"))return;
+      if(event instanceof KeyboardEvent && (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !["Enter"," "].includes(event.key)))return;
+      play();
+    }
+    function visibility(){if(document.hidden)stop();else introduce();}
+    const timer=window.setTimeout(introduce,100);
+    document.addEventListener("click",unlock,true);
+    document.addEventListener("keydown",unlock,true);
     document.addEventListener("visibilitychange",visibility);
     window.addEventListener("pagehide",stop);
     return ()=>{
+      pending.current=false;
       window.clearTimeout(timer);
+      document.removeEventListener("click",unlock,true);
+      document.removeEventListener("keydown",unlock,true);
       document.removeEventListener("visibilitychange",visibility);
       window.removeEventListener("pagehide",stop);
       stop();
@@ -114,7 +132,7 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
   function toggle(){
     remember(!enabled);
     setEnabled(!enabled);
-    if(enabled){stop();setNotice("");}else play();
+    if(enabled){pending.current=false;stop();setNotice("");}else play();
   }
 
   return (
@@ -127,12 +145,12 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
           TECRA guide
         </div>
         <p className="my-2 text-sm leading-relaxed" style={{color:"#f7fcff"}}>{line}</p>
-        {supported && <div className="flex flex-wrap items-center gap-2">
+        {supported && <div data-guide-controls="" className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#ffc399] px-4 text-sm font-bold" style={{color:"#082a40"}}>
             {enabled?<VolumeX size={16}/>:<Volume2 size={16}/>}
             {enabled?"Mute guide":"Enable voice"}
           </button>
-          {enabled && <button type="button" onClick={play} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-3 text-sm font-semibold text-white"><RotateCcw size={15}/>Replay</button>}
+          {enabled && <button type="button" onClick={()=>play()} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-3 text-sm font-semibold text-white"><RotateCcw size={15}/>Replay</button>}
         </div>}
         {notice && <p role="status" className="mt-2 text-xs">{notice}</p>}
       </div>
