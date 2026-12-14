@@ -1,3 +1,4 @@
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -129,6 +130,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer heroImageSrc={heroPresentation.slides[0]?.url ?? null} />
+        <SpeedInsights />
       </body>
     </html>
   );
