@@ -139,3 +139,18 @@
     max-width:480px;
   }
 }
+
+/* Slightly smaller college logo, preserving its current proportions. */
+.tecra-head .tecra-brand .tecra-college-lockup {
+  width:75%;
+  height:85px;
+  max-height:85px;
+}
+@media(max-width:840px) {
+  .tecra-head .tecra-brand .tecra-college-lockup {
+    width:72%;
+    height:68px;
+    max-height:68px;
+    max-width:410px;
+  }
+}
