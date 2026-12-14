@@ -20,252 +20,140 @@ const routes = [
 
 const climates = ["Monsoon rain","Desert wind","Alpine snow","Cherry blossoms","Winter sleet","Northern lights","Golden haze","Tropical shower","Mountain mist"];
 
-function cosmos(c: CanvasRenderingContext2D,w:number,h:number,t:number,pan:number) {
-  const f=Math.min(w,h), x=w*.68+pan*f*.16, y=h*.42;
-  const nebula=c.createRadialGradient(x,y,0,x,y,Math.max(w,h)*.75);
-  nebula.addColorStop(0,"#764190"); nebula.addColorStop(.36,"#231e54"); nebula.addColorStop(1,"#03061b");
-  c.fillStyle=nebula;c.fillRect(0,0,w,h);
-  for(let i=1;i<=460;i++){
-    const z=1-((i*.618034+t*.095)%1);
-    const a=i*2.39996;
-    const px=w*.5+(Math.cos(a)*w*.55+pan*18)/(.14+z*3);
-    const py=h*.5+Math.sin(a)*h*.55/(.14+z*3);
-    const size=.45/(z+.13);
-    c.fillStyle=i%7?"#fff9eecc":"#83edff";
-    c.fillRect(px,py,size,size);
-  }
-  const r=f*.19*(1+.06*Math.sin(t));
-  c.save();c.translate(x,y);c.rotate(-.32);
-  function rings(front:boolean){
-    for(let j=0;j<20;j++){
-      if(j===12 || j===13)continue;
-      c.strokeStyle=j%3?"#fcd6ac99":"#ccbaff88";
-      c.lineWidth=r*.028;
-      c.beginPath();c.ellipse(0,0,r*(1.29+j*.042),r*(.26+j*.009),0,front?0:Math.PI,front?Math.PI:Math.PI*2);c.stroke();
-    }
-  }
-  rings(false);
-  const surface=c.createRadialGradient(-r*.53,-r*.55,0,0,0,r);
-  surface.addColorStop(0,"#fff0cb");surface.addColorStop(.38,"#fa9e8d");surface.addColorStop(.82,"#713780");surface.addColorStop(1,"#211444");
-  c.fillStyle=surface;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();
-  c.save();c.clip();
-  for(let i=-8;i<9;i++){
-    c.beginPath();c.ellipse(0,i*r*.12-r*.14,r*1.1,r*.17,0,0,Math.PI);
-    c.lineWidth=r*(.01+.025*Math.abs(Math.sin(i)));c.strokeStyle="#ffdbb62e";c.stroke();
-  }
-  const shade=c.createLinearGradient(-r,-r,r,r);
-  shade.addColorStop(.4,"#08083000");shade.addColorStop(.8,"#090a35e8");
-  c.fillStyle=shade;c.fillRect(-r,-r,r*2,r*2);c.restore();
-  rings(true);
-  c.restore();
-  const a=t*.56, scale=1/(1-.22*Math.sin(a));
-  c.fillStyle="#b2e9ff";c.beginPath();
-  c.arc(w*.36+r*1.28*Math.cos(a),h*.31+r*.42*Math.sin(a),r*.128*scale,0,Math.PI*2);c.fill();
-}
-
-function weather(c:CanvasRenderingContext2D,w:number,h:number,index:number,t:number,rand:(i:number)=>number){
-  const rain=index===0||index===4||index===7;
-  const haze=index===8||index===6||index===1;
+// Drift through a volume of particles in camera space. Near particles move faster.
+function atmosphere(c:CanvasRenderingContext2D,w:number,h:number,id:number,t:number,pan:number,scroll:number) {
+  const seed = (i:number) => Math.abs(Math.sin(i*47.39+id)*927.31)%1;
+  const wrap = (n:number) => n-Math.floor(n);
+  const rain=id===0||id===4||id===7;
+  const fog=id===0||id===8||id===6||id===1;
   c.save();
-  if(haze||index===0){
-    for(let i=0;i<6;i++){
-      const x=((rand(i+7)+t*.026)%1)*w*1.8-w*.4;
-      const y=h*(.39+.24*rand(i+20));
-      c.save();c.translate(x,y);c.scale(1,.23);
-      const mist=c.createRadialGradient(0,0,0,0,0,w*.48);
-      mist.addColorStop(0,index===8?"#e1efffa6":index===0?"#b3e6ef55":"#ffd29477");
-      mist.addColorStop(1,"#ffffed00");
-      c.fillStyle=mist;c.fillRect(-w,-w,2*w,2*w);c.restore();
+  if(fog) {
+    for(let i=0;i<5;i++){
+      c.save();
+      c.translate((wrap(seed(i)+t*.022)*2-.5)*w,h*(.34+seed(i+7)*.42));
+      c.scale(1,id===8?.32:.14);
+      const g=c.createRadialGradient(0,0,0,0,0,w*.55);
+      g.addColorStop(0,id===1?"#ffc67672":id===6?"#ffddba66":"#effaff68");
+      g.addColorStop(1,"#fff0");
+      c.fillStyle=g;c.fillRect(-w,-w,w*2,w*2);c.restore();
     }
   }
-  for(let i=0;i<(rain?175:82);i++){
-    const d=.3+rand(i+143)*1.3;
-    const wind=index===1?.17:index===4?-.13:index===7?-.015:.024;
-    const speed=rain?(index===0?.67:index===7?.93:.36):index===6?-.027:haze?.008:.055;
-    const x=((rand(i+56)+wind*t*d+.032*Math.sin(i+t*d)+1000)%1)*(w+56)-28;
-    const y=((rand(i+6)+speed*t*d+1000)%1)*(h+54)-27;
-    c.globalAlpha=.22+d*.34;
+  if(id===5){
+    c.globalCompositeOperation="screen";
+    for(let i=0;i<100;i++){
+      const y=h*(.27+.07*Math.cos(i*.09+t*.5)+.05*Math.sin(i*.18-t*.32));
+      const g=c.createLinearGradient(0,y-h*.2,0,y);
+      g.addColorStop(0,"#44ffaa00");g.addColorStop(.92,"#44ffbe44");g.addColorStop(1,"#44ffaa00");
+      c.fillStyle=g;c.fillRect(i*w/100,y-h*.2,w/100+1,h*.2);
+    }
+  }
+  if(id===4 || id===7) {
+    // Headlight trails converge on the avenue. Reflections shimmer along the bay.
+    for(let i=1;i<64;i++){
+      const p=wrap(seed(i)+t*(id===4?.38:.07));
+      c.fillStyle=i%2?"#ffe09088":"#ff726666";
+      if(id===4) c.fillRect(w*(.5+(i%2?1:-1)*p*.48),h*(.61+p*.24),p*11,1+p*2);
+      else c.fillRect(w*seed(i)+Math.sin(t*3+i)*5,h*(.71+p*.27),3+p*15,1);
+    }
+  }
+  const speed=[.81,.013,.079,.11,.49,.016,-.024,.99,.009,.002][id];
+  const wind=[-.09,.24,.025,.064,-.14,.001,.007,.012,.05,0][id];
+  for(let i=1;i<=(id===9?400:rain?176:83);i++){
+    const depth=.38+2.7*wrap(seed(i+212)-t*(id===9?.058:.013)-scroll*.11);
+    const k=1/depth;
+    const x=w*(.5+(wrap(seed(i)+wind*t)-.5)*3.2*k)+pan*55*k;
+    const y=h*(.5+(wrap(seed(i+790)+speed*t*.32)-.5)*3.2*k);
+    if(x< -30 || x>w+30 || y< -50 || y>h+30) continue;
+    c.globalAlpha=Math.min(.95,.27+.25*k);
     if(rain){
-      c.strokeStyle=index===4?"#f8efff":"#bbf4ff";c.lineWidth=.75*d;
-      c.beginPath();c.moveTo(x,y);c.lineTo(x+wind*60*d,y+speed*21*d);c.stroke();
-    }else if(index===3){
-      c.fillStyle=i%2?"#ffb5d4":"#fff1ef";c.beginPath();
-      c.ellipse(x,y,4*d,1.9*d,t*d+i,0,Math.PI*2);c.fill();
+      c.strokeStyle=id===4?"#f8efff":"#bbf4ff";c.lineWidth=.82*k;
+      c.beginPath();c.moveTo(x,y);c.lineTo(x+wind*65*k,y+speed*23*k);c.stroke();
+    }else if(id===3){
+      c.save();c.translate(x+8*Math.sin(t+i),y);c.rotate(t+i);
+      c.scale(k,k*(.22+.78*Math.abs(Math.cos(t*2+i))));
+      c.fillStyle=i%3?"#ffbad6":"#fff4fa";c.beginPath();
+      c.moveTo(-7,0);c.bezierCurveTo(-2,-7,5,-5,7,0);c.bezierCurveTo(2,5,-4,4,-7,0);c.fill();c.restore();
     }else{
-      c.fillStyle=haze&&index!==8?"#ffdc92":"#eaffff";
-      c.beginPath();c.arc(x,y,d*(index===2?1.9:.86),0,Math.PI*2);c.fill();
+      c.fillStyle=id===1||id===6?"#ffdc92":"#eaffff";
+      c.beginPath();c.arc(x,y,k*(id===2?2:.98),0,Math.PI*2);c.fill();
     }
   }
   c.restore();
 }
 
-function Landscape({ index, paused, entering, space }: { space:boolean; index: number; paused: boolean; entering: boolean }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  const clock = useRef(0);
-  const distance = useRef(0);
-  useEffect(() => {
-    const canvas = ref.current;
-    const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
-    const [, , , , sky, dusk, light] = routes[index];
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    let w = 0, h = 0, frame = 0, last = 0, mx = 0, pan = 0;
-    let advance = 0;
-    const rand = (i: number) => Math.abs(Math.sin(i * 811.73 + index * 49) * 1832.1) % 1;
-    const city = [4, 6, 7].includes(index);
-    function draw(now: number) {
-      if (!ctx) return;
-      const c = ctx;
-      const still = paused || motion.matches;
-      
-      if (!still) {
-        const dt = Math.min(50, now-last);
-        clock.current += dt/1000;
-        distance.current += dt * .00034;
-        if (entering) {
-          distance.current += dt * .011 * (1 - advance) ** 2;
-          advance = Math.min(1, advance + dt / 2400);
-        }
-        pan += (mx - pan) * .07;
+function Landscape({ index, paused, space }: { space:boolean; index: number; paused: boolean }) {
+  const ref=useRef<HTMLCanvasElement>(null);
+  const clock=useRef(0);
+  const id=space?9:index;
+  useEffect(()=>{
+    const canvas=ref.current;
+    const ctx=canvas?.getContext("2d");
+    if(!canvas || !ctx) return;
+    const image=new Image();
+    const motion=matchMedia("(prefers-reduced-motion: reduce)");
+    let w=0,h=0,frame=0,last=0,mx=0,pan=0,scroll=0,fade=0;
+    const focus=[.52,.38,.43,.69,.5,.55,.74,.37,.47,.67][id];
+    function paint(now:number){
+      if(!ctx) return;
+      const still=motion.matches||paused;
+      const dt=Math.min(50,now-last)/1000;
+      last=now;
+      if(!still){
+        clock.current+=dt;
+        pan+=(mx-pan)*.07;
+        scroll+=(Math.min(1,window.scrollY/h)-scroll)*.09;
       }
-      last = now;
-      const travel = distance.current + (still ? 0 : window.scrollY / 460);
-      if(space){cosmos(c,w,h,clock.current+travel,pan);return;}
-      const horizon = h * .56;
-      const f = Math.min(w * .84, h * .88);
-      const center = w * .5 + pan * f * .07;
-      const sun = w * .71 + pan * 10;
-      function poly(color: string, ...xy: number[]) {
-        c.fillStyle = color;
-        c.beginPath();
-        c.moveTo(xy[0], xy[1]);
-        for (let i = 2; i < xy.length; i += 2) c.lineTo(xy[i], xy[i+1]);
-        c.closePath();
-        c.fill();
+      const t=clock.current;
+      if(image.naturalWidth){
+        fade=still?1:Math.min(1,fade+dt*1.7);
+        const drift=still?0:Math.sin(t*.13);
+        const zoom=1.09+scroll*.085+(id===4||id===9?drift*.018:0);
+        const cell=id<4?id:id-4;
+        const sw=Math.floor(image.naturalWidth/2),sh=Math.floor(image.naturalHeight/(id<4?2:3));
+        const ratio=Math.max(w/(sw-10),h/(sh-10))*zoom;
+        const dw=(sw-10)*ratio, dh=(sh-10)*ratio;
+        const dx=(w-dw)*focus+(pan*.024+drift*.009)*w;
+        const dy=(h-dh)*(.4+scroll*(id===6?-.24:.22))+(id===6||id===8?drift*h*.009:0);
+        ctx.globalAlpha=1;
+        ctx.fillStyle=routes[index][4];ctx.fillRect(0,0,w,h);
+        ctx.globalAlpha=fade;
+        ctx.drawImage(image,(cell%2)*sw+5,Math.floor(cell/2)*sh+5,sw-10,sh-10,dx,dy,dw,dh);
+        ctx.globalAlpha=1;
+        atmosphere(ctx,w,h,id,t,pan,scroll);
       }
-      const grad = c.createLinearGradient(0,0,0,h);
-      grad.addColorStop(0, sky);
-      grad.addColorStop(.54, dusk);
-      grad.addColorStop(.57, sky);
-      grad.addColorStop(1, "#040b21");
-      c.fillStyle = grad;
-      c.fillRect(0,0,w,h);
-      for (let i=1; i<120; i++) {
-        c.fillStyle = i%3 ? "#ffffffaa" : light;
-        c.fillRect(rand(i)*w, rand(i+301)*horizon, i%4 ? 1 : 2, 1.6);
-      }
-      if (index === 5) {
-        for (let i=0;i<100;i++) {
-          const x = i*w/100, y = h*(.21+.1*Math.sin(i*.07+travel));
-          const glow = c.createLinearGradient(0,y-h*.19,0,y);
-          glow.addColorStop(0,"#58ffcd00"); glow.addColorStop(1,"#58ffcd88");
-          c.fillStyle=glow; c.fillRect(x,y-h*.19,w/100+1,h*.19);
-        }
-      }
-      c.fillStyle = "#fff5d9";
-      c.beginPath(); c.arc(sun,horizon-f*.18,f*.106,0,Math.PI*2); c.fill();
-      for (let layer=0;layer<3;layer++) {
-        const size = f * (city ? .058 : .29);
-        const base = horizon + layer*2;
-        const color = [sky+"66", sky+"bd", "#0b1028"][layer];
-        for (let i=-3;i<w/size+4;i++) {
-          const x = i*size + layer*size*.27 + pan*layer*12;
-          const height = f*(.045 + rand(73*layer+i+19)*(.27-layer*.064));
-          const y = base-height;
-          if (city) {
-            c.fillStyle=color; c.fillRect(x,y,size*.96,height);
-            if (layer===2) {
-              c.fillStyle=light+"99";
-              for (let n=0;n<9;n++) if(rand(i*11+n)>.4) c.fillRect(x+3,y+5+n*height/11,size*.44,1);
-            }
-          } else {
-            const peak = index===1 ? size*.79 : size*1.26;
-            poly(color,x-peak,base,x,y,x+peak,base);
-            poly("#050a241f",x,y,x+peak,base,x+size*.13,base);
-            if (index===2 || index===8) poly("#effaffbb",x-peak*.23,y+height*.23,x,y,x+peak*.23,y+height*.23,x,y+height*.14);
-          }
-        }
-      }
-      const tx = w*.74 + pan*23;
-      if (index===3) {
-        c.fillStyle="#74132f";
-        for(const side of [-1,1]) c.fillRect(tx+side*f*.105-f*.012,horizon-f*.26,f*.024,f*.28);
-        c.fillRect(tx-f*.15,horizon-f*.21,f*.3,f*.018);
-        poly("#280f29",tx-f*.19,horizon-f*.3,tx,horizon-f*.278,tx+f*.19,horizon-f*.3,tx+f*.16,horizon-f*.25,tx-f*.16,horizon-f*.25);
-      }
-      if (city) {
-        c.fillStyle="#10132c";
-        if(index===7) {
-          for(let n=-1;n<=1;n++) c.fillRect(tx+n*f*.09,horizon-f*.24,f*.05,f*.25);
-          c.fillRect(tx-f*.15,horizon-f*.265,f*.34,f*.029);
-        } else {
-          for(let n=0;n<6;n++) {
-            const width = f*(.104-n*.019);
-            c.fillRect(tx-width/2,horizon-f*(.18+n*.046),width,f*(.2+n*.046));
-          }
-        }
-      }
-      // Project the runway, guide lights and successive portal arches into camera space.
-      const project = (x:number,y:number,z:number) => [center+x*f/z,horizon+y*f/z] as const;
-      poly("#080d27",center,horizon,center+h*.66,h,center-h*.66,h);
-      for (let i=30;i>=0;i--) {
-        const z = i+1-(travel%1);
-        if(z<.32) continue;
-        const [x,y]=project(1.48,1,z);
-        if (y>h+12) continue;
-        c.fillStyle=light+"44"; c.fillRect(0,y,w,1);
-        for(const sign of [-1,1]) {
-          const edge=center+sign*(x-center);
-          c.fillStyle=light; c.fillRect(edge,y,Math.max(1,8/z),Math.max(1,4/z));
-          const [a,b]=project(sign*2.35,1,z);
-          c.fillStyle=sky; c.fillRect(a,b-f*.46/z, f*.048/z,f*.46/z);
-          c.fillStyle=light; c.fillRect(a,b-f*.46/z,f*.048/z,f*.14/z);
-        }
-      }
-      for(const side of [-1,1]) {
-        c.strokeStyle=light; c.lineWidth=2; c.beginPath(); c.moveTo(center,horizon); c.lineTo(center+side*h*.65,h); c.stroke();
-      }
-      for (let i=4;i>=0;i--) {
-        const z = 3+i*3-travel%3;
-        if(z<.33) continue;
-        const r=f*1.52/z;
-        c.beginPath(); c.arc(center,horizon,r,Math.PI*.78,Math.PI*2.22);
-        c.strokeStyle=sky; c.lineWidth=Math.max(3,r*.047); c.stroke();
-        c.strokeStyle=light; c.lineWidth=Math.max(1,r*.009); c.stroke();
-      }
-      weather(c,w,h,index,clock.current,rand);
     }
-    function loop(now:number) {
-      if(now-last>=32) draw(now);
+    function loop(now:number){
+      if(now-last>=32)paint(now);
       frame=requestAnimationFrame(loop);
     }
-    function sync() {
+    function sync(){
       cancelAnimationFrame(frame);
-      draw(performance.now());
-      if(!paused && !motion.matches && !document.hidden) frame=requestAnimationFrame(loop);
+      paint(performance.now());
+      if(!paused&&!motion.matches&&!document.hidden&&image.naturalWidth)frame=requestAnimationFrame(loop);
     }
-    function resize() {
-      if(!canvas || !ctx) return;
-      w=window.innerWidth; h=window.innerHeight;
-      const ratio=Math.min(1.5,devicePixelRatio,1600/w);
-      canvas.width=w*ratio; canvas.height=h*ratio;
-      ctx.setTransform(ratio,0,0,ratio,0,0);
-      sync();
+    function resize(){
+      if(!canvas||!ctx)return;
+      w=window.innerWidth;h=window.innerHeight;
+      const scale=Math.min(devicePixelRatio,1.5,1800/w);
+      canvas.width=w*scale;canvas.height=h*scale;
+      ctx.setTransform(scale,0,0,scale,0,0);sync();
     }
-    function move(e:PointerEvent) { mx=e.clientX/w-.5; }
+    function move(e:PointerEvent){mx=e.clientX/w-.5;}
+    image.onload=sync;
+    image.src="/worlds/"+(id<4?0:1)+".webp";
     resize();
     window.addEventListener("resize",resize);
     window.addEventListener("pointermove",move);
     document.addEventListener("visibilitychange",sync);
     motion.addEventListener("change",sync);
     return ()=>{
-      cancelAnimationFrame(frame);
+      image.onload=null;cancelAnimationFrame(frame);
       window.removeEventListener("resize",resize);
       window.removeEventListener("pointermove",move);
       document.removeEventListener("visibilitychange",sync);
       motion.removeEventListener("change",sync);
     };
-  },[index,paused,entering,space]);
+  },[id,index,paused]);
   return <canvas ref={ref} aria-hidden="true" className="voyage-sky" />;
 }
 
@@ -288,7 +176,7 @@ function Journey({ path }: { path: string }) {
       setEntering(true);
     });
     function skip() { setEntering(false); }
-    const timer = window.setTimeout(skip, first ? 2500 : 760);
+    const timer = window.setTimeout(skip, first ? 2100 : 980);
     window.addEventListener("keydown",skip);
     window.addEventListener("wheel",skip);
     return ()=>{
@@ -299,13 +187,13 @@ function Journey({ path }: { path: string }) {
     };
   },[path]);
   return (
-    <div className="voyage" data-entry={entering} data-space={space} data-stop={paused}>
-      <Landscape space={space} index={index} paused={paused} entering={entering} />
+    <div className="voyage" data-world={space?9:index} data-entry={entering} data-space={space} data-stop={paused}>
+      <Landscape space={space} index={index} paused={paused} />
       {entering && <div className="voyage-title">
         <small>TECRA &nbsp; / &nbsp; WORLD {String(index+1).padStart(2,"0")}</small>
         <strong>{space?"Orbit":place}</strong>
         <span>{space?"Deep space":country+" · "+climates[index]}</span>
-        <button onClick={()=>setEntering(false)}>Skip flight →</button>
+        <button onClick={()=>setEntering(false)}>Skip intro →</button>
       </div>}
       <div className="voyage-tools">
         <button onClick={()=>dialog.current?.showModal()} aria-haspopup="dialog">
@@ -374,9 +262,41 @@ function Journey({ path }: { path: string }) {
         @media(max-width:600px){.voyage-map nav{grid-template-columns:repeat(2,1fr)}.voyage-map{padding:12px}.voyage-map a{min-height:92px;padding:10px}}
         @media(prefers-reduced-motion:no-preference){
           .voyage-map a:is(:hover,:focus-visible){transform:translateZ(26px) rotateX(7deg) rotateY(-5deg)}
+        }
+        body:has(.voyage) #main-content .page-banner{min-height:80svh;align-items:end;padding-bottom:8svh;background:linear-gradient(0deg,#020710cb,transparent 93%)}
+        body:has(.voyage) #main-content .page-banner>.absolute:first-child{display:none}
+        body:has(.voyage) #main-content .page-banner .max-w-4xl{max-width:min(680px,100%);padding:clamp(16px,2vw,36px);background:#091321ba;border-radius:6px}
+        body:has(.voyage[data-world="1"]) #main-content .page-banner .max-w-4xl{border-inline-start:5px solid #ffeab4;border-radius:0;background:#321a11db}
+        body:has(.voyage[data-world="2"]) #main-content .page-banner .max-w-4xl{background:#10263ac9;border-radius:32px 32px 6px 6px;border:1px solid #c8f5ff80;backdrop-filter:blur(10px)}
+        body:has(.voyage[data-world="3"]) #main-content .page-banner .max-w-4xl{background:#37172ad4;border-radius:4px 64px 4px 4px}
+        body:has(.voyage[data-world="3"]) #main-content .page-banner h1{font-family:Georgia,serif;font-style:italic}
+        body:has(.voyage[data-world="4"]) #main-content .page-banner .max-w-4xl{background:#06061ae0;border-block:2px solid #5cffff;box-shadow:7px 7px #dd366e}
+        body:has(.voyage[data-world="4"]) #main-content .page-banner h1{font-family:var(--font-body),sans-serif;text-transform:uppercase;letter-spacing:-.04em}
+        body:has(.voyage[data-world="5"]) #main-content .page-banner .max-w-4xl{background:linear-gradient(90deg,#001b23eb,#001b2399);border-radius:0 48px 48px 0}
+        body:has(.voyage[data-world="6"]) #main-content .page-banner .max-w-4xl{background:#271b1abf;border-top:2px solid #ffe199;max-width:min(500px,100%)}
+        body:has(.voyage[data-world="7"]) #main-content .page-banner .max-w-4xl{background:#002d38db;border-radius:42px 0 42px 0}
+        body:has(.voyage[data-world="8"]) #main-content .page-banner .max-w-4xl{border-top:5px solid #ffd0bd;background:#241725db}
+        @media(min-width:900px){
+          body:has(.voyage:is([data-world="1"],[data-world="2"],[data-world="7"])) #main-content .page-banner>.relative{flex-direction:row-reverse}
+          body:has(.voyage:is([data-world="3"],[data-world="6"],[data-world="7"])) #main-content .page-banner{align-items:center}
+          body:has(.voyage:is([data-world="5"],[data-world="8"])) #main-content .page-banner{min-height:92svh}
+        }
+        @keyframes travelFade{from{opacity:0;transform:translateY(42px)}to{opacity:1;transform:none}}
+        @keyframes travelTurn{from{opacity:0;transform:perspective(1200px) rotateX(10deg) translateY(60px);transform-origin:50% 0}to{opacity:1;transform:none}}
+        @keyframes travelSlide{from{opacity:0;transform:translateX(-4%) scale(.97)}to{opacity:1;transform:none}}
+        @keyframes travelLift{from{opacity:.12;translate:0 30px}to{opacity:1;translate:0 0}}
+        @media(prefers-reduced-motion:no-preference){
+          .voyage-title{animation:travelFade .48s ease-out both}
+          .voyage[data-world="4"] .voyage-title{animation-name:travelSlide}
+          .voyage[data-world="6"] .voyage-title{animation-name:travelTurn}
+          body:has(.voyage[data-entry=false][data-stop=false]) #main-content .page-banner .max-w-4xl{animation:travelFade .72s ease-out both}
           @supports(animation-timeline:view()){
             body:has(.voyage[data-stop=false]) #main-content>div>section:not(.page-banner,[aria-label="Department Hero Poster"]){
-              animation:arrive linear both;animation-timeline:view();animation-range:entry 0% entry 28%
+              animation:travelTurn linear both;animation-timeline:view();animation-range:entry 0% entry 35%
+            }
+            body:has(.voyage[data-stop=false]) #main-content>div>section:nth-of-type(even):not(.page-banner,[aria-label="Department Hero Poster"]){animation-name:travelSlide}
+            body:has(.voyage[data-stop=false]) #main-content :is(article,figure):not([data-motion-state]){
+              animation:travelLift linear backwards;animation-timeline:view();animation-range:entry 0% entry 36%
             }
           }
         }
