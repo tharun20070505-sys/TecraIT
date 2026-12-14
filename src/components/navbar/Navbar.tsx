@@ -430,7 +430,14 @@ export function Navbar({ clubs = [] }: NavbarProps) {
         {tneaCode && tneaCode !== "2738" && <span>TNEA {tneaCode}</span>}
       </div>
       <Link href="/" className="tecra-brand">
-        <Image priority unoptimized className="tecra-college-lockup" width={2160} height={720} src="/images/logos/rathinam-transparent.png" alt="Rathinam Institute of Technology – Athipalayam. Celebrate life." />
+        <span className="tecra-college-identity">
+          <svg className="tecra-college-symbol" viewBox="40 155 450 400" role="img" aria-label="Rathinam emblem. Celebrate life.">
+            <image href="/images/logos/rathinam-transparent.png" width="2160" height="720" />
+          </svg>
+          <svg className="tecra-college-name" viewBox="535 160 1595 390" role="img" aria-label="Rathinam Institute of Technology – Athipalayam">
+            <image href="/images/logos/rathinam-transparent.png" width="2160" height="720" />
+          </svg>
+        </span>
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={342} height={210} src="/images/logos/naac-grade-a-plus.png" alt="NAAC A+ accredited" />
         <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
         <Image loading="eager" fetchPriority="low" unoptimized width={220} height={220} className="tecra-emblem" src="/images/logos/tecra-dragon-phoenix.webp"

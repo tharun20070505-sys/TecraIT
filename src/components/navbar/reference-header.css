@@ -98,59 +98,25 @@
 .tecra-head .tecra-pill .tecra-mobile, .tecra-head .tecra-pill > button {color:white}
 .tecra-head .tecra-tools a:hover {color:#ffd196}
 
-/* Full college identity occupies the original symbol and wordmark columns. */
-.tecra-brand .tecra-college-lockup {grid-column:span 2;width:100%;height:auto;max-height:100px;object-fit:contain}
-@media(max-width:840px){.tecra-brand .tecra-college-lockup{max-height:80px}}
-
-/* Give the college identity more horizontal space. */
+/* Separate emblem and name, retaining the original transparent artwork. */
+.tecra-college-identity {
+  display:flex;
+  align-items:center;
+  justify-self:center;
+  gap:clamp(10px,1.2vw,20px);
+  width:75%;
+  min-width:0;
+  height:85px;
+}
+.tecra-college-symbol {display:block;flex:0 0 22%;width:22%;max-height:75px;overflow:hidden}
+.tecra-college-name {display:block;flex:1;min-width:0;width:100%;max-height:75px;overflow:hidden}
 @media(min-width:841px) {
   .tecra-head .tecra-brand {grid-template-columns:minmax(0,5.8fr) repeat(3,minmax(0,.8fr)) minmax(0,2fr);column-gap:clamp(8px,1.2vw,22px)}
-  .tecra-brand .tecra-college-lockup {grid-column:auto;max-height:160px;height:auto}
 }
 @media(max-width:840px) {
   .tecra-head .tecra-brand {grid-template-columns:1fr 1fr .7fr 2fr}
-  .tecra-brand .tecra-college-lockup {grid-column:1 / -1;max-height:150px;height:auto}
+  .tecra-college-identity {grid-column:1 / -1;width:72%;max-width:410px;height:68px;gap:10px}
+  .tecra-college-symbol,.tecra-college-name {max-height:58px}
   .tecra-brand .tecra-dept {grid-column:auto;font-size:clamp(10px,2.7vw,14px)}
   .tecra-brand .tecra-emblem {justify-self:center}
-}
-
-/* Wide college wordmark within a compact navbar. */
-.tecra-head .tecra-brand .tecra-college-lockup {
-  width:100%;
-  height:100px;
-  max-height:100px;
-  object-fit:fill;
-}
-@media(max-width:840px) {
-  .tecra-head .tecra-brand .tecra-college-lockup {
-    height:80px;
-    max-height:80px;
-  }
-}
-
-/* Moderate logo width with the existing compact height. */
-.tecra-head .tecra-brand .tecra-college-lockup {
-  width:88%;
-  justify-self:center;
-}
-@media(max-width:840px) {
-  .tecra-head .tecra-brand .tecra-college-lockup {
-    width:84%;
-    max-width:480px;
-  }
-}
-
-/* Slightly smaller college logo, preserving its current proportions. */
-.tecra-head .tecra-brand .tecra-college-lockup {
-  width:75%;
-  height:85px;
-  max-height:85px;
-}
-@media(max-width:840px) {
-  .tecra-head .tecra-brand .tecra-college-lockup {
-    width:72%;
-    height:68px;
-    max-height:68px;
-    max-width:410px;
-  }
 }
