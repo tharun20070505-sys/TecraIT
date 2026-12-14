@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import Link from "next/link";
 import { Club } from "@/types";
 import { clubsData } from "@/data/clubs";
@@ -75,14 +75,8 @@ export function ClubsHomeSection({
 
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <div className={`relative rounded-[2px] p-2 flex items-center justify-center ${club.slug === "technexus" ? "w-28 h-12" : club.slug === "aesthetic-ai-club" ? "w-20 h-16 shrink-0" : "w-12 h-12 bg-mist border border-sand/30"}`}>
-                      <Image
-                        src={club.logoUrl}
-                        alt={`${club.name} logo`}
-                        width={club.slug === "technexus" ? 96 : club.slug === "aesthetic-ai-club" ? 60 : 36}
-                        height={club.slug === "aesthetic-ai-club" ? 45 : 36}
-                        className="object-contain" style={club.slug === "aesthetic-ai-club" ? { filter: "url(#aesthetic-ink)" } : undefined}
-                      />
+                    <div className="h-12 w-28 max-w-[48%] p-2">
+                      <ClubWordmark url={club.logoUrl} name={club.name} href={club.slug} />
                     </div>
                     <StatusChip
                       label={club.type}

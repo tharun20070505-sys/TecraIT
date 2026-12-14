@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import Link from "next/link";
 import { PageBanner } from "@/components/common/PageBanner";
 import { SectionHeading } from "@/components/common/SectionHeading";
@@ -81,14 +81,8 @@ export default async function ClubsOverviewPage() {
 
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
-                    <div className={`relative rounded-[3px] p-2 flex items-center justify-center ${club.slug === "technexus" ? "w-28 h-12" : club.slug === "aesthetic-ai-club" ? "w-20 h-16 shrink-0" : "w-14 h-14 bg-mist border border-sand/30"}`}>
-                      <Image
-                        src={club.logoUrl}
-                        alt={`${club.name} logo`}
-                        width={club.slug === "technexus" ? 96 : club.slug === "aesthetic-ai-club" ? 60 : 40}
-                        height={club.slug === "aesthetic-ai-club" ? 45 : 40}
-                        className="object-contain" style={club.slug === "aesthetic-ai-club" ? { filter: "url(#aesthetic-ink)" } : undefined}
-                      />
+                    <div className="h-12 w-28 max-w-[48%] p-2">
+                      <ClubWordmark url={club.logoUrl} name={club.name} href={club.slug} />
                     </div>
                     <StatusChip label="Technical" color="emerald" size="sm" />
                   </div>
@@ -158,14 +152,8 @@ export default async function ClubsOverviewPage() {
 
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
-                    <div className={`relative rounded-[3px] p-2 flex items-center justify-center ${club.slug === "technexus" ? "w-28 h-12" : club.slug === "aesthetic-ai-club" ? "w-20 h-16 shrink-0" : "w-14 h-14 bg-mist border border-sand/30"}`}>
-                      <Image
-                        src={club.logoUrl}
-                        alt={`${club.name} logo`}
-                        width={club.slug === "technexus" ? 96 : club.slug === "aesthetic-ai-club" ? 60 : 40}
-                        height={club.slug === "aesthetic-ai-club" ? 45 : 40}
-                        className="object-contain" style={club.slug === "aesthetic-ai-club" ? { filter: "url(#aesthetic-ink)" } : undefined}
-                      />
+                    <div className="h-12 w-28 max-w-[48%] p-2">
+                      <ClubWordmark url={club.logoUrl} name={club.name} href={club.slug} />
                     </div>
                     <StatusChip label="Creative" color="teal" size="sm" />
                   </div>

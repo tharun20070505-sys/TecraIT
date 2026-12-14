@@ -112,7 +112,7 @@ export default async function RootLayout({
                 0 0 0 0 0
                 0 0 0 0 0.135
                 0 0 0 0 0.035
-                -1.65 0 0 0 1.08" />
+                -1.65 0 0 1.08 0" />
             </filter>
           </defs>
         </svg>

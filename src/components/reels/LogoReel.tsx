@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import { ClubWordmark, clubKey } from "@/components/clubs/ClubWordmark";
 import Image from "next/image";
 import Link from "next/link";
 import { Play, Pause, ChevronLeft, ChevronRight } from "lucide-react";
@@ -45,7 +46,7 @@ export function LogoReel({
   const validLogos = logos.filter(
     (l) => l.logoUrl && !l.logoUrl.includes("placeholder") && l.logoUrl.trim() !== ""
   ).map((item) =>
-    theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp")
+    theme === "light" && clubKey(item.logoUrl, item.href, item.name)
       ? { ...item, transparent: true }
       : item
   );
@@ -78,13 +79,11 @@ export function LogoReel({
                 className="relative shrink-0 flex items-center justify-center"
                 style={{ height: `${height}px`, width: `${height * (item.transparent ? 2.6 : 1.3)}px` }}
               >
-                <Image
-                  src={emblemSrc}
-                  alt={`${item.name} emblem`}
-                  fill
-                  sizes={item.transparent ? "200px" : "120px"}
-                  className="object-contain" style={theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp") ? { filter: "url(#aesthetic-ink)" } : undefined}
-                />
+                {theme === "light" && clubKey(item.logoUrl, item.href, item.name) ? (
+                    <ClubWordmark url={emblemSrc} name={item.name} href={item.href} />
+                  ) : (
+                    <Image src={emblemSrc} alt={item.name + " emblem"} fill sizes="200px" className="object-contain" />
+                  )}
               </div>
               <div className="flex flex-col">
                 <span
@@ -246,13 +245,11 @@ export function LogoReel({
                   className="relative shrink-0 flex items-center justify-center"
                   style={{ height: `${height}px`, width: `${height * (item.transparent ? 2.6 : 1.3)}px` }}
                 >
-                  <Image
-                    src={emblemSrc}
-                    alt={`${item.name} emblem`}
-                    fill
-                    sizes={item.transparent ? "200px" : "120px"}
-                    className="object-contain" style={theme === "light" && item.logoUrl.endsWith("/aesthetic-ai-logo.webp") ? { filter: "url(#aesthetic-ink)" } : undefined}
-                  />
+                  {theme === "light" && clubKey(item.logoUrl, item.href, item.name) ? (
+                    <ClubWordmark url={emblemSrc} name={item.name} href={item.href} />
+                  ) : (
+                    <Image src={emblemSrc} alt={item.name + " emblem"} fill sizes="200px" className="object-contain" />
+                  )}
                 </div>
                 <div className="flex flex-col">
                   <span
