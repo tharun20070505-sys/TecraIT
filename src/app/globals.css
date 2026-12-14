@@ -264,7 +264,7 @@ body {
 }
 
 @utility brand-spectrum {
-  background-image: linear-gradient(90deg, #ff8941, #ffc45e 36%, #ef8e71 68%, #ffd9ab);
+  background-image: linear-gradient(90deg, #0047ab, #7d98a1 36%, #d8bcab 68%, #734c3f);
 }
 
 /* Shared heading typography */
@@ -515,11 +515,11 @@ small,
 }
 
 .site-content section:not(.admin-content *, .text-white, .bg-ink, .bg-midnight, .bg-deep-navy) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #fff9f1, #ffd7a9 70%, #ffb779);
+  --heading-colors: linear-gradient(100deg, #fff9f1, #f5f1ed 70%, #d8bcab);
 }
 
 .site-content section:is(.text-white, .bg-ink, .bg-midnight, .bg-deep-navy):not(.admin-content *) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #fff, #ffe3ba 75%, #ffb878);
+  --heading-colors: linear-gradient(100deg, #fff, #f5f1ed 75%, #d8bcab);
 }
 
 @media (forced-colors: none) {
@@ -620,12 +620,12 @@ html { font-size: 96%; }
 @media screen {
   .site-content:not(:has(.admin-content)) {
     color-scheme: dark;
-    --color-ivory: #201c19;
-    --color-mist: #39302b;
+    --color-ivory: #1a1615;
+    --color-mist: #342c29;
     --color-placeholder: #50423a;
-    --color-text: #fff8ed;
-    --color-text-muted: #f1e5da;
-    --color-ink: #161514;
+    --color-text: #f5f1ed;
+    --color-text-muted: #e8e8e8;
+    --color-ink: #100e0d;
     --color-midnight: #27201c;
     --color-deep-navy: #423027;
     --color-sky-wash: #342820;
@@ -633,47 +633,47 @@ html { font-size: 96%; }
     --color-teal-wash: #2d241f;
     --color-rose-wash: #32231f;
     --color-amber-wash: #382a20;
-    --color-blue-text: #ffd192;
-    --color-teal-text: #89eadd;
+    --color-blue-text: #adcfff;
+    --color-teal-text: #bfdaff;
     --color-emerald-text: #bbe3bf;
     --color-burgundy-text: #ffaf98;
-    --color-gold-text: #ffce82;
-    --color-gold: #ffd08a;
-    --color-sand: #f1dfcd;
-    --color-royal-blue: #a44409;
-    --color-teal: #905122;
-    --color-teal-deep: #55331e;
+    --color-gold-text: #d8bcab;
+    --color-gold: #d8bcab;
+    --color-sand: #e8e8e8;
+    --color-royal-blue: #0047ab;
+    --color-teal: #734c3f;
+    --color-teal-deep: #49322a;
     --color-emerald: #3d6856;
     --color-emerald-deep: #2c473d;
     --color-indigo-deep: #463328;
-    --color-burgundy: #9a4030;
+    --color-burgundy: #800020;
     --color-burgundy-deep: #612e26;
     background:var(--color-ivory);
     color:var(--color-text);
   }
   .site-content:not(:has(.admin-content)) .bg-white {background-color:#372e29}
   .site-content:not(:has(.admin-content)) section.bg-white {background-color:#282321}
-  .site-content:not(:has(.admin-content)) :is(.border-sand,.border-black) {border-color:#685044}
+  .site-content:not(:has(.admin-content)) :is(.border-sand,.border-black) {border-color:#816961}
   .site-content:not(:has(.admin-content)) :is(.text-black,.text-midnight,.text-deep-navy,.text-indigo-deep,.text-ink):not(.bg-gold) {color:var(--color-text)}
-  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#ffc38f}
+  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#adcfff}
   .site-content:not(:has(.admin-content)) :is(.text-burgundy,.text-burgundy-deep,.text-coral) {color:#ffb7a2}
   .site-content:not(:has(.admin-content)) :is(.bg-gold,.bg-amber-100) {color:#221710}
   .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div) > :is(div,article,a).bg-white {
     background:linear-gradient(145deg,#352921,#29211e);
-    border:1px solid #685044;
+    border:1px solid #816961;
     border-radius:16px;
     box-shadow:0 6px 18px rgb(20 11 7 / 14%);
   }
-  .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div):is(:hover,:focus-within) > .bg-white {border-color:#ff9b52}
+  .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div):is(:hover,:focus-within) > .bg-white {border-color:#adcfff}
   .site-content:not(:has(.admin-content)) :is(input:not([type="checkbox"],[type="radio"],[type="submit"]),textarea,select) {
     background:#231e1b;
-    color:#fff8ed;
+    color:#f5f1ed;
     border-color:#9f8473;
   }
   .site-content:not(:has(.admin-content)) :is(input,textarea)::placeholder {color:#e1cdbb;opacity:1}
-  .site-content:not(:has(.admin-content)) :focus-visible {outline-color:#ffbd75}
-  .site-content:not(:has(.admin-content)) ::selection {background:#ffbd75;color:#211711}
-  body > footer {--color-sand:#f5e3d2;--color-gold:#ffbb74;--color-ink:#121110;--color-midnight:#201b18;--color-deep-navy:#35251e}
+  .site-content:not(:has(.admin-content)) :focus-visible {outline-color:#adcfff}
+  .site-content:not(:has(.admin-content)) ::selection {background:#adcfff;color:#211711}
+  body > footer {--color-sand:#f5e3d2;--color-gold:#d8bcab;--color-ink:#121110;--color-midnight:#201b18;--color-deep-navy:#35251e}
 }
 
 @media screen {
@@ -681,6 +681,28 @@ html { font-size: 96%; }
   .site-content:not(:has(.admin-content)) [data-robot-grid] > div:nth-child(3n) > .bg-white {background:linear-gradient(145deg,#36332b,#2b2924)}
   .site-content:not(:has(.admin-content)) :is(a,button).bg-royal-blue {color:#fff}
   .site-content:not(:has(.admin-content)) :is(.text-sand\/60,.text-sand\/70) {color:#e5d5c5}
-  .site-content:not(:has(.admin-content)) :is(.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#89eadd}
-  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-blue-text) {color:#ffd192}
+  .site-content:not(:has(.admin-content)) :is(.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#bfdaff}
+  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-blue-text) {color:#adcfff}
+}
+
+/* Public navigation and interaction states */
+@media screen and (forced-colors: none) {
+  body .tecra-head[data-home], body .tecra-head .tecra-brand { background:#f5f1ed }
+  body .tecra-head .tecra-brand .tecra-dept strong { color:#0047ab }
+  .tecra-head :is(.tecra-tools,.tecra-pill,.tecra-search) { background:#1a1615 }
+  .tecra-head .tecra-strip { background:#734c3f }
+  .tecra-head .tecra-desktop .nav-active,
+  .tecra-head .tecra-pill .tecra-download {
+    background:#0047ab !important;
+    border-color:#adcfff;
+    color:white !important;
+  }
+  .tecra-head .tecra-pill .tecra-download:hover { background:#003581 !important }
+  .tecra-head .tecra-tools a:hover { color:#adcfff }
+  .site-content:not(:has(.admin-content)) :is(a,button).bg-royal-blue {
+    box-shadow:inset 0 0 0 1px #adcfff;
+  }
+  .site-content:not(:has(.admin-content)) :is(a,button).bg-royal-blue:hover {
+    background:#003581;
+  }
 }
