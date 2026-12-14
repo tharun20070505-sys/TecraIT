@@ -4,20 +4,32 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { RotateCcw, Volume2, VolumeX } from "lucide-react";
 
 const lines = new Map([
-  ["Home", "Hi, I’m your TECRA guide! Welcome to the home page of the Department of Information Technology. Explore our AI projects and courses below."],
-  ["About Department", "This is the About Department page. Discover what we teach, visit our labs and learn about our goals."],
+  ["Home", "Hi there! Welcome to the Department of Information Technology. I’m your TECRA guide. Shall we explore our AI projects together?"],
+  ["About Department", "Welcome to our About Department page. Let me show you what we teach and what you can explore in our labs."],
   ["Faculty Directory", "Meet our IT faculty. Search the directory to find a teacher or project mentor."],
   ["Department Gallery", "Welcome to the gallery! Open a photo to take a closer look at life in our department."],
-  ["Department and College Events", "This is the events page. Browse department and college events and check the dates."],
+  ["Department and College Events", "Welcome to Events! Let’s see what’s happening on campus."],
   ["Student Clubs and Societies", "Welcome to our student clubs! Pick a technical or creative club to see what students do together."],
-  ["Career and Placements", "This is the placements page. Explore training programmes and prepare for your next interview."],
-  ["Inquiry Portal and Contact", "Welcome to Contact. Use the enquiry form to ask our department a question."],
-  ["Alumni Network", "This is our alumni network. Meet graduates and explore mentorship opportunities."],
+  ["Career and Placements", "Welcome to Placements. Let’s get you ready for your next interview."],
+  ["Inquiry Portal and Contact", "Have a question? We’d love to hear from you. You can reach our department using the form below."],
+  ["Alumni Network", "Welcome to our alumni network. Meet our graduates and find out how they can guide you."],
   ["Student Life", "Welcome to Student Life! Explore clubs, activities and student achievements."],
   ["Campus Life and Facilities", "Take a look around our campus. Explore student spaces, facilities and photos below."],
   ["Department Achievements", "Welcome to Achievements. Discover the awards and milestones of our IT community."],
   ["TECRA IT Association", "Meet TECRA, our IT student association. Explore the team and its activities."],
 ]);
+function guideVoice(voices: SpeechSynthesisVoice[]) {
+  // Voice names and locales vary by browser. Keep the system fallback available.
+  function score(v: SpeechSynthesisVoice) {
+    const indian = /^en[-_]IN\b/i.test(v.lang);
+    const preferred = /\b(Neerja|Veena|Heera|Kajal|Aditi|Samantha|Aria|Jenny|Sonia|Ava|Serena|Moira|Zira)\b/i.test(v.name);
+    const enhanced = /\b(natural|premium|enhanced|neural)\b/i.test(v.name);
+    return (preferred ? 12 : 0) + (indian ? 10 : 0) + (enhanced ? 4 : 0) + (v.default ? 1 : 0);
+  }
+  return voices.filter(v => /^en(?:[-_]|$)/i.test(v.lang))
+    .sort((a,b) => score(b)-score(a))[0];
+}
+
 const Speaking=createContext(false);
 export function useRobotSpeaking(){return useContext(Speaking);}
 const key="tecra-voice-guide";
@@ -49,12 +61,12 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     try {
       const synth=window.speechSynthesis;
       const speech=new SpeechSynthesisUtterance(line);
-      const voices=synth.getVoices();
-      const english=voices.find(v=>/^en[-_]IN/i.test(v.lang)) ?? voices.find(v=>/^en[-_]/i.test(v.lang));
+      const english=guideVoice(synth.getVoices());
       if(english) speech.voice=english;
       speech.lang=english?.lang ?? "en-IN";
-      speech.rate=.98;
-      speech.pitch=1.06;
+      speech.rate=.92;
+      speech.pitch=1.1;
+      speech.volume=.9;
       current.current=speech;
       speech.onstart=()=>{if(current.current===speech)setTalking(true);};
       speech.onend=()=>{
@@ -79,6 +91,8 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       setNotice("This browser supports text introductions only.");
       return;
     }
+    // Start loading installed voices before the first user gesture.
+    window.speechSynthesis.getVoices();
     let on=enabledThisTab;
     try { on=sessionStorage.getItem(key)==="on"; } catch {}
     setEnabled(on);
