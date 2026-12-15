@@ -9,7 +9,7 @@ export default function CurriculumPage(){
     <h1 className="mt-4 text-4xl font-bold md:text-6xl">B.Tech IT curriculum</h1>
     <p className="my-5 max-w-3xl text-lg">Four years · Eight semesters · 161 credits in the programme summary</p>
     <aside className="rounded-xl border-l-4 border-gold bg-mist p-5 text-sm leading-6">
-      <strong>Credit information.</strong> The semester tables on pages 5–9 total 165 credits. The summary on page 19 lists 161, with different figures for semesters II and VII. Some individual course credits also differ from the totals. Confirm credit requirements with the department before registration.
+      <strong>Credit information.</strong> The published programme total is 161 credits (PDF pages 10 and 19). Printed semester totals on pages 5–9 sum to 165, while the listed course credits sum to 164 excluding optional NCC courses. These are source-document inconsistencies, not alternative graduation requirements. The department must confirm the official semester-wise credit distribution before registration.
     </aside>
     <Catalogue/>
     <Link href="/about#peo-pso" className="font-bold text-blue-text underline">Programme objectives and outcomes →</Link>
