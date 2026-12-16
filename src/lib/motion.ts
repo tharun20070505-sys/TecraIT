@@ -19,12 +19,12 @@ export const HERO_TITLE_TIMINGS = {
 
 export const motionTokens = {
   ease: "cubic-bezier(0.22, 1, 0.36, 1)",
-  distance: 22,
+  distance: 14,
   smallDistance: 10,
   durationFast: 400,
   durationFilter: 150,
   durationHover: 250,
-  durationBase: 700,
+  durationBase: 600,
   durationBar: 600,
   durationReduced: 150,
   wordStagger: 52,
@@ -79,7 +79,6 @@ export function observeMotion(
 ): () => void {
   if (element.dataset.motionState === "visible") return () => undefined;
   if (
-    (element.closest(".site-content") && !element.closest(".admin-content")) ||
     document.documentElement.classList.contains("motion-reveal-timeout")
   ) {
     setMotionVisible(element);
@@ -155,13 +154,15 @@ export function animateMotion(element: Element, options: MotionOptions): Animati
   const css = getComputedStyle(document.documentElement);
   const easing = css.getPropertyValue("--motion-ease").trim() || motionTokens.ease;
   const safeDelay = reduced ? 0 : delay;
-  const safeDuration = reduced ? 0 : Math.min(duration, 360);
+  const safeDuration = reduced ? motionTokens.durationReduced : Math.min(duration, 700);
 
   let frames: Keyframe[];
   if (effect === "bar") {
     frames = [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }];
   } else {
-    frames = [{ opacity: .65 }, { opacity: 1 }];
+    frames = reduced || effect === "fade" || effect === "row"
+      ? [{ opacity: .65 }, { opacity: 1 }]
+      : [{ opacity: .75, transform: "translateY(14px)" }, { opacity: 1, transform: "translateY(0)" }];
   }
   element.style.willChange = effect === "bar" ? "transform" : "opacity";
   const animation = element.animate(frames, {

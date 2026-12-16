@@ -34,7 +34,7 @@ export function BackToTop() {
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
     });
   };
 
@@ -45,7 +45,7 @@ export function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Back to top"
-      className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-deep-navy text-gold border border-gold/40 shadow-xl hover:bg-royal-blue hover:text-white transition-colors duration-200 focus-dark"
+      className="tecra-back-to-top fixed z-40 flex size-12 items-center justify-center rounded-full bg-[#101318] text-[#ff858e] border border-gold/50 shadow-xl hover:bg-[#c9152d] hover:text-white transition-colors duration-200 focus-dark"
     >
       <ArrowUp className="w-5 h-5" />
     </button>
