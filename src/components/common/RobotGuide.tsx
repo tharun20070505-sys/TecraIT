@@ -4,13 +4,13 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Volume2, VolumeX, X } from "lucide-react";
 
 const lines = new Map([
-  ["Home", "Hi there! Welcome to the Department of Information Technology. I’m your TECRA guide. Shall we explore our AI projects together?"],
-  ["About Department", "Welcome to our About Department page. Let me show you what we teach and what you can explore in our labs."],
-  ["Faculty Directory", "Meet our IT faculty. Search the directory to find a teacher or project mentor."],
-  ["Department Gallery", "Welcome to the gallery! Open a photo to take a closer look at life in our department."],
-  ["Department and College Events", "Welcome to Events! Let’s see what’s happening on campus."],
-  ["Student Clubs and Societies", "Welcome to our student clubs! Pick a technical or creative club to see what students do together."],
-  ["Career and Placements", "Welcome to Placements. Let’s get you ready for your next interview."],
+  ["Home", "Hello, and a very warm welcome to TECRA! I’m your friendly campus guide. Come along, and let’s discover the exciting world of Information Technology at Rathinam Institute of Technology."],
+  ["About Department", "Lovely to see you here! Let me introduce our department, where curiosity meets creativity, and learning comes to life."],
+  ["Faculty Directory", "Come and meet our wonderful IT faculty. Discover the mentors who can help you learn, create, and grow."],
+  ["Department Gallery", "Welcome to our gallery! Take a little journey through the special moments and memories of our department."],
+  ["Department and College Events", "Hello again! Let’s discover the exciting events and experiences waiting for you on campus."],
+  ["Student Clubs and Societies", "Ready to explore something new? Discover our student clubs, make connections, and bring your ideas to life."],
+  ["Career and Placements", "Your future starts here! Let’s explore the opportunities that can help you take your next step."],
   ["Inquiry Portal and Contact", "Have a question? We’d love to hear from you. You can reach our department using the form below."],
   ["Alumni Network", "Welcome to our alumni network. Meet our graduates and find out how they can guide you."],
   ["Student Life", "Welcome to Student Life! Explore clubs, activities and student achievements."],
@@ -22,9 +22,9 @@ function guideVoice(voices: SpeechSynthesisVoice[]) {
   // Voice names and locales vary by browser. Keep the system fallback available.
   function score(v: SpeechSynthesisVoice) {
     const indian = /^en[-_]IN\b/i.test(v.lang);
-    const preferred = /\b(Neerja|Veena|Heera|Kajal|Aditi|Samantha|Aria|Jenny|Sonia|Ava|Serena|Moira|Zira)\b/i.test(v.name);
+    const preferred = /\b(Neerja|Veena|Heera|Kajal|Aditi|Samantha|Aria|Jenny|Sonia|Ava|Serena|Moira|Zira|Karen|Victoria|Allison|Susan|Emma|Michelle|Ana|Female)\b/i.test(v.name);
     const enhanced = /\b(natural|premium|enhanced|neural)\b/i.test(v.name);
-    return (v.localService ? 30 : 0) + (preferred ? 12 : 0) + (indian ? 10 : 0) + (enhanced ? 4 : 0) + (v.default ? 1 : 0);
+    return (preferred ? 60 : 0) + (enhanced ? 35 : 0) + (v.localService ? 20 : 0) + (indian ? 12 : 0) + (v.default ? 2 : 0);
   }
   return voices.filter(v => /^en(?:[-_]|$)/i.test(v.lang))
     .sort((a,b) => score(b)-score(a))[0];
@@ -73,9 +73,10 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       const english=useDefaultVoice.current ? undefined : guideVoice(synth.getVoices());
       if(english) speech.voice=english;
       speech.lang=english?.lang ?? "en";
-      speech.rate=.92;
-      speech.pitch=1.1;
-      speech.volume=.9;
+      // A gentle, conversational delivery rather than a high-pitched robotic voice.
+      speech.rate=.88;
+      speech.pitch=1.13;
+      speech.volume=.82;
       current.current=speech;
       speech.onstart=()=>{
         if(current.current!==speech)return;
@@ -146,7 +147,11 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       if(document.hidden){stop();}
       else introduce();
     }
-    const timer=window.setTimeout(introduce,500);
+    // Let the browser populate its natural voices before the initial narration.
+    window.speechSynthesis.getVoices();
+    const timer=window.setTimeout(introduce,900);
+    function voicesReady(){if(window.speechSynthesis.getVoices().length)introduce();}
+    window.speechSynthesis.addEventListener("voiceschanged",voicesReady);
     if(enabledThisTab)setNotice("Voice starts automatically when supported. Select Listen to guide if you hear nothing.");
     document.addEventListener("click",unlock,true);
     document.addEventListener("keydown",unlock,true);
@@ -155,6 +160,7 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     return ()=>{
       pending.current=false;
       window.clearTimeout(timer);
+      window.speechSynthesis.removeEventListener("voiceschanged",voicesReady);
       document.removeEventListener("click",unlock,true);
       document.removeEventListener("keydown",unlock,true);
       document.removeEventListener("visibilitychange",visibility);
