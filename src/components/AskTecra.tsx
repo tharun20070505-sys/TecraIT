@@ -43,14 +43,24 @@ function reply(question:string, rows:Row[], code:string):Row {
   return best;
 }
 
+// The cache clock is used only when an explicit question is submitted.
+async function loadGuide(cache: {rows: Row[]; expires: number}): Promise<Row[]> {
+  if(cache.rows.length && Date.now() < cache.expires) return cache.rows;
+  const response = await fetch("/api/tecra-guide", {signal: AbortSignal.timeout(10000)});
+  if(!response.ok) throw new Error("Guide request failed");
+  const rows: Row[] = await response.json();
+  cache.rows = rows;
+  cache.expires = Date.now() + 300000;
+  return rows;
+}
+
 export default function AskTecra(){
   const path = usePathname();
   const code = useTneaCode();
   const [open,setOpen] = useState(false);
   const [log,setLog] = useState<Row[]>([]);
   const [busy,setBusy] = useState(false);
-  const rows = useRef<Row[]>([]);
-  const expires = useRef(0);
+  const cache = useRef({rows: [] as Row[], expires: 0});
   const body = useRef<HTMLDivElement>(null);
   const launcher = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -64,13 +74,8 @@ export default function AskTecra(){
     if(input.current) input.current.value="";
     let result:Row;
     try {
-      if(!rows.current.length || Date.now()>expires.current){
-        const res=await fetch("/api/tecra-guide",{signal:AbortSignal.timeout(10000)});
-        if(!res.ok) throw Error();
-        rows.current=await res.json();
-        expires.current=Date.now()+300000;
-      }
-      result=reply(q,rows.current,code);
+      const rows=await loadGuide(cache.current);
+      result=reply(q,rows,code);
     } catch {result=["","I couldn't load the department guide. Please try again or contact the office.","/contact"]}
     setLog(old=>[...old.slice(-19),[q,result[1],result[2]] as Row]);
     setBusy(false);

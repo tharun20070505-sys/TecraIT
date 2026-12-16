@@ -47,13 +47,13 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
   const [enabled,setEnabled]=useState(true);
   const [dismissed,setDismissed]=useState(false);
   const pending=useRef(false);
-  const watchdog=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const watchdog=useRef<number|null>(null);
   const useDefaultVoice=useRef(false);
   const [hasSpoken,setHasSpoken]=useState(false);
   const [talking,setTalking]=useState(false);
   const [notice,setNotice]=useState("");
   const stop=useCallback(()=>{
-    if(watchdog.current!==null){clearTimeout(watchdog.current);watchdog.current=null;}
+    if(watchdog.current!==null){window.clearTimeout(watchdog.current);watchdog.current=null;}
     const previous=current.current;
     current.current=null;
     if(previous){
@@ -80,7 +80,7 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       current.current=speech;
       speech.onstart=()=>{
         if(current.current!==speech)return;
-        if(watchdog.current!==null){clearTimeout(watchdog.current);watchdog.current=null;}
+        if(watchdog.current!==null){window.clearTimeout(watchdog.current);watchdog.current=null;}
         pending.current=false;
         setTalking(true);
         setHasSpoken(true);
@@ -91,7 +91,7 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       };
       speech.onerror=(event)=>{
         if(current.current!==speech)return;
-        if(watchdog.current!==null){clearTimeout(watchdog.current);watchdog.current=null;}
+        if(watchdog.current!==null){window.clearTimeout(watchdog.current);watchdog.current=null;}
         current.current=null;
         setTalking(false);
         useDefaultVoice.current=true;
@@ -117,9 +117,11 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
 
   useEffect(()=>{
     if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){
-      setSupported(false);
-      setNotice("This browser supports text introductions only.");
-      return;
+      const frame=window.requestAnimationFrame(()=>{
+        setSupported(false);
+        setNotice("This browser supports text introductions only.");
+      });
+      return ()=>window.cancelAnimationFrame(frame);
     }
     let saved:string|null=null;
     try { saved=localStorage.getItem(key); } catch {}
@@ -127,7 +129,11 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       try { saved=sessionStorage.getItem(key); } catch {}
     }
     if(saved!==null) enabledThisTab=saved!=="off";
-    setEnabled(enabledThisTab);
+    const frame=window.requestAnimationFrame(()=>{
+      setSupported(true);
+      setEnabled(enabledThisTab);
+      if(enabledThisTab && !current.current)setNotice("Voice starts automatically when supported. Select Listen to guide if you hear nothing.");
+    });
     pending.current=enabledThisTab;
     let attempted=false;
     function introduce(){
@@ -152,7 +158,6 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     const timer=window.setTimeout(introduce,900);
     function voicesReady(){if(window.speechSynthesis.getVoices().length)introduce();}
     window.speechSynthesis.addEventListener("voiceschanged",voicesReady);
-    if(enabledThisTab)setNotice("Voice starts automatically when supported. Select Listen to guide if you hear nothing.");
     document.addEventListener("click",unlock,true);
     document.addEventListener("keydown",unlock,true);
     document.addEventListener("visibilitychange",visibility);
@@ -160,6 +165,7 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     return ()=>{
       pending.current=false;
       window.clearTimeout(timer);
+      window.cancelAnimationFrame(frame);
       window.speechSynthesis.removeEventListener("voiceschanged",voicesReady);
       document.removeEventListener("click",unlock,true);
       document.removeEventListener("keydown",unlock,true);
