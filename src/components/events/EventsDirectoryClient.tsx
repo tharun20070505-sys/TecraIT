@@ -189,6 +189,7 @@ export function EventsDirectoryClient({ events }: EventsDirectoryClientProps) {
                 {/* Event Information */}
                 <div className="flex-1 space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-xs font-semibold text-gold">{evt.isUpcoming ? "Upcoming" : "Completed"}</span>
                     <StatusChip label={evt.category} color={isDept ? "burgundy" : "royal-blue"} size="sm" />
                     <span className="text-[10px] font-mono text-text-muted uppercase">
                       Scope: {evt.scope}

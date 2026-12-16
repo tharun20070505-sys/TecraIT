@@ -18,8 +18,8 @@ export function HeroSection({ lineOne, lineTwo }: { lineOne?: string; lineTwo?: 
           </h1>
           <p className={s.summary}>Explore B.Tech IT through hands-on labs, student clubs and projects in AI, software engineering and connected systems.</p>
           <div className={s.actions}>
-            <a href="#curriculum-lab">Explore the curriculum <ArrowDown size={18}/></a>
-            <Link href="/clubs">Student clubs <ArrowUpRight size={18}/></Link>
+            <a href="#curriculum-lab">Explore Programs <ArrowDown size={18}/></a>
+            <Link href="/contact">Request Brochure <ArrowUpRight size={18}/></Link>
           </div>
         </div>
         <div className={s.guide}><RobotGuide title="Home"><CampusRobots /></RobotGuide></div>

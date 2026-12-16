@@ -41,6 +41,8 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
+// Confirm these department contact details before publishing.
+const contact = { email: "it@rathinam.ac.in", phone: "+91 422 269 7799" };
 export const siteSettings: SiteSettings = {
   departmentName: "Department of Information Technology",
   departmentCode: "IT",
@@ -59,8 +61,8 @@ export const siteSettings: SiteSettings = {
     room: "IT Department Block, Level 2",
     block: "Academic Block B",
     address: "Athipalayam, Coimbatore, Tamil Nadu 641110, India",
-    email: "itdepartment@sriet.ac.in",
-    phone: "+91 422 269 7799",
+    email: contact.email,
+    phone: contact.phone,
     officeHours: "Monday to Friday, 8:45 AM to 4:45 PM",
   },
   socialLinks: {
@@ -73,7 +75,7 @@ export const siteSettings: SiteSettings = {
   accreditationNote: "Approved by AICTE, New Delhi and Affiliated to Anna University, Chennai.",
   srietLogoSrc: "/images/logos/tecra-flame.webp",
   tneaCode: "",
-  officePhone: "+91 422 269 7799",
+  officePhone: contact.phone,
   highlightPillText: "",
   brochurePdfUrl: "/docs/brochure.pdf",
   navbarBadgeLogos: [],
@@ -116,37 +118,37 @@ export const whyItCards: WhyItCard[] = [
   {
     id: "w1",
     title: "Software Engineering & Systems Architecture",
-    description: "Build robust, scalable software systems from core data structures to distributed microservices with hands-on code reviews.",
+    description: "Build and test web applications, APIs and software systems using programming fundamentals.",
     iconName: "Code2",
   },
   {
     id: "w2",
     title: "Machine Learning & Applied Intelligence",
-    description: "Train real-world models on edge GPUs, spanning computer vision, natural language understanding, and automated decision systems.",
+    description: "Explore machine learning through data preparation, model training and evaluation.",
     iconName: "ChartColumn",
   },
   {
     id: "w3",
     title: "Data Engineering & Stream Pipelines",
-    description: "Design high-throughput ingestion pipelines, analytical warehouses, and modern distributed database architectures.",
+    description: "Work with SQL, databases and data pipelines to turn information into useful insights.",
     iconName: "DatabaseZap",
   },
   {
     id: "w4",
     title: "Cyber Defense & Ethical Systems",
-    description: "Defend networked infrastructure, analyze cryptographic protocols, audit code vulnerabilities, and respond to live incidents.",
+    description: "Practice secure coding, networking fundamentals and ethical security analysis.",
     iconName: "ShieldCheck",
   },
   {
     id: "w5",
     title: "Cloud Native & DevOps Engineering",
-    description: "Master multi-cloud deployments, Docker/Kubernetes container orchestration, automated CI/CD, and site reliability.",
+    description: "Explore deployment, containers, automation and cloud infrastructure through projects.",
     iconName: "CloudCog",
   },
   {
     id: "w6",
     title: "Internet of Things & Connected Hardware",
-    description: "Bridge physical sensors with embedded firmware, real-time telemetry, edge microcontrollers, and modern wireless protocols.",
+    description: "Connect sensors and embedded devices to build practical connected-system prototypes.",
     iconName: "Cpu",
   },
 ];

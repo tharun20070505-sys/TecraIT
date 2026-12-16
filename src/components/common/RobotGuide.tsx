@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { RotateCcw, Volume2, VolumeX, X } from "lucide-react";
 
 const lines = new Map([
   ["Home", "Hi there! Welcome to the Department of Information Technology. I’m your TECRA guide. Shall we explore our AI projects together?"],
@@ -33,7 +33,7 @@ function guideVoice(voices: SpeechSynthesisVoice[]) {
 const Speaking=createContext(false);
 export function useRobotSpeaking(){return useContext(Speaking);}
 const key="tecra-voice-guide";
-let enabledThisTab=true;
+let enabledThisTab=false;
 function remember(value:boolean){
   enabledThisTab=value;
   try { localStorage.setItem(key,value?"on":"off"); } catch {}
@@ -44,7 +44,8 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
   const line=lines.get(title) ?? "Welcome to "+title+". Explore this page to learn more about our IT community.";
   const current=useRef<SpeechSynthesisUtterance|null>(null);
   const [supported,setSupported]=useState(true);
-  const [enabled,setEnabled]=useState(true);
+  const [enabled,setEnabled]=useState(false);
+  const [dismissed,setDismissed]=useState(false);
   const pending=useRef(false);
   const [talking,setTalking]=useState(false);
   const [notice,setNotice]=useState("");
@@ -101,28 +102,12 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     }
     if(saved!==null) enabledThisTab=saved!=="off";
     setEnabled(enabledThisTab);
-    pending.current=enabledThisTab;
-    function introduce(){
-      if(pending.current && enabledThisTab && !document.hidden && !current.current) play(true);
-    }
-    // Some engines silently queue narration until a user gesture.
-    function unlock(event:Event){
-      if(!pending.current || !enabledThisTab || document.hidden || !event.isTrusted)return;
-      if(event.target instanceof Element && event.target.closest("[data-guide-controls]"))return;
-      if(event instanceof KeyboardEvent && (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !["Enter"," "].includes(event.key)))return;
-      play();
-    }
-    function visibility(){if(document.hidden)stop();else introduce();}
-    const timer=window.setTimeout(introduce,100);
-    document.addEventListener("click",unlock,true);
-    document.addEventListener("keydown",unlock,true);
+    pending.current=false;
+    function visibility(){if(document.hidden)stop();}
     document.addEventListener("visibilitychange",visibility);
     window.addEventListener("pagehide",stop);
     return ()=>{
       pending.current=false;
-      window.clearTimeout(timer);
-      document.removeEventListener("click",unlock,true);
-      document.removeEventListener("keydown",unlock,true);
       document.removeEventListener("visibilitychange",visibility);
       window.removeEventListener("pagehide",stop);
       stop();
@@ -135,18 +120,20 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     if(enabled){pending.current=false;stop();setNotice("");}else play();
   }
 
+  if(dismissed)return <button type="button" className="min-h-11 rounded-xl border border-gold/50 px-4 text-gold" onClick={()=>setDismissed(false)}>Show TECRA guide</button>;
   return (
     <div className="mx-auto flex w-full min-w-0 flex-col items-center md:max-w-[320px] md:shrink-0 lg:max-w-[390px]">
       <Speaking.Provider value={talking}>{children}</Speaking.Provider>
-      <div className="relative mt-2 w-full max-w-[390px] rounded-xl px-5 py-4" style={{background:"#11151bfa",color:"#fff"}}>
-        <span aria-hidden="true" className="absolute -top-2 left-1/2 size-4 rotate-45 bg-[#15191f]" />
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest" style={{color:"#87d4ff"}}>
+      <div className="relative mt-2 w-full max-w-[390px] rounded-xl px-5 py-4" style={{background:"var(--tecra-surface)",color:"#fff"}}>
+        <span aria-hidden="true" className="absolute -top-2 left-1/2 size-4 rotate-45 bg-[var(--tecra-surface)]" />
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest" style={{color:"var(--tecra-highlight)"}}>
           <span aria-hidden="true" className={"size-2 rounded-full bg-current "+(talking?"motion-safe:animate-pulse":"")}/>
           TECRA guide
+          <button type="button" aria-label="Dismiss TECRA guide" className="ml-auto inline-flex min-h-11 min-w-11 items-center justify-center" onClick={()=>{stop();setDismissed(true);}}><X size={18}/></button>
         </div>
         <p className="my-2 text-sm leading-relaxed" style={{color:"#f8fafc"}}>{line}</p>
         {supported && <div data-guide-controls="" className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#c9152d] hover:bg-[#a30f24] px-4 text-sm font-bold" style={{color:"#ffffff"}}>
+          <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#a7430c] hover:bg-[#85340b] px-4 text-sm font-bold" style={{color:"#ffffff"}}>
             {enabled?<VolumeX size={16}/>:<Volume2 size={16}/>}
             {enabled?"Mute guide":"Enable voice"}
           </button>

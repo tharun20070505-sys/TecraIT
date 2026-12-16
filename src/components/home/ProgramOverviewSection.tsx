@@ -32,8 +32,7 @@ export function ProgramOverviewSection({
             ))}
           </dl>
           <p className={s.note}>
-            The semester tables total 165 credits. Confirm the graduation
-            requirement with the department.
+            The semester tables total 165 credits, while the programme summary lists 161. <Link href="/contact" className={s.link}>Contact the department</Link> for the official credit requirement.
           </p>
           <Link className={s.link} href="/curriculum">
             View semester courses, credits and electives →
