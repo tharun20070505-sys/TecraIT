@@ -431,8 +431,8 @@ export function Navbar({ clubs = [] }: NavbarProps) {
       </div>
       <Link href="/" className="tecra-brand">
         <span className="tecra-college-identity">
-          <svg className="tecra-college-symbol" viewBox="320 165 860 655" role="img" aria-label="Rathinam emblem. Celebrate life.">
-            <image href="/images/logos/rathinam-emblem-transparent.png" width="1341" height="1173" />
+          <svg className="tecra-college-symbol" viewBox="0 0 160 133" role="img" aria-label="Rathinam. Celebrate life.">
+            <image href="/images/logos/rathinam-navbar-latest.webp" width="160" height="133" />
           </svg>
           <svg className="tecra-college-name" viewBox="535 160 1595 390" role="img" aria-label="Rathinam Institute of Technology – Athipalayam">
             <image href="/images/logos/rathinam-transparent.png" width="2160" height="720" />
