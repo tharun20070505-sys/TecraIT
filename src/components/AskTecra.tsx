@@ -17,6 +17,11 @@ function words(s:string) {
 }
 
 function reply(question:string, rows:Row[], code:string):Row {
+  const nameQuery = question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  if ((/\btecra\b/.test(nameQuery) && /\b(mean|means|meaning|full ?form|stands? for|expand|expansion|acronym|tag ?line|motto|slogan)\b/.test(nameQuery))
+      || /^(what is tecra( it)?|tecra|full ?form|tag ?line)$/.test(nameQuery)) {
+    return ["", "TECRA stands for Technology, Excellence, Creativity, Research and Advancement.\n\nIt means empowering students through technological excellence, creativity, research and continuous advancement.\n\nOur tagline is “Innovate. Inspire. Transform.”", "/about"];
+  }
   if (/^(hi|hello|hey|help)[!.? ]*$/i.test(question)) return ["","Hi! Ask me about the department, a semester, a club or a faculty member.",""];
   if (/\b(tnea|counselling code|college code)\b/i.test(question)) return ["", code ? "The TNEA counselling code is "+code+"." : "Please confirm the current counselling code with the department.",code?"/":"/contact"];
   const q = words(question);
