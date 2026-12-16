@@ -1,24 +1,28 @@
-import { RobotGuide } from "@/components/common/RobotGuide";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { RobotGuide } from "@/components/common/RobotGuide";
 import { CampusRobots } from "@/components/common/CampusRobots";
+import s from "./Hero.module.css";
 
 export function HeroSection({ lineOne, lineTwo }: { lineOne?: string; lineTwo?: string }) {
   return (
-    <section className="relative isolate overflow-hidden" aria-label="Department Hero Poster">
+    <section className={s.hero} aria-label="Department Hero Poster">
       <Image src="/images/home-campus-day.webp" alt="" fill preload sizes="100vw" quality={80} className="object-cover object-center" />
-      <div aria-hidden="true" className="absolute inset-0" style={{background:"linear-gradient(105deg,rgba(0,0,0,.97),rgba(4,8,14,.84) 60%,rgba(10,20,32,.54))"}} />
-      <div className="relative mx-auto grid min-h-[65svh] max-w-[calc(1320px+2*var(--content-gutter))] items-center gap-6 px-[var(--content-gutter)] py-14 md:grid-cols-[minmax(0,1fr)_36%] lg:py-20" style={{color:"white"}}>
-        <div>
-          <p className="mb-3 text-xs font-bold uppercase tracking-[.18em]" style={{color:"#ffcc85"}}>AI-integrated learning · B.Tech IT</p>
-          <h1 className="font-heading" style={{color:"white"}}>
-            <span className="block text-[clamp(3rem,9vw,8rem)] font-extrabold leading-none tracking-[-.055em]">{lineOne || "TECRA"}</span>
-            <span className="mt-4 block text-2xl font-semibold md:text-4xl">{lineTwo || "Department of Information Technology"}</span>
+      <div className={s.layout}>
+        <div className={s.copy}>
+          <p className={s.kicker}>Rathinam Institute of Technology</p>
+          <h1>
+            <span className={s.title}>{lineOne || "TECRA"}</span>
+            <span className={s.department}>{lineTwo || "Department of Information Technology"}</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed">Build an AI-powered campus help desk, test its answers with a faculty mentor and explore computing courses from around the world.</p>
-          <a href="#curriculum-lab" className="mt-7 inline-flex rounded-full px-6 py-3 font-bold" style={{background:"#ffb454",color:"#090909"}}>Explore AI projects and curricula ↓</a>
-
+          <p className={s.summary}>Explore B.Tech IT through hands-on labs, student clubs and projects in AI, software engineering and connected systems.</p>
+          <div className={s.actions}>
+            <a href="#curriculum-lab">Explore the curriculum <ArrowDown size={18}/></a>
+            <Link href="/clubs">Student clubs <ArrowUpRight size={18}/></Link>
+          </div>
         </div>
-        <RobotGuide title="Home"><CampusRobots /></RobotGuide>
+        <div className={s.guide}><RobotGuide title="Home"><CampusRobots /></RobotGuide></div>
       </div>
     </section>
   );

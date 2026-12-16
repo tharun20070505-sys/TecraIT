@@ -20,7 +20,7 @@
 .tecra-dept {color:#101318;font-weight:700;font-size:clamp(12px,1.18vw,19px);line-height:1.25}
 .tecra-pill {position:relative; margin:0 2.5%; min-height:46px; border-radius:99px; justify-content:space-between; padding:3px 1.5vw; gap:.4vw; box-shadow:0 5px 12px #0005}
 .tecra-desktop .nav-hover-underline {font:700 clamp(13px,1vw,15px)/1.2 Arial,sans-serif!important;color:white!important}
-.tecra-desktop .nav-active,.tecra-download {background:#963e0a!important;border-radius:4em;padding:.53em 1.2em!important;color:white}
+.tecra-desktop .nav-active,.tecra-download {background:#c9152d!important;border-radius:4em;padding:.53em 1.2em!important;color:white}
 .tecra-download {font-size:clamp(12px,1vw,14px);border:1px solid #ffffff70}
 .tecra-strip {margin:7px 2.6% 0;border-radius:99px;overflow:hidden;background:#11151c}
 .tecra-strip > div {height:25px!important;background:transparent!important}
@@ -72,7 +72,7 @@
 }
 
 .tecra-head[data-home="false"] .tecra-dept {color:#101318;text-shadow:none}
-.tecra-desktop .nav-active {box-shadow:inset 0 -2px #ffd096}
+.tecra-desktop .nav-active {box-shadow:none}
 
 .tecra-head .tecra-brand { background:#ffffff; color:#101318; }
 .tecra-head .tecra-brand .tecra-dept { color:#101318; text-shadow:none }
@@ -80,7 +80,7 @@
 .tecra-tools, .tecra-pill, .tecra-strip {color:#fff}
 .tecra-tools > a,.tecra-pill > button,.tecra-download {color:#fff}
 .tecra-pill {flex-wrap:wrap;row-gap:4px;box-shadow:0 4px 12px #2b1c131c}
-.tecra-pill .tecra-download {background:#ffb454!important;color:#101318;border-color:#ffb454;white-space:nowrap}
+.tecra-pill .tecra-download {background:#c9152d!important;color:#fff;border-color:#c9152d;white-space:nowrap}
 .tecra-head .tecra-search input {background:#fff;color:#101318}
 .tecra-head .tecra-search input::placeholder {color:#584a40;opacity:1}
 .tecra-head :focus-visible {outline:3px solid #ffcc72;outline-offset:2px}

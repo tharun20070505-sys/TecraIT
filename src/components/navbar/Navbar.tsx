@@ -122,7 +122,7 @@ function DropdownPanel({
             fontSize: "11px",
             fontFamily: "var(--font-heading)",
             fontWeight: 700,
-            color: "#ffbd6a",
+            color: "#ff9857",
             letterSpacing: "0.08em",
             textTransform: "uppercase",
             textDecoration: "none",
@@ -131,7 +131,7 @@ function DropdownPanel({
             gap: "6px",
           }}
           onMouseEnter={(e) => (e.currentTarget.style.color = "#ffffff")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "#ffbd6a")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "#ff9857")}
         >
           <span>{item.type === "auto" ? "View all clubs" : `${item.label} overview`}</span>
           <span>→</span>
@@ -267,7 +267,7 @@ function NavLink({
     fontFamily: "var(--font-heading)",
     fontWeight: 600,
     fontSize,
-    color: isActive ? "#ffd096" : isOpen ? "#ffffff" : "rgba(255,255,255,0.92)",
+    color: isActive ? "#ff969b" : isOpen ? "#ffffff" : "rgba(255,255,255,0.92)",
     textDecoration: "none",
     letterSpacing: "0.01em",
     position: "relative",
@@ -343,7 +343,7 @@ function NavLink({
             height: "12px",
             transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
             transition: "transform 200ms ease",
-            color: isOpen ? "#ffbd6a" : "rgba(255,255,255,0.75)",
+            color: isOpen ? "#ff9857" : "rgba(255,255,255,0.75)",
           }}
           aria-hidden="true"
         />
@@ -373,6 +373,21 @@ export function Navbar({ clubs = [] }: NavbarProps) {
   const [prevPathname, setPrevPathname] = useState(pathname);
   const navRef = useRef<HTMLElement>(null);
 
+
+  // Keep the desktop hero aligned with the bottom of the first viewport.
+  useEffect(() => {
+    const header = navRef.current;
+    if (!header || pathname !== "/" || typeof ResizeObserver === "undefined") return;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty("--tecra-header-height", header.offsetHeight + "px");
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(header);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--tecra-header-height");
+    };
+  }, [pathname]);
 
   // Close dropdown on route change
   if (prevPathname !== pathname) {

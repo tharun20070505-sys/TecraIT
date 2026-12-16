@@ -11,7 +11,7 @@
   font-display: swap;
 }
 .section.section:nth-of-type(n) {
-  --accent: #ffb454;
+  --accent: var(--tecra-highlight);
   --hair: 1px solid rgba(171, 193, 222, 0.32);
   --surface: #101318;
   --raised: #1a1e25;
@@ -196,11 +196,11 @@
 }
 .section button[aria-pressed="true"] {
   border-color: var(--accent);
-  background: #272015;
+  background: #301119;
   color: #ffffff;
 }
 .track[aria-pressed="true"] span:last-child {
-  color: #ecdfcb;
+  color: #ffe4e7;
 }
 .detail {
   background: var(--raised);
@@ -231,7 +231,7 @@
 }
 .action,
 .badge {
-  background: #155246;
+  background: var(--tecra-action);
   color: white;
 }
 .photo {
@@ -392,7 +392,7 @@
 @media (hover: hover) {
   .action:hover,
   .explore:hover {
-    background: #1c6657;
+    background: var(--tecra-hover);
     color: white;
   }
   .where:hover,
@@ -516,3 +516,7 @@
 .card {padding:clamp(16px,1.5vw,24px);gap:16px}
 .track:not([aria-pressed=true]):not(:hover){border-color:transparent}
 @media(max-width:600px){.cards{gap:24px}}
+
+.badge {background:var(--rit-magenta)}
+.where,.directory svg,.explore svg {color:#87d4ff}
+.explore:hover svg {color:white}

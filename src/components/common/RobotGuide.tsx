@@ -140,13 +140,13 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       <Speaking.Provider value={talking}>{children}</Speaking.Provider>
       <div className="relative mt-2 w-full max-w-[390px] rounded-xl px-5 py-4" style={{background:"#11151bfa",color:"#fff"}}>
         <span aria-hidden="true" className="absolute -top-2 left-1/2 size-4 rotate-45 bg-[#15191f]" />
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest" style={{color:"#ffca85"}}>
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest" style={{color:"#87d4ff"}}>
           <span aria-hidden="true" className={"size-2 rounded-full bg-current "+(talking?"motion-safe:animate-pulse":"")}/>
           TECRA guide
         </div>
         <p className="my-2 text-sm leading-relaxed" style={{color:"#f8fafc"}}>{line}</p>
         {supported && <div data-guide-controls="" className="flex flex-wrap items-center gap-2">
-          <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#ffb454] px-4 text-sm font-bold" style={{color:"#090909"}}>
+          <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#c9152d] hover:bg-[#a30f24] px-4 text-sm font-bold" style={{color:"#ffffff"}}>
             {enabled?<VolumeX size={16}/>:<Volume2 size={16}/>}
             {enabled?"Mute guide":"Enable voice"}
           </button>

@@ -11,7 +11,7 @@
   font-display: swap;
 }
 .band.band:nth-of-type(n) {
-  --cu: #ffb454;
+  --cu: var(--tecra-highlight);
   --edge: 1px solid rgba(171, 193, 222, 0.32);
   --card: #0b0d10;
   --high: #191d24;
@@ -92,9 +92,9 @@
   font-size: 14px;
 }
 .tabs button[aria-pressed="true"] {
-  background: var(--cu);
-  border-color: var(--cu);
-  color: #000000;
+  background: var(--tecra-action);
+  border-color: var(--tecra-action);
+  color: white;
   font-weight: 700;
 }
 .band button:hover {
@@ -151,7 +151,7 @@
     monospace;
   padding: 6px 10px;
   border: var(--edge);
-  color: #ffca85;
+  color: #92ddff;
   border-radius: 8px;
   background: #05070bc9;
 }
@@ -163,19 +163,19 @@
   overflow: visible;
 }
 .network line {
-  stroke: #ffb469;
+  stroke: #5fcfff;
   stroke-width: 1.2;
   stroke-dasharray: 5 6;
   opacity: 0.68;
 }
 .network circle:first-child {
-  fill: #ffad52;
+  fill: var(--rit-blue);
   opacity: 0.25;
   transform-origin: 0 0;
 }
 .network circle:last-child {
   fill: #ffdcab;
-  stroke: #ffae63;
+  stroke: var(--rit-orange);
   stroke-width: 2;
 }
 .copper h2 {
@@ -311,7 +311,7 @@
 .photo span {
   display: inline-block;
   border-radius: 30px;
-  background: var(--cu);
+  background: var(--rit-lime);
   color: #000000;
   font-size: 12px;
   font-weight: 700;
@@ -503,3 +503,8 @@
 .metrics .four {gap:32px var(--column-space)}
 .split {gap:var(--group-space)}
 @media(max-width:620px){.spec dl{gap:24px}.pillars{gap:32px}}
+
+.metric:nth-child(1) dd {color:#ff9955}
+.metric:nth-child(2) dd {color:#5ccaff}
+.metric:nth-child(3) dd {color:var(--rit-lime)}
+.metric:nth-child(4) dd {color:#f18bdb}
