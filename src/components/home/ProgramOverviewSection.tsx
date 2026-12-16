@@ -1,73 +1,60 @@
+import type { ProgramOverview } from "@/types";
+import { AcademicSection } from "./AcademicSection";
+import s from "./Academics.module.css";
+import Image from "next/image";
 import Link from "next/link";
-import { ProgramOverview } from "@/types";
-import { SectionHeading } from "@/components/common/SectionHeading";
-import { DepartmentContentNotice } from "@/components/common/DepartmentContentNotice";
-import { Stagger } from "@/components/common/Stagger";
-
-interface ProgramOverviewProps {
+const values: Record<string, string> = {
+  "Degree Conferred": "B.Tech Information Technology",
+  "Curriculum Standard": "Regulations 2024 • CBCS",
+  "Programme Duration": "4 Years • 8 Semesters",
+  "Total Degree Credits": "161 credits (programme summary)",
+};
+export function ProgramOverviewSection({
+  overview,
+}: {
   overview: ProgramOverview;
-}
-
-export function ProgramOverviewSection({ overview }: ProgramOverviewProps) {
+}) {
   return (
-    <section className="py-20 lg:py-24 bg-teal-wash border-y border-sand text-text" aria-labelledby="program-overview">
-      <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto space-y-12">
-        <SectionHeading
-          eyebrow="Curriculum and Degree Framework"
-          eyebrowColor="teal"
-          title={overview.title}
-          description={overview.description}
-        />
-
-        {/* Structured Program Details Grid */}
-        <div className="bg-white rounded-[3px] border border-sand shadow-xs overflow-hidden relative">
-          {/* 4px Top Bar in Teal */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-teal" />
-
-          <div className="bg-teal-deep text-white px-6 py-4 flex items-center justify-between border-b border-sand/20">
-            <span className="text-[13px] font-semibold uppercase tracking-wider text-gold">
-              Undergraduate Degree Specifications
-            </span>
-            <span className="text-[13px] text-sand/80">
-              Affiliated with Anna University, Chennai
-            </span>
-          </div>
-
-          <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-sand">
-            {overview.details.map((item, idx) => {
-              const isMissing =
-                item.value.includes("Content") ||
-                item.value.includes("REQUIRED");
-
-              return (
-                <div key={idx} className="p-6 space-y-2">
-                  <span className="text-[12px] font-semibold text-text-muted uppercase tracking-wider block">
-                    {item.label}
-                  </span>
-                  {isMissing ? (
-                    <div className="pt-1">
-                      <DepartmentContentNotice />
-                    </div>
-                  ) : (
-                    <p className="font-heading font-bold text-[17px] text-text">
-                      {item.value}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </Stagger>
-
-          <div className="bg-ivory px-6 py-4 border-t border-sand flex flex-col sm:flex-row items-start sm:items-center justify-between text-[14px] text-text-muted gap-2">
-            <span className="text-blue-text font-medium">
-              <Link href="/curriculum" className="underline">View semester courses, credits and electives →</Link>
-            </span>
-            <span className="text-[13px] text-text-muted">
-              Regulations 2024
-            </span>
-          </div>
+    <AcademicSection heading="program-overview">
+      <p className={s.eye}>Curriculum and Degree Framework</p>
+      <h2 id="program-overview">{overview.title}</h2>
+      <p className={s.intro}>{overview.description}</p>
+      <div className={s.split}>
+        <div className={s.spec}>
+          <h3>Undergraduate Degree Specifications</h3>
+          <p>Affiliated to Anna University, Chennai</p>
+          <dl>
+            {overview.details.map((d) => (
+              <div key={d.label}>
+                <dt>{d.label}</dt>
+                <dd>{values[d.label] ?? d.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={s.note}>
+            The semester tables total 165 credits. Confirm the graduation
+            requirement with the department.
+          </p>
+          <Link className={s.link} href="/curriculum">
+            View semester courses, credits and electives →
+          </Link>
         </div>
+        <figure className={s.photo}>
+          <Image
+            fill
+            unoptimized
+            src="/images/pathways/library.webp"
+            alt="Illustration of a wood-panelled university library and study hall"
+            sizes="(min-width:1000px) 40vw,100vw"
+          />
+          <figcaption>
+            <span>161 Credits</span>
+            <p>
+              Four years of coursework, laboratory practice and project work.
+            </p>
+          </figcaption>
+        </figure>
       </div>
-    </section>
+    </AcademicSection>
   );
 }
