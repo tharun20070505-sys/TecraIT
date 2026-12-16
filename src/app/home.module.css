@@ -8,3 +8,26 @@
   .home > section:nth-of-type(even) {background-color: #2a221e;}
   .home section[aria-labelledby="why-it-heading"] {background-color:#191817;}
 }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* Let long sheets travel through the viewport before pinning their lower edge. */
+  .home > section {
+    position: sticky;
+    top: min(0px, calc(48svh - var(--sheet-height, 150svh)));
+    z-index: 0;
+  }
+
+  .home > section:first-of-type {
+    top: min(0px, calc(85svh - var(--sheet-height, 150svh)));
+  }
+
+  .home > section:not(:first-of-type) {
+    border-radius: clamp(18px, 3vw, 44px) clamp(18px, 3vw, 44px) 0 0;
+    box-shadow: 0 -14px 36px rgb(0 0 0 / 32%), inset 0 1px rgb(255 212 166 / 24%);
+  }
+
+  /* Keep keyboard targets accessible even when a later sheet would cover them. */
+  .home:has(:focus-visible) > section {
+    top: auto;
+  }
+}
