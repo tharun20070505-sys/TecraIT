@@ -16,15 +16,15 @@
   --card: #1b1816;
   --high: #231f1c;
   background: #141210;
-  color: #a8a29e;
+  color: #bdb5ad;
   font:
     400 15px/1.6 AcademicInter,
     sans-serif;
-  padding: clamp(38px, 4.5vw, 74px) 0;
+  padding: var(--section-space) 0;
   scroll-margin-top: 100px;
 }
 .inner {
-  width: min(92%, 1440px);
+  width: min(calc(100% - 2 * var(--content-gutter)), 1320px);
   margin: auto;
 }
 .band :is(p, h1, h2, h3, figure, dl, dt, dd) {
@@ -60,7 +60,7 @@
   text-transform: uppercase;
 }
 .band .intro {
-  margin: 16px 0 26px;
+  margin: 16px 0 var(--group-space);
   max-width: 88ch;
   text-wrap: pretty;
 }
@@ -265,12 +265,13 @@
   padding: 0;
 }
 .metric {
-  padding: 22px;
+  padding: 0;
+  border: 0;
   display: flex;
   flex-direction: column-reverse;
   justify-content: flex-end;
   gap: 6px;
-  background: linear-gradient(130deg, #231f1c, #1b1816);
+  background: transparent;
 }
 .metric dd {
   color: var(--cu);
@@ -350,14 +351,11 @@
 }
 .spec dl {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 24px 0;
-  gap: 12px;
+  margin: 32px 0;
+  gap: 28px 20px;
 }
 .spec dl > div {
-  border-radius: 12px;
-  background: var(--high);
-  padding: 17px;
-  border: var(--edge);
+  padding: 0;
   font-size: 14px;
   overflow-wrap: anywhere;
 }
@@ -406,9 +404,7 @@
   }
 }
 @media (max-width: 620px) {
-  .inner {
-    width: calc(100% - 36px);
-  }
+
   .tabs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -428,7 +424,7 @@
     padding: 20px;
   }
   .metric {
-    padding: 16px 12px;
+    padding: 0;
     font-size: 13px;
   }
   .metric dd {
@@ -447,9 +443,11 @@
   }
   .network line {
     animation: flow 3s linear infinite;
+    animation-play-state: var(--diagram-state, paused);
   }
   .network circle:first-child {
     animation: beat 2.5s ease-in-out infinite;
+    animation-play-state: var(--diagram-state, paused);
   }
   .photo img {
     transition: transform 0.65s ease;
@@ -468,7 +466,7 @@
   .pillars .tile:hover {
     transform: translateY(-4px);
     border-color: var(--cu);
-    background: var(--high);
+    background: transparent;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -497,3 +495,11 @@
     opacity: 0.5;
   }
 }
+
+.course,.photo,.spec,.tile {border:0}
+.pillars {gap:var(--group-space) var(--column-space);align-content:center}
+.pillars .tile {padding:0;background:transparent}
+.pillars .number {padding:0;border:0;background:none;color:var(--cu)}
+.metrics .four {gap:32px var(--column-space)}
+.split {gap:var(--group-space)}
+@media(max-width:620px){.spec dl{gap:24px}.pillars{gap:32px}}

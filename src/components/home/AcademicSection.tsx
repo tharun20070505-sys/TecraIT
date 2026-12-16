@@ -21,10 +21,14 @@ export function AcademicSection({
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reduced.matches) return;
     let frame = 0;
+    let revealed = false;
+    const diagram = id === "curriculum-lab";
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
+        if (diagram) target.style.setProperty("--diagram-state", entry.isIntersecting ? "running" : "paused");
+        if (!entry.isIntersecting || revealed) return;
+        revealed = true;
+        if (!diagram) observer.disconnect();
         if (reduced.matches) return;
         target.classList.add(s.enter);
         if (!metrics) return;
@@ -52,8 +56,9 @@ export function AcademicSection({
       observer.disconnect();
       cancelAnimationFrame(frame);
       target.classList.remove(s.enter);
+      if (diagram) target.style.removeProperty("--diagram-state");
     };
-  }, [metrics]);
+  }, [metrics, id]);
   return (
     <section
       id={id}

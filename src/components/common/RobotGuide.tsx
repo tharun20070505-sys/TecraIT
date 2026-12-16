@@ -138,8 +138,8 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
   return (
     <div className="mx-auto flex w-full min-w-0 flex-col items-center md:max-w-[320px] md:shrink-0 lg:max-w-[390px]">
       <Speaking.Provider value={talking}>{children}</Speaking.Provider>
-      <div className="relative mt-2 w-full max-w-[390px] rounded-2xl border border-[#ffbb78]/40 px-4 py-3 shadow-lg" style={{background:"#30251ff7",color:"#fff"}}>
-        <span aria-hidden="true" className="absolute -top-2 left-1/2 size-4 rotate-45 border-l border-t border-[#ffbb78]/40 bg-[#30251f]" />
+      <div className="relative mt-2 w-full max-w-[390px] rounded-xl px-5 py-4" style={{background:"#30251ff7",color:"#fff"}}>
+        <span aria-hidden="true" className="absolute -top-2 left-1/2 size-4 rotate-45 bg-[#30251f]" />
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest" style={{color:"#ffcaa0"}}>
           <span aria-hidden="true" className={"size-2 rounded-full bg-current "+(talking?"motion-safe:animate-pulse":"")}/>
           TECRA guide

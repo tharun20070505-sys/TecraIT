@@ -45,7 +45,7 @@ export default function AdminDashboardLayout({
       />
 
       {/* Main Content Area */}
-      <div className="lg:pl-72 flex flex-col flex-1 min-h-screen">
+      <div className="admin-workspace lg:pl-72 flex flex-col flex-1 min-h-screen">
         {children}
       </div>
     </div>

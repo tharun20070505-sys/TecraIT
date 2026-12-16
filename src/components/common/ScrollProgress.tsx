@@ -8,7 +8,8 @@ export function ScrollProgress() {
   const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (pathname?.startsWith("/admin")) return;
+    if (pathname?.startsWith("/admin") || CSS.supports("animation-timeline: scroll()") ||
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let animationFrame = 0;
     const handleScroll = () => {
@@ -44,7 +45,7 @@ export function ScrollProgress() {
     >
       <div
         ref={progressRef}
-        className="h-full bg-gold will-change-transform"
+        className="reading-progress h-full bg-gold"
         style={{ width: "100%", transform: "scaleX(0)", transformOrigin: "left center" }}
       />
     </div>

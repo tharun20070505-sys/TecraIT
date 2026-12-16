@@ -72,7 +72,7 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
             />
           )}
         </div>
-        <div className="relative w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto h-full flex items-center justify-between">
+        <div className="relative department-footer-inner mx-auto h-full flex items-center justify-between">
           <div className="flex items-center gap-3">
             <span className="w-2.5 h-2.5 rounded-full bg-gold" />
             <span className="text-[14px] uppercase tracking-widest text-gold font-semibold">
@@ -87,9 +87,9 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
       </div>
 
       {/* Main Footer Columns (Dense four-column layout on full-width ink background) */}
-      <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto py-14 lg:py-16">
+      <div className="department-footer-inner mx-auto py-14 lg:py-20">
         <Stagger
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-9"
           kind="footer"
           animateOnMount
           itemClassNames={["lg:col-span-4", "lg:col-span-3", "lg:col-span-2", "lg:col-span-3"]}

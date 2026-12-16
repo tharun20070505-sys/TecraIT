@@ -4,7 +4,7 @@ import Catalogue from "./Catalogue";
 export const metadata = {title:"B.Tech IT curriculum | Regulations 2024",description:"Find courses, electives, credits and practical work across eight semesters of B.Tech Information Technology."};
 
 export default function CurriculumPage(){
-  return <article className="mx-auto max-w-6xl px-5 py-12 sm:px-10">
+  return <article className="curriculum-page mx-auto">
     <p className="text-sm font-bold uppercase tracking-widest text-blue-text">Regulations 2024 · Choice Based Credit System</p>
     <h1 className="mt-4 text-4xl font-bold md:text-6xl">B.Tech IT curriculum</h1>
     <p className="my-5 max-w-3xl text-lg">Four years · Eight semesters · 161 credits in the programme summary</p>

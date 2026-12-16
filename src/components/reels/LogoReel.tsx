@@ -1,5 +1,7 @@
 "use client";
 
+import { observeReel } from "./observeReel";
+
 import { useState, useRef } from "react";
 import { ClubWordmark, clubKey } from "@/components/clubs/ClubWordmark";
 import Image from "next/image";
@@ -144,7 +146,7 @@ export function LogoReel({
   const handleManualScroll = (direction: "left" | "right") => {
     if (!scrollRef.current) return;
     const offset = direction === "left" ? -280 : 280;
-    scrollRef.current.scrollBy({ left: offset, behavior: "smooth" });
+    scrollRef.current.scrollBy({ left: offset, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   return (
@@ -219,6 +221,7 @@ export function LogoReel({
         className="w-full overflow-hidden motion-reduce:overflow-x-auto motion-reduce:scroll-smooth no-scrollbar"
       >
         <div
+          ref={observeReel}
           className="reel-marquee-track flex w-max items-center gap-8 sm:gap-12 hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none"
           style={{
             animationDuration: duration,

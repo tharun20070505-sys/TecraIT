@@ -11,13 +11,13 @@
   font-display: swap;
 }
 .section.section:nth-of-type(n) {
-  --accent: #d4a373;
+  --accent: #e29e5b;
   --hair: 1px solid rgba(212, 163, 115, 0.22);
   --surface: #1d1a18;
   --raised: #25211e;
-  background: #161412;
-  color: #a8a29e;
-  padding: clamp(42px, 5vw, 76px) 0;
+  background: #141210;
+  color: #bdb5ad;
+  padding: var(--section-space) 0;
   font:
     400 15px/1.6 PathwayInter,
     Arial,
@@ -27,7 +27,7 @@
   border-top: var(--hair);
 }
 .inner {
-  width: min(1440px, 92%);
+  width: min(calc(100% - 2 * var(--content-gutter)), 1320px);
   margin: auto;
 }
 .section :is(h1, h2, h3, p, figure) {
@@ -95,7 +95,7 @@
 }
 .head {
   align-items: flex-end;
-  margin-bottom: 30px;
+  margin-bottom: var(--group-space);
   gap: 24px;
   flex-wrap: wrap;
 }
@@ -342,7 +342,7 @@
 }
 .cards {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 22px 0;
+  margin: var(--group-space) 0;
   align-items: stretch;
 }
 .card {
@@ -458,9 +458,7 @@
   }
 }
 @media (max-width: 600px) {
-  .inner {
-    width: calc(100% - 36px);
-  }
+
   .cards,
   .options {
     grid-template-columns: minmax(0, 1fr);
@@ -511,3 +509,10 @@
     transform: none;
   }
 }
+
+.card,.directory,.detail,.spot {border:0}
+.directory {padding:0;background:transparent}
+.cards {gap:var(--column-space)}
+.card {padding:clamp(16px,1.5vw,24px);gap:16px}
+.track:not([aria-pressed=true]):not(:hover){border-color:transparent}
+@media(max-width:600px){.cards{gap:24px}}

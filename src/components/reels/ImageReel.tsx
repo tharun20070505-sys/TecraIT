@@ -1,5 +1,7 @@
 "use client";
 
+import { observeReel } from "./observeReel";
+
 import { useRef } from "react";
 import Image from "next/image";
 import { ReelImage } from "@/types";
@@ -32,7 +34,7 @@ export function ImageReel({
   const handleManualScroll = (direction: "left" | "right") => {
     if (!scrollContainerRef.current) return;
     const offset = direction === "left" ? -350 : 350;
-    scrollContainerRef.current.scrollBy({ left: offset, behavior: "smooth" });
+    scrollContainerRef.current.scrollBy({ left: offset, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   const aspectClass = {
@@ -78,6 +80,7 @@ export function ImageReel({
         className="w-full overflow-hidden motion-reduce:overflow-x-auto motion-reduce:scroll-smooth no-scrollbar"
       >
         <div
+          ref={observeReel}
           className="reel-marquee-track flex w-max gap-5 py-2 hover:[animation-play-state:paused] focus-within:[animation-play-state:paused] motion-reduce:animate-none"
           style={{ animationDuration: duration }}
         >

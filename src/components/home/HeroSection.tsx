@@ -1,5 +1,4 @@
 import { RobotGuide } from "@/components/common/RobotGuide";
-import { CardMotion } from "@/components/common/CardMotion";
 import Image from "next/image";
 import { CampusRobots } from "@/components/common/CampusRobots";
 
@@ -8,7 +7,7 @@ export function HeroSection({ lineOne, lineTwo }: { lineOne?: string; lineTwo?: 
     <section className="relative isolate overflow-hidden" aria-label="Department Hero Poster">
       <Image src="/images/home-campus-day.webp" alt="" fill preload sizes="100vw" quality={80} className="object-cover object-center" />
       <div aria-hidden="true" className="absolute inset-0" style={{background:"linear-gradient(105deg,rgba(17,15,13,.95),rgba(48,31,21,.85) 60%,rgba(97,49,18,.53))"}} />
-      <div className="relative mx-auto grid min-h-[65svh] max-w-[1400px] items-center gap-6 px-6 py-12 md:grid-cols-[minmax(0,1fr)_36%] md:px-12 lg:py-16" style={{color:"white"}}>
+      <div className="relative mx-auto grid min-h-[65svh] max-w-[calc(1320px+2*var(--content-gutter))] items-center gap-6 px-[var(--content-gutter)] py-14 md:grid-cols-[minmax(0,1fr)_36%] lg:py-20" style={{color:"white"}}>
         <div>
           <p className="mb-3 text-xs font-bold uppercase tracking-[.18em]" style={{color:"#ffcc93"}}>AI-integrated learning · B.Tech IT</p>
           <h1 className="font-heading" style={{color:"white"}}>
@@ -17,7 +16,7 @@ export function HeroSection({ lineOne, lineTwo }: { lineOne?: string; lineTwo?: 
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed">Build an AI-powered campus help desk, test its answers with a faculty mentor and explore computing courses from around the world.</p>
           <a href="#curriculum-lab" className="mt-7 inline-flex rounded-full px-6 py-3 font-bold" style={{background:"#ffab62",color:"#27180e"}}>Explore AI projects and curricula ↓</a>
-          <CardMotion />
+
         </div>
         <RobotGuide title="Home"><CampusRobots /></RobotGuide>
       </div>
