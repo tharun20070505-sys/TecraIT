@@ -104,21 +104,21 @@
   display:flex;
   justify-content:space-evenly;
   column-gap:1vw;
-  min-height:95px;
+  min-height:78px;
 }
 .tecra-college-identity {display:contents}
 .tecra-college-symbol,.tecra-college-name {display:block;overflow:hidden;height:auto;flex:none}
-.tecra-college-symbol {width:min(10vw,100px)}
-.tecra-college-name {width:min(32vw,340px)}
-.tecra-brand .tecra-accreditation {width:min(10vw,124px);height:auto}
-.tecra-brand .tecra-emblem {width:min(7vw,82px);height:auto}
+.tecra-college-symbol {width:min(8vw,80px)}
+.tecra-college-name {width:min(26vw,272px)}
+.tecra-brand .tecra-accreditation {width:min(8vw,100px);height:auto}
+.tecra-brand .tecra-emblem {width:min(5.6vw,66px);height:auto}
 .tecra-brand .tecra-dept {width:min(19vw,275px);text-align:center}
 @media(max-width:840px) {
   .tecra-head .tecra-brand {flex-wrap:wrap;row-gap:8px}
   .tecra-college-identity {display:flex;width:100%;justify-content:space-evenly;align-items:center}
-  .tecra-college-symbol {width:min(20vw,84px)}
-  .tecra-college-name {width:min(61vw,285px)}
-  .tecra-brand .tecra-accreditation {width:min(17vw,90px)}
-  .tecra-brand .tecra-emblem {width:min(11vw,54px);height:auto}
+  .tecra-college-symbol {width:min(17vw,72px)}
+  .tecra-college-name {width:min(52vw,244px)}
+  .tecra-brand .tecra-accreditation {width:min(15vw,76px)}
+  .tecra-brand .tecra-emblem {width:min(9.5vw,46px);height:auto}
   .tecra-brand .tecra-dept {width:39vw;font-size:clamp(10px,2.7vw,14px)}
 }
