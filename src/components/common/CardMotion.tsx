@@ -9,7 +9,8 @@ export function CardMotion() {
     let stop = document.documentElement.dataset.cardsPaused === "true";
     try { stop = localStorage.getItem("tecra-cards-paused") === "true"; } catch {}
     document.documentElement.dataset.cardsPaused = String(stop);
-    setPaused(stop);
+    const frame = window.requestAnimationFrame(() => setPaused(stop));
+    return () => window.cancelAnimationFrame(frame);
   }, []);
 
   function toggle() {

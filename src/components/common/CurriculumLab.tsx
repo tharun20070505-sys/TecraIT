@@ -149,7 +149,7 @@ export function CurriculumLab() {
   return (
     <AcademicSection id="curriculum-lab" heading="lab-title">
       <p className={s.eye}>Global perspectives • B.Tech IT</p>
-      <h1 id="lab-title">IT curriculum and international course examples</h1>
+      <h2 id="lab-title">IT curriculum and international course examples</h2>
       <p className={s.intro}>
         Compare Rathinam’s 2024 IT curriculum with examples from three
         universities abroad. Pick a country, try a project and check your

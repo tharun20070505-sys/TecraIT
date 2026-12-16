@@ -3,7 +3,7 @@
 import { Reveal } from "@/components/common/Reveal";
 import { motionTokens } from "@/lib/motion";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import Image from "next/image";
 import { GalleryItem } from "@/types";
 import { StatusChip } from "@/components/common/StatusChip";
@@ -27,6 +27,17 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
   const [visibleCount, setVisibleCount] = useState<number>(8);
   const [activeLightboxIndex, setActiveLightboxIndex] = useState<number | null>(null);
 
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+  const lightboxOpen = activeLightboxIndex !== null;
+  useEffect(() => {
+    if (!lightboxOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialogRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    return () => { document.body.style.overflow = previous; triggerRef.current?.focus(); };
+  }, [lightboxOpen]);
+
   // Filter items by category
   const filteredItems = useMemo(() => {
     if (selectedCategory === "ALL") return items;
@@ -49,7 +60,12 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (activeLightboxIndex === null) return;
 
-      if (e.key === "Escape") {
+      if (e.key === "Tab") {
+        const controls = Array.from(dialogRef.current?.querySelectorAll<HTMLButtonElement>("button") ?? []);
+        const first = controls[0], last = controls[controls.length-1];
+        if (e.shiftKey && document.activeElement === first) {e.preventDefault();last?.focus();}
+        else if (!e.shiftKey && document.activeElement === last) {e.preventDefault();first?.focus();}
+      } else if (e.key === "Escape") {
         setActiveLightboxIndex(null);
       } else if (e.key === "ArrowLeft") {
         setActiveLightboxIndex((prev) =>
@@ -79,6 +95,7 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
           <button
             key={cat}
             type="button"
+            aria-pressed={selectedCategory === cat}
             onClick={() => handleCategoryChange(cat)}
             className={`px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition-colors duration-200 ${
               selectedCategory === cat
@@ -94,23 +111,25 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
       {/* Grid of Gallery Items */}
       {displayedItems.length > 0 ? (
         <Reveal key={selectedCategory} effect="fade" duration={motionTokens.durationFilter} observe={false}>
-        <div data-robot-grid="true" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="tecra-gallery">
           {displayedItems.map((item, idx) => (
             <div key={item.id} className="robot-tile">
               <div
-              onClick={() => setActiveLightboxIndex(idx)}
+              role="button" tabIndex={0} aria-label={`Open photo: ${item.title}`}
+              onClick={(e) => {triggerRef.current=e.currentTarget;setActiveLightboxIndex(idx);}}
+              onKeyDown={(e) => {if(e.key==="Enter"||e.key===" "){e.preventDefault();triggerRef.current=e.currentTarget;setActiveLightboxIndex(idx);}}}
               className="group relative bg-white rounded-xl border border-sand shadow-xs overflow-hidden cursor-pointer flex flex-col justify-between"
             >
               {/* 3px Top Border in Gold */}
               <div className="absolute top-0 left-0 right-0 h-[3px] bg-gold rounded-t-xl z-10" />
 
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-sand/30">
+              <div className={`relative ${idx % 3 === 0 ? "aspect-[4/5]" : idx % 3 === 1 ? "aspect-[4/3]" : "aspect-[16/10]"} w-full overflow-hidden bg-sand/30`}>
                 <Image
                   src={item.imageUrl}
                   alt={item.title}
                   fill
                   loading="lazy"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover"
                 />
 
@@ -178,6 +197,7 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
       {activeItem && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-ink/90 backdrop-blur-md"
+          ref={dialogRef}
           role="dialog"
           aria-modal="true"
           aria-labelledby="lightbox-title"
@@ -200,7 +220,7 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
                 prev !== null && prev > 0 ? prev - 1 : filteredItems.length - 1
               )
             }
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-midnight/80 text-sand hover:text-white border border-sand/30 backdrop-blur transition-colors hidden sm:block"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-midnight/80 text-sand hover:text-white border border-sand/30 backdrop-blur transition-colors"
             aria-label="Previous photo"
           >
             <ChevronLeft className="w-6 h-6" />
@@ -213,7 +233,7 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
                 prev !== null && prev < filteredItems.length - 1 ? prev + 1 : 0
               )
             }
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-midnight/80 text-sand hover:text-white border border-sand/30 backdrop-blur transition-colors hidden sm:block"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-50 p-3 rounded-full bg-midnight/80 text-sand hover:text-white border border-sand/30 backdrop-blur transition-colors"
             aria-label="Next photo"
           >
             <ChevronRight className="w-6 h-6" />
@@ -226,7 +246,7 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
                 src={activeItem.imageUrl}
                 alt={activeItem.title}
                 fill
-                priority
+                sizes="(max-width: 768px) 100vw, 896px"
                 className="object-contain"
               />
             </div>

@@ -9,14 +9,6 @@ import type { HeroSlide } from "@/types";
 const PRELOAD_AFTER_MS = 3_000;
 const NEXT_IMAGE_DEVICE_WIDTHS = [640, 750, 828, 1080, 1200, 1920, 2048, 3840];
 
-function rotationIsRestricted(): boolean {
-  const connection = (navigator as Navigator & {
-    connection?: { saveData?: boolean; effectiveType?: string };
-  }).connection;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    connection?.saveData === true || connection?.effectiveType === "2g" || connection?.effectiveType === "slow-2g";
-}
-
 interface HeroSlideshowProps {
   slides: HeroSlide[];
   intervalSeconds: number;
