@@ -5,7 +5,6 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Footer } from "@/components/footer/Footer";
-import { RouteContentFade } from "@/components/common/RouteContentFade";
 import { ScrollProgress } from "@/components/common/ScrollProgress";
 import { MotionInitializer } from "@/components/common/MotionInitializer";
 import { DepartmentJsonLd } from "@/components/seo/DepartmentJsonLd";
@@ -127,10 +126,9 @@ export default async function RootLayout({
         <DepartmentJsonLd />
 
         <ScrollProgress />
-        <a className="skip-to-content" href="#main-content">Skip to content</a>
         <Navbar />
-        <main id="main-content" tabIndex={-1} className="site-content flex-1 w-full focus:outline-hidden">
-          <RouteContentFade>{children}</RouteContentFade>
+        <main id="main-content" className="site-content flex-1 w-full focus:outline-hidden">
+          {children}
         </main>
         <Footer heroImageSrc={heroPresentation.slides[0]?.url ?? null} />
         <AskTecra />

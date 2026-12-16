@@ -24,7 +24,6 @@ import {
 } from "@/models";
 import { facultyData } from "@/data/faculty";
 import { eventsData } from "@/data/events";
-import { isUpcomingEvent } from "@/lib/event-date";
 import { galleryItems } from "@/data/gallery";
 import { clubsData } from "@/data/clubs";
 import { associationData } from "@/data/association";
@@ -97,7 +96,7 @@ export async function getEvents(): Promise<EventItem[]> {
           description: doc.description,
           fullContent: doc.fullContent,
           posterUrl: doc.posterUrl,
-          isUpcoming: isUpcomingEvent(doc.date),
+          isUpcoming: doc.isUpcoming,
           scope: doc.scope,
           category: doc.category,
           registrationUrl: doc.registerUrl,
@@ -107,7 +106,7 @@ export async function getEvents(): Promise<EventItem[]> {
   } catch (err) {
     console.warn("[Data Access] Events DB query error, using static fallback:", err);
   }
-  return eventsData.map(event => ({ ...event, isUpcoming: isUpcomingEvent(event.date) }));
+  return eventsData;
 }
 
 /**
@@ -129,7 +128,7 @@ export async function getEventBySlug(slug: string): Promise<EventItem | null> {
           description: doc.description,
           fullContent: doc.fullContent,
           posterUrl: doc.posterUrl,
-          isUpcoming: isUpcomingEvent(doc.date),
+          isUpcoming: doc.isUpcoming,
           scope: doc.scope,
           category: doc.category,
           registrationUrl: doc.registerUrl,
@@ -139,8 +138,7 @@ export async function getEventBySlug(slug: string): Promise<EventItem | null> {
   } catch (err) {
     console.warn(`[Data Access] Event (${slug}) DB query error, using static fallback:`, err);
   }
-  const event = eventsData.find((e) => e.slug === slug);
-  return event ? { ...event, isUpcoming: isUpcomingEvent(event.date) } : null;
+  return eventsData.find((e) => e.slug === slug) || null;
 }
 
 /**

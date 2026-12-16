@@ -10,8 +10,8 @@ interface EventsHomeSectionProps {
 }
 
 export function EventsHomeSection({ events }: EventsHomeSectionProps) {
-  const departmentEvents = events.filter((e) => e.scope === "Department").sort((a,b)=>Number(b.isUpcoming)-Number(a.isUpcoming));
-  const collegeEvents = events.filter((e) => e.scope === "College").sort((a,b)=>Number(b.isUpcoming)-Number(a.isUpcoming));
+  const departmentEvents = events.filter((e) => e.scope === "Department");
+  const collegeEvents = events.filter((e) => e.scope === "College");
 
   const formatDate = (dateStr: string) => {
     try {
@@ -65,7 +65,7 @@ export function EventsHomeSection({ events }: EventsHomeSectionProps) {
                 return (
                   <div
                     key={evt.id}
-                    className="relative bg-white p-5 rounded-2xl border border-sand flex gap-4 overflow-hidden"
+                    className="relative bg-white p-5 rounded-[3px] border border-sand flex gap-4 overflow-hidden"
                   >
                     {/* 4px Top Bar in Burgundy */}
                     <div className="absolute top-0 left-0 right-0 h-1 bg-burgundy" />
@@ -81,9 +81,8 @@ export function EventsHomeSection({ events }: EventsHomeSectionProps) {
                     </div>
 
                     {/* Event Content */}
-                    <div className="min-w-0 flex-1 space-y-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full border border-gold/40 px-2 py-1 text-xs font-semibold text-gold">{evt.isUpcoming ? "Upcoming" : "Completed"}</span>
+                    <div className="flex-1 space-y-2">
+                      <div className="flex items-center gap-2">
                         <StatusChip label={evt.category} color="burgundy" size="sm" />
                       </div>
 
@@ -127,7 +126,7 @@ export function EventsHomeSection({ events }: EventsHomeSectionProps) {
                 return (
                   <div
                     key={evt.id}
-                    className="relative bg-white p-5 rounded-2xl border border-sand flex gap-4 overflow-hidden"
+                    className="relative bg-white p-5 rounded-[3px] border border-sand flex gap-4 overflow-hidden"
                   >
                     {/* 4px Top Bar in Royal Blue */}
                     <div className="absolute top-0 left-0 right-0 h-1 bg-royal-blue" />
@@ -143,9 +142,8 @@ export function EventsHomeSection({ events }: EventsHomeSectionProps) {
                     </div>
 
                     {/* Event Content */}
-                    <div className="min-w-0 flex-1 space-y-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full border border-gold/40 px-2 py-1 text-xs font-semibold text-gold">{evt.isUpcoming ? "Upcoming" : "Completed"}</span>
+                    <div className="flex-1 space-y-2">
+                      <div className="flex items-center gap-2">
                         <StatusChip label={evt.category} color="royal-blue" size="sm" />
                       </div>
 

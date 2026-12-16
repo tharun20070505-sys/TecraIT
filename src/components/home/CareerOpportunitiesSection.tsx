@@ -16,7 +16,7 @@ export function CareerOpportunitiesSection() {
         <div className={s.head}>
           <div>
             <p className={s.label}>Industry Pathways</p>
-            <h2 id="career-paths">Career Opportunities and Trajectories</h2>
+            <h1 id="career-paths">Career Opportunities and Trajectories</h1>
           </div>
           <p className={s.summary}>
             Choose a career track to see the roles, tools and IT student club

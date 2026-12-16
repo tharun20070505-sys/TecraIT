@@ -438,7 +438,7 @@ export function Navbar({ clubs = [] }: NavbarProps) {
     <header ref={navRef} className="tecra-head" data-home={pathname === "/"}>
       <div className="tecra-tools">
         <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`}><Phone /><span>{phone}</span></a>
-        <a href={`mailto:${siteSettings.departmentOffice.email}`}><Mail /><span>{siteSettings.departmentOffice.email}</span></a>
+        <a href="mailto:it@rathinam.ac.in"><Mail /><span>it@rathinam.ac.in</span></a>
         <a href="https://rathinam.global/"><House />Rathinam Home</a>
         <a href="https://portal.rathinam.in/"><GraduationCap />Student Portal</a>
         <span>NAAC A+</span><span>NBA</span>
@@ -466,7 +466,7 @@ export function Navbar({ clubs = [] }: NavbarProps) {
             alignRight={index >= visibleItems.length - 3} clubs={clubs}
             onToggle={() => handleToggle(item.id)} onClose={handleClose} />
         </div>)}
-        <a className="tecra-download" aria-label="Request Brochure" href={brochureUrl === "/docs/brochure.pdf" ? "/contact" : brochureUrl}><Download /><span>Request</span> Brochure</a>
+        <a className="tecra-download" aria-label="Download Brochure" href={brochureUrl} download><Download /><span>Download</span> Brochure</a>
         <button aria-label="Search site navigation" aria-expanded={searchOpen} onClick={() => {setSearchOpen(!searchOpen); setQuery(""); handleClose();}}><Search /></button>
         {searchOpen && <div className="tecra-search">
           <input autoFocus aria-label="Search pages" placeholder="Search pages" value={query} onChange={e => setQuery(e.target.value)} />
