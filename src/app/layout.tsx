@@ -1,3 +1,4 @@
+import AskTecra from "@/components/AskTecra";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
@@ -130,6 +131,7 @@ export default async function RootLayout({
           {children}
         </main>
         <Footer heroImageSrc={heroPresentation.slides[0]?.url ?? null} />
+        <AskTecra />
         <SpeedInsights />
       </body>
     </html>
