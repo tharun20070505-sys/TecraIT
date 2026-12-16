@@ -54,23 +54,9 @@ function LoginForm() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden bg-[#070B18]">
-      {/* Background Ambient Glows */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-royal-blue/15 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 left-10 w-96 h-96 bg-gold/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute top-10 right-10 w-80 h-80 bg-cyan/10 rounded-full blur-[100px] pointer-events-none" />
-
-      {/* Grid Pattern Overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(#ffffff 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
-        }}
-      />
-
+    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden bg-[#141210]">
       {/* Top Bar Navigation Back */}
-      <div className="w-full max-w-md mb-6 flex items-center justify-between z-10">
+      <div className="w-full max-w-md mb-7 flex flex-wrap gap-3 items-center justify-between z-10">
         <Link
           href="/"
           className="inline-flex items-center gap-2 text-xs font-semibold text-sand/70 hover:text-gold transition-colors px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-gold/30"
@@ -78,23 +64,23 @@ function LoginForm() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Department Home</span>
         </Link>
-        <span className="text-[11px] font-mono tracking-widest text-emerald uppercase flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-emerald" />
+        <span className="text-[11px] font-mono tracking-widest text-[#b2d9bb] uppercase flex items-center gap-1.5">
+          <span className="w-2 h-2 rounded-full bg-[#b2d9bb]" />
           Auth Node v2.6
         </span>
       </div>
 
       {/* Login Card */}
-      <div className="relative w-full max-w-md bg-[#0B132B]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl z-10">
+      <div className="relative w-full max-w-md bg-[#211e1b] rounded-2xl p-6 sm:p-10 z-10">
         {/* Department Crest & Header */}
-        <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-gradient-to-br from-royal-blue/30 via-midnight to-gold/20 border border-gold/30 mb-3 shadow-lg">
+        <div className="text-center mb-8">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-white/5 mb-4">
             <ShieldCheck className="w-7 h-7 text-gold" />
           </div>
           <h1 className="text-xl sm:text-2xl font-bold font-heading text-sand tracking-tight">
             TECRA Admin Portal
           </h1>
-          <p className="text-xs text-sand/60 mt-1">
+          <p className="text-sm text-sand/80 mt-3">
             Department of Information Technology, Rathinam Institute of Technology
           </p>
         </div>
@@ -108,7 +94,7 @@ function LoginForm() {
         )}
 
         {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-6">
           {/* Email */}
           <div>
             <label className="block text-xs font-semibold text-sand/80 mb-1.5">

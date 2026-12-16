@@ -37,7 +37,7 @@ export default async function ITAssociationPage() {
       />
 
       {/* 2 & 3. Heading and Centred Association Logo under Page Title */}
-      <section className="py-16 sm:py-20 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto text-center space-y-6">
+      <section className="py-20 lg:py-24 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] bg-mist border border-sand text-teal-text text-[13px] font-semibold uppercase tracking-wider mx-auto">
           <Users className="w-4 h-4 text-teal" aria-hidden="true" />
           <span>Student Association Charter</span>
@@ -68,7 +68,7 @@ export default async function ITAssociationPage() {
       </section>
 
       {/* 4. About the Association and Objectives (Left colored borders, no check marks) */}
-      <section className="py-16 bg-white border-y border-sand">
+      <section className="py-20 lg:py-24 bg-white">
         <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto space-y-8">
           <SectionHeading
             eyebrow="Governance Mandate"
