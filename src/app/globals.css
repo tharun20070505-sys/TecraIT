@@ -62,8 +62,8 @@
 }
 
 :root {
-  --bg-primary: #201c19;
-  --text-primary: #faf6f1;
+  --bg-primary: #000000;
+  --text-primary: #f8fafc;
   --hero-overlay-opacity: 0.70;
   --hero-crossfade-duration: 1200ms;
 
@@ -123,8 +123,8 @@
 
 html {
   scroll-behavior: auto;
-  background-color: #201c19;
-  color: #faf6f1;
+  background-color: #000000;
+  color: #f8fafc;
 }
 
 /* Motion starts hidden only after the beforeInteractive script runs. */
@@ -219,7 +219,7 @@ html.reader-mode.motion-js [data-motion-piece] {
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --nav-left-alpha:     #FFFFFF;
-    --nav-right-hero:     #201c19;
+    --nav-right-hero:     #000000;
     --nav-pill-alpha:     #6E6E6E;
     --nav-pill-border:    rgba(255,255,255,0.30);
     --nav-strip-alpha:    #5A5A5A;
@@ -255,7 +255,7 @@ body {
   line-height: 1.6;
   background-color: transparent;
   background-image: none;
-  color: #faf6f1;
+  color: #f8fafc;
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -264,7 +264,7 @@ body {
 }
 
 @utility brand-spectrum {
-  background-image: linear-gradient(90deg, #1355b5, #7d98a1 36%, #ffb57d 68%, #a7430c);
+  background-image: linear-gradient(90deg, #1355b5, #7d98a1 36%, #ff858e 68%, #c9152d);
 }
 
 /* Shared heading typography */
@@ -518,11 +518,11 @@ small,
 }
 
 .site-content section:not(.admin-content *, .text-white, .bg-ink, .bg-midnight, .bg-deep-navy) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #fff, #faf6f1 70%, #dce6f2);
+  --heading-colors: linear-gradient(100deg, #fff, #f8fafc 70%, #dce6f2);
 }
 
 .site-content section:is(.text-white, .bg-ink, .bg-midnight, .bg-deep-navy):not(.admin-content *) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #fff, #faf6f1 75%, #dce6f2);
+  --heading-colors: linear-gradient(100deg, #fff, #f8fafc 75%, #dce6f2);
 }
 
 @media (forced-colors: none) {
@@ -586,60 +586,60 @@ small,
 @media screen {
   .site-content:not(:has(.admin-content)) {
     color-scheme: dark;
-    --color-ivory: #201c19;
-    --color-mist: #261f1b;
+    --color-ivory: #000000;
+    --color-mist: #090b0e;
     --color-placeholder: #343b46;
-    --color-text: #faf6f1;
-    --color-text-muted: #d4c8bd;
+    --color-text: #f8fafc;
+    --color-text-muted: #c6ceda;
     --color-ink: #030405;
-    --color-midnight: #302923;
-    --color-deep-navy: #44372e;
-    --color-sky-wash: #302923;
-    --color-mint-wash: #302923;
-    --color-teal-wash: #302923;
-    --color-rose-wash: #302923;
-    --color-amber-wash: #302923;
-    --color-blue-text: #ffb57d;
-    --color-teal-text: #ffb57d;
-    --color-emerald-text: #ffb57d;
-    --color-burgundy-text: #ffb57d;
-    --color-gold-text: #ffb57d;
-    --color-gold: #ffb57d;
+    --color-midnight: #101318;
+    --color-deep-navy: #22262c;
+    --color-sky-wash: #101318;
+    --color-mint-wash: #101318;
+    --color-teal-wash: #101318;
+    --color-rose-wash: #101318;
+    --color-amber-wash: #101318;
+    --color-blue-text: #ff858e;
+    --color-teal-text: #ff858e;
+    --color-emerald-text: #ff858e;
+    --color-burgundy-text: #ff858e;
+    --color-gold-text: #ff858e;
+    --color-gold: #ff858e;
     --color-sand: #eef2f7;
     --color-royal-blue: var(--tecra-action);
-    --color-teal: #a7430c;
-    --color-teal-deep: #57351f;
-    --color-emerald: #a7430c;
-    --color-emerald-deep: #57351f;
-    --color-indigo-deep: #44372e;
-    --color-burgundy: #a7430c;
-    --color-burgundy-deep: #57351f;
+    --color-teal: #c9152d;
+    --color-teal-deep: #301119;
+    --color-emerald: #c9152d;
+    --color-emerald-deep: #301119;
+    --color-indigo-deep: #22262c;
+    --color-burgundy: #c9152d;
+    --color-burgundy-deep: #301119;
     background:var(--color-ivory);
     color:var(--color-text);
   }
-  .site-content:not(:has(.admin-content)) .bg-white {background-color:#302923}
-  .site-content:not(:has(.admin-content)) section.bg-white {background-color:#201c19}
+  .site-content:not(:has(.admin-content)) .bg-white {background-color:#101318}
+  .site-content:not(:has(.admin-content)) section.bg-white {background-color:#000000}
   .site-content:not(:has(.admin-content)) :is(.border-sand,.border-black) {border-color:rgb(170 190 218 / 30%)}
   .site-content:not(:has(.admin-content)) :is(.text-black,.text-midnight,.text-deep-navy,.text-indigo-deep,.text-ink):not(.bg-gold) {color:var(--color-text)}
-  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#ffb57d}
-  .site-content:not(:has(.admin-content)) :is(.text-burgundy,.text-burgundy-deep,.text-coral) {color:#ffb57d}
+  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#ff858e}
+  .site-content:not(:has(.admin-content)) :is(.text-burgundy,.text-burgundy-deep,.text-coral) {color:#ff858e}
   .site-content:not(:has(.admin-content)) :is(.bg-gold,.bg-amber-100) {color:#101010}
   .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div) > :is(div,article,a).bg-white {
-    background:#302923;
+    background:#101318;
     border:0;
     border-radius:14px;
     box-shadow:none;
   }
-  .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div):is(:hover,:focus-within) > .bg-white {border-color:#ffb57d}
+  .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div):is(:hover,:focus-within) > .bg-white {border-color:#ff858e}
   .site-content:not(:has(.admin-content)) :is(input:not([type="checkbox"],[type="radio"],[type="submit"]),textarea,select) {
-    background:#261f1b;
-    color:#faf6f1;
+    background:#090b0e;
+    color:#f8fafc;
     border-color:#808997;
   }
   .site-content:not(:has(.admin-content)) :is(input,textarea)::placeholder {color:#b4bdcb;opacity:1}
-  .site-content:not(:has(.admin-content)) :focus-visible {outline-color:#ffb57d}
-  .site-content:not(:has(.admin-content)) ::selection {background:#ffb57d;color:#080a0e}
-  body > footer {--color-sand:#f0f4fa;--color-gold:#ffb57d;--color-ink:#201c19;--color-midnight:#261f1b;--color-deep-navy:#302923}
+  .site-content:not(:has(.admin-content)) :focus-visible {outline-color:#ff858e}
+  .site-content:not(:has(.admin-content)) ::selection {background:#ff858e;color:#080a0e}
+  body > footer {--color-sand:#f0f4fa;--color-gold:#ff858e;--color-ink:#000000;--color-midnight:#090b0e;--color-deep-navy:#101318}
 }
 
 @media screen {
@@ -647,25 +647,25 @@ small,
 
   .site-content:not(:has(.admin-content)) :is(a,button).bg-royal-blue {color:#fff}
   .site-content:not(:has(.admin-content)) :is(.text-sand\/60,.text-sand\/70) {color:#c6ceda}
-  .site-content:not(:has(.admin-content)) :is(.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#ffb57d}
-  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-blue-text) {color:#ffb57d}
+  .site-content:not(:has(.admin-content)) :is(.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#ff858e}
+  .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-blue-text) {color:#ff858e}
 }
 
 /* Public navigation and interaction states */
 @media screen and (forced-colors: none) {
-  body .tecra-head[data-home] { background:#201c19 }
+  body .tecra-head[data-home] { background:#000000 }
   body .tecra-head .tecra-brand { background:#fff; border-radius:10px }
   body .tecra-head .tecra-brand .tecra-dept strong { color:var(--rit-magenta) }
-  .tecra-head :is(.tecra-tools,.tecra-pill,.tecra-search) { background:#261f1b }
-  .tecra-head .tecra-strip { background:#302923 }
+  .tecra-head :is(.tecra-tools,.tecra-pill,.tecra-search) { background:#090b0e }
+  .tecra-head .tecra-strip { background:#101318 }
   .tecra-head .tecra-desktop .nav-active,
   .tecra-head .tecra-pill .tecra-download {
     background:var(--tecra-action) !important;
-    border-color:#ffb57d;
+    border-color:#ff858e;
     color:white !important;
   }
   .tecra-head .tecra-pill .tecra-download:hover { background:var(--tecra-hover) !important }
-  .tecra-head .tecra-tools a:hover { color:#ffb57d }
+  .tecra-head .tecra-tools a:hover { color:#ff858e }
   .site-content:not(:has(.admin-content)) :is(a,button).bg-royal-blue {
     box-shadow:none;
   }
@@ -676,13 +676,13 @@ small,
 
 /* Rathinam emblem colours are reserved for details. Red carries primary actions. */
 :root {
-  --rit-orange: #f97821;
-  --rit-blue: #f97821;
-  --rit-lime: #d9a441;
-  --rit-magenta: #a7430c;
-  --tecra-action: #a7430c;
-  --tecra-hover: #85340b;
-  --tecra-highlight: #ffb57d;
+  --rit-orange: #f37923;
+  --rit-blue: #1197d2;
+  --rit-lime: #a9bd3a;
+  --rit-magenta: #a5268e;
+  --tecra-action: #c9152d;
+  --tecra-hover: #a30f24;
+  --tecra-highlight: #ff858e;
   --rit-spectrum: linear-gradient(90deg,var(--rit-orange) 0 25%,var(--rit-blue) 25% 50%,var(--rit-lime) 50% 75%,var(--rit-magenta) 75%);
 }
 
@@ -760,18 +760,18 @@ small,
 @media screen and (forced-colors:none) {
   .site-content:not(:has(.admin-content)) :focus-visible,
   .tecra-head :is(button,a,input):focus-visible {
-    outline: 3px solid #ffb57d;
+    outline: 3px solid #ff858e;
     outline-offset: 3px;
   }
-  .site-content:not(:has(.admin-content)) :is(.text-gold,.text-gold-text) {color:#ffb57d}
+  .site-content:not(:has(.admin-content)) :is(.text-gold,.text-gold-text) {color:#ff858e}
   .site-content:not(:has(.admin-content)) .bg-gold {color:#090909}
   .site-content:not(:has(.admin-content)) :is(.bg-royal-blue,.bg-emerald,.bg-teal):is(a,button) {color:white}
-  .site-content:not(:has(.admin-content)) :is(.bg-black,.bg-ink,.bg-midnight) {color:#faf6f1}
+  .site-content:not(:has(.admin-content)) :is(.bg-black,.bg-ink,.bg-midnight) {color:#f8fafc}
 }
 
 @media screen {
-  body {background:#201c19;color:#faf6f1}
-  .admin-content {--color-text:#faf6f1;--color-text-muted:#d4c8bd}
+  body {background:#000000;color:#f8fafc}
+  .admin-content {--color-text:#f8fafc;--color-text-muted:#c6ceda}
 }
 @media print { html,body {background:white;color:black} }
 
@@ -784,31 +784,31 @@ small,
 /* TECRA design system: legacy utility names remain aliases for route compatibility. */
 @theme {
   --color-orange-50: #fff5eb;
-  --color-orange-100: #ffe8d3;
+  --color-orange-100: #ffe4e7;
   --color-orange-200: #ffd0a6;
-  --color-orange-300: #ffb57d;
+  --color-orange-300: #ff858e;
   --color-orange-400: #fc9550;
-  --color-orange-500: #f97821;
+  --color-orange-500: #f37923;
   --color-orange-600: #d65d12;
-  --color-orange-700: #a7430c;
-  --color-orange-800: #85340b;
+  --color-orange-700: #c9152d;
+  --color-orange-800: #a30f24;
   --color-orange-900: #6e2e0e;
 }
 :root {
-  --tecra-base: #201c19;
-  --tecra-surface: #302923;
-  --tecra-elevated: #3b322b;
-  --tecra-paper: #faf6f1;
-  --tecra-muted: #d4c8bd;
-  --tecra-edge: #6f5b4b;
-  --tecra-action: var(--color-orange-700);
-  --tecra-hover: var(--color-orange-800);
-  --tecra-highlight: var(--color-orange-300);
+  --tecra-base: #000000;
+  --tecra-surface: #101318;
+  --tecra-elevated: #1a1e25;
+  --tecra-paper: #f8fafc;
+  --tecra-muted: #c6ceda;
+  --tecra-edge: #454b55;
+  --tecra-action: #c9152d;
+  --tecra-hover: #a30f24;
+  --tecra-highlight: #ff858e;
   --tecra-gold: #d9a441;
   --tecra-radius: 16px;
   --tecra-shadow: 0 12px 32px #100b0726;
-  --tecra-grid: linear-gradient(#ffb57d12 1px,transparent 1px),linear-gradient(90deg,#ffb57d12 1px,transparent 1px);
-  --rit-spectrum: linear-gradient(90deg,var(--color-orange-500),var(--tecra-gold));
+  --tecra-grid: linear-gradient(#ff858e12 1px,transparent 1px),linear-gradient(90deg,#ff858e12 1px,transparent 1px);
+  --rit-spectrum: linear-gradient(90deg,var(--rit-orange) 0 25%,var(--rit-blue) 25% 50%,var(--rit-lime) 50% 75%,var(--rit-magenta) 75%);
   --motion-duration-base: 600ms;
   --motion-distance: 14px;
 }
@@ -832,10 +832,10 @@ small,
   .site-content:not(:has(.admin-content)) :is(a,button).bg-royal-blue {color:#fff}
   .tecra-head,.tecra-head[data-home] {background:var(--tecra-base);font-family:var(--type-body),sans-serif}
   .tecra-head :is(.tecra-tools,.tecra-pill,.tecra-search,.tecra-strip) {background:var(--tecra-surface)}
-  .tecra-head .tecra-brand .tecra-dept strong {color:var(--color-orange-700)}
+  .tecra-head .tecra-brand .tecra-dept strong {color:var(--rit-magenta)}
   .tecra-head .tecra-desktop .nav-hover-underline {font-family:var(--type-body),sans-serif!important}
   .tecra-head .tecra-pill .tecra-download {background:var(--tecra-action)!important;border-color:var(--tecra-highlight)}
-  .site-content .page-banner {background-image:linear-gradient(100deg,#201c19f5,#302923df),var(--lab-image)}
+  .site-content .page-banner {background-image:linear-gradient(100deg,#000000f5,#101318df),var(--lab-image)}
   .site-content .section-color-bar {background:var(--rit-spectrum)}
   .site-content :is(button,a):focus-visible,.tecra-head :is(button,a,input):focus-visible {outline:3px solid var(--tecra-highlight);outline-offset:3px}
 }
@@ -865,11 +865,32 @@ body:has(.tecra-chat-dock[data-chat-open="true"]) .tecra-back-to-top{display:non
 .tecra-image-strip{scrollbar-width:thin;scrollbar-color:var(--tecra-edge) transparent;overscroll-behavior-inline:contain}
 .tecra-image-card{width:min(85vw,380px)}
 @media screen and (forced-colors:none){
-  body .tecra-head .tecra-brand{background:#e5d7c8;color:#201c19;border-radius:0;border-block:1px solid #bca58f}
+  body .tecra-head .tecra-brand{background:#f5f5f5;color:#000000;border-radius:0;border-block:1px solid #d4d4d4}
   body .tecra-head .tecra-brand img{mix-blend-mode:multiply}
-  body .tecra-head .tecra-brand .tecra-dept{color:#201c19}
-  body .tecra-head .tecra-brand .tecra-dept strong{color:#85340b}
+  body .tecra-head .tecra-brand .tecra-dept{color:#000000}
+  body .tecra-head .tecra-brand .tecra-dept strong{color:#a30f24}
   .tecra-head .tecra-tools,.tecra-head .tecra-pill,.tecra-head .tecra-strip{background:var(--tecra-surface)}
   .tecra-head .tecra-pill{border:1px solid var(--tecra-edge);border-radius:12px;margin-top:8px;box-shadow:none}
   .tecra-head .tecra-strip{border-radius:8px;margin-top:8px}
+}
+
+/* Restore the original Rathinam black/red identity without changing layout or behaviour. */
+:root {
+ --rit-orange:#f37923;
+ --rit-blue:#1197d2;
+ --rit-lime:#a9bd3a;
+ --rit-magenta:#a5268e;
+ --tecra-base:#000000;
+ --tecra-surface:#101318;
+ --tecra-elevated:#1a1e25;
+ --tecra-action:#c9152d;
+ --tecra-hover:#a30f24;
+ --tecra-highlight:#ff858e;
+ --rit-spectrum:linear-gradient(90deg,var(--rit-orange) 0 25%,var(--rit-blue) 25% 50%,var(--rit-lime) 50% 75%,var(--rit-magenta) 75%);
+}
+@media screen and (forced-colors:none){
+ body .tecra-head .tecra-brand .tecra-dept strong{color:var(--rit-magenta)}
+ .tecra-head .tecra-pill .tecra-download,.tecra-head .tecra-desktop .nav-active{background:var(--tecra-action)!important;color:#fff!important}
+ .tecra-head .tecra-strip{border-top:2px solid transparent;border-image:var(--rit-spectrum) 1}
+ .site-content .page-banner::after,.reading-progress,.site-content .section-color-bar{background:var(--rit-spectrum)}
 }

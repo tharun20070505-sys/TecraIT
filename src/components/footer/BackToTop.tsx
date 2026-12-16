@@ -45,7 +45,7 @@ export function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Back to top"
-      className="tecra-back-to-top fixed z-40 flex size-12 items-center justify-center rounded-full bg-[#302923] text-orange-300 border border-gold/50 shadow-xl hover:bg-[#a7430c] hover:text-white transition-colors duration-200 focus-dark"
+      className="tecra-back-to-top fixed z-40 flex size-12 items-center justify-center rounded-full bg-[#101318] text-[#ff858e] border border-gold/50 shadow-xl hover:bg-[#c9152d] hover:text-white transition-colors duration-200 focus-dark"
     >
       <ArrowUp className="w-5 h-5" />
     </button>

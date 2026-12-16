@@ -194,8 +194,8 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
         </div>
         <p className="my-2 text-sm leading-relaxed" style={{color:"#f8fafc"}}>{line}</p>
         {supported && <div data-guide-controls="" className="flex flex-wrap items-center gap-2">
-          {enabled && <button type="button" onClick={()=>play()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#a7430c] hover:bg-[#85340b] px-4 text-sm font-bold text-white"><Volume2 size={16}/>{hasSpoken?"Replay voice":"Listen to guide"}</button>}
-          <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#a7430c] hover:bg-[#85340b] px-4 text-sm font-bold" style={{color:"#ffffff"}}>
+          {enabled && <button type="button" onClick={()=>play()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#c9152d] hover:bg-[#a30f24] px-4 text-sm font-bold text-white"><Volume2 size={16}/>{hasSpoken?"Replay voice":"Listen to guide"}</button>}
+          <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#c9152d] hover:bg-[#a30f24] px-4 text-sm font-bold" style={{color:"#ffffff"}}>
             {enabled?<VolumeX size={16}/>:<Volume2 size={16}/>}
             {enabled?"Mute guide":"Enable voice"}
           </button>

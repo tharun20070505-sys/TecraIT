@@ -76,7 +76,7 @@
 
 .tecra-head .tecra-brand { background:#ffffff; color:#101318; }
 .tecra-head .tecra-brand .tecra-dept { color:#101318; text-shadow:none }
-.tecra-brand .tecra-dept strong {color:#9b3900;letter-spacing:.06em}
+.tecra-brand .tecra-dept strong {color:#a30f24;letter-spacing:.06em}
 .tecra-tools, .tecra-pill, .tecra-strip {color:#fff}
 .tecra-tools > a,.tecra-pill > button,.tecra-download {color:#fff}
 .tecra-pill {flex-wrap:wrap;row-gap:4px;box-shadow:0 4px 12px #2b1c131c}
@@ -84,7 +84,7 @@
 .tecra-head .tecra-search input {background:#fff;color:#101318}
 .tecra-head .tecra-search input::placeholder {color:#584a40;opacity:1}
 .tecra-head :focus-visible {outline:3px solid #ffcc72;outline-offset:2px}
-.tecra-head .tecra-brand:focus-visible {outline-color:#9b3900;outline-offset:-3px}
+.tecra-head .tecra-brand:focus-visible {outline-color:#a30f24;outline-offset:-3px}
 @media(max-width:840px){
  .tecra-brand .tecra-dept {font-size:clamp(13px,3.3vw,16px)}
  .tecra-brand .tecra-dept br {display:none}
@@ -93,10 +93,10 @@
 }
 
 .tecra-head .tecra-brand {border-bottom:1px solid #d5bda6}
-.tecra-pill .tecra-download:hover {background:#ffca8e!important}
-.tecra-head .tecra-brand:focus-visible {outline-color:#9b3900}
+.tecra-pill .tecra-download:hover {background:#a30f24!important}
+.tecra-head .tecra-brand:focus-visible {outline-color:#a30f24}
 .tecra-head .tecra-pill .tecra-mobile, .tecra-head .tecra-pill > button {color:white}
-.tecra-head .tecra-tools a:hover {color:#ffd196}
+.tecra-head .tecra-tools a:hover {color:#ff858e}
 
 
 /* Size each logo to its artwork and distribute the remaining room evenly. */

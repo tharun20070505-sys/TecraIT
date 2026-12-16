@@ -13,13 +13,13 @@ export function clubKey(url: string, href = "", name = "") {
 export function ClubWordmark({ url, name, href }: { url: string; name: string; href?: string }) {
   const key = clubKey(url, href, name);
   const Icon = key === "arts" ? Palette : Clapperboard;
-  const accent = "var(--tecra-highlight, #ffb57d)";
+  const accent = key === "arts" ? "#c6d775" : "#8ddcff";
   const textMark = key === "arts" || key === "media";
   return (
     <span role="img" aria-label={name + " logo"} className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl" style={{ background: "transparent" }}>
-      <span className="relative flex h-[90%] w-[90%] max-w-[260px] items-center justify-center" style={{ containerType: "inline-size", background: textMark ? "transparent" : "#d9c9b8", borderRadius: 12, padding: 8, maxWidth: textMark ? 260 : 200, height: textMark ? "90%" : "78%" }}>
+      <span className="relative flex h-[90%] w-[90%] max-w-[260px] items-center justify-center" style={{ containerType: "inline-size", background: textMark ? "transparent" : "#e0e0e0", borderRadius: 12, padding: 8, maxWidth: textMark ? 260 : 200, height: textMark ? "90%" : "78%" }}>
         {key === "arts" || key === "media" ? (
-          <span aria-hidden="true" className="flex items-center whitespace-nowrap font-bold uppercase tracking-tight" style={{ gap: "4cqw", fontSize: "10cqw", color: "#faf6f1" }}>
+          <span aria-hidden="true" className="flex items-center whitespace-nowrap font-bold uppercase tracking-tight" style={{ gap: "4cqw", fontSize: "10cqw", color: "#f8fafc" }}>
             <Icon size="26cqw" strokeWidth={1.9} color={accent} />
             <span>{key === "arts" ? "Fine & " : "Media "}
               <span style={{ color: accent }}>{key === "arts" ? "Arts" : "Club"}</span>

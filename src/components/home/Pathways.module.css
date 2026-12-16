@@ -1,10 +1,10 @@
 .section.section:nth-of-type(n) {
   --accent: var(--tecra-highlight);
   --hair: 1px solid rgba(171, 193, 222, 0.32);
-  --surface: #302923;
-  --raised: #3b322b;
-  background: #201c19;
-  color: #d4c8bd;
+  --surface: #101318;
+  --raised: #1a1e25;
+  background: #000000;
+  color: #c6ceda;
   padding: var(--section-space) 0;
   font:
     400 15px/1.6 var(--type-body), sans-serif;
@@ -182,11 +182,11 @@
 }
 .section button[aria-pressed="true"] {
   border-color: var(--accent);
-  background: #57351f;
+  background: #301119;
   color: #ffffff;
 }
 .track[aria-pressed="true"] span:last-child {
-  color: #ffe8d3;
+  color: #ffe4e7;
 }
 .detail {
   background: var(--raised);
@@ -509,7 +509,13 @@
 @media(max-width:600px){.cards{gap:24px}}
 
 .badge {background:var(--rit-magenta)}
-.where,.directory svg,.explore svg {color:#ffb57d}
+.where,.directory svg,.explore svg {color:#ff858e}
 .explore:hover svg {color:white}
 
 .card{border:1px solid var(--tecra-edge)}
+
+.action{background:var(--tecra-action);color:#fff}
+.action:hover{background:var(--tecra-hover);color:#fff}
+.category{color:#c6d775}
+.badge{background:#782468;color:#fff}
+.where,.directory svg{color:#8ddcff}
