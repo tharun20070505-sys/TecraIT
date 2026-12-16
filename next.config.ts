@@ -3,6 +3,20 @@ import path from "node:path";
 
 const nextConfig: NextConfig = {
   compress: true,
+  // The dedicated launch domain opens the ceremony directly, without changing the main site.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: "/",
+          has: [{ type: "host", value: "tecra-launch\\.vercel\\.app" }],
+          destination: "/launch",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   turbopack: {
     root: path.join(__dirname),
   },
