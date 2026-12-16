@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { CurriculumLab } from "@/components/common/CurriculumLab";
-import { PaperStack } from "./PaperStack";
+import styles from "./home.module.css";
 import { HeroSection } from "@/components/home/HeroSection";
 import { TneaCounsellingHighlight } from "@/components/home/TneaCounsellingHighlight";
 import { QuickMetrics } from "@/components/home/QuickMetrics";
@@ -51,7 +51,7 @@ export default async function HomePage() {
   const heroPresentation = await getHeroPresentation();
 
   return (
-    <PaperStack>
+    <div className={styles.home}>
       <HeroSection
         lineOne={heroPresentation.heroTitleLineOne}
         lineTwo={heroPresentation.heroTitleLineTwo}
@@ -94,6 +94,6 @@ export default async function HomePage() {
           <ImageReel images={homeReelImages} aspectRatio="video" />
         </div>
       </section>
-    </PaperStack>
+    </div>
   );
 }
