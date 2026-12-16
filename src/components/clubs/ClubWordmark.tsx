@@ -13,19 +13,20 @@ export function clubKey(url: string, href = "", name = "") {
 export function ClubWordmark({ url, name, href }: { url: string; name: string; href?: string }) {
   const key = clubKey(url, href, name);
   const Icon = key === "arts" ? Palette : Clapperboard;
-  const accent = key === "arts" ? "#006655" : "#173f9c";
+  const accent = "var(--tecra-highlight, #ffb57d)";
+  const textMark = key === "arts" || key === "media";
   return (
-    <span role="img" aria-label={name + " logo"} className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl" style={{ background: "#fff" }}>
-      <span className="relative flex h-[90%] w-[90%] max-w-[260px] items-center justify-center" style={{ containerType: "inline-size" }}>
+    <span role="img" aria-label={name + " logo"} className="flex h-full w-full items-center justify-center overflow-hidden rounded-xl" style={{ background: "transparent" }}>
+      <span className="relative flex h-[90%] w-[90%] max-w-[260px] items-center justify-center" style={{ containerType: "inline-size", background: textMark ? "transparent" : "#d9c9b8", borderRadius: 12, padding: 8, maxWidth: textMark ? 260 : 200, height: textMark ? "90%" : "78%" }}>
         {key === "arts" || key === "media" ? (
-          <span aria-hidden="true" className="flex items-center whitespace-nowrap font-bold uppercase tracking-tight" style={{ gap: "4cqw", fontSize: "10cqw", color: "#101826" }}>
+          <span aria-hidden="true" className="flex items-center whitespace-nowrap font-bold uppercase tracking-tight" style={{ gap: "4cqw", fontSize: "10cqw", color: "#faf6f1" }}>
             <Icon size="26cqw" strokeWidth={1.9} color={accent} />
             <span>{key === "arts" ? "Fine & " : "Media "}
               <span style={{ color: accent }}>{key === "arts" ? "Arts" : "Club"}</span>
             </span>
           </span>
         ) : (
-          <Image src={url} alt="" fill sizes="260px" className="object-contain" />
+          <Image src={url} alt="" fill sizes="260px" className="object-contain p-2 mix-blend-multiply" />
         )}
       </span>
     </span>

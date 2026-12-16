@@ -207,28 +207,8 @@ export const careerPaths: CareerPath[] = [
 ];
 
 export const homeReelImages: ReelImage[] = [
-  {
-    id: "hr1",
-    url: "/images/hero/sriet-campus.png",
-    caption: "Rathinam Institute of Technology Main Campus Infrastructure",
-    altText: "Campus building illustration",
-  },
-  {
-    id: "hr2",
-    url: "/images/campus/campus-placeholder.png",
-    caption: "Information Technology Department Computing Center",
-    altText: "Computing center and laboratories",
-  },
-  {
-    id: "hr3",
-    url: "/images/events/event-placeholder.png",
-    caption: "Annual Technical Symposium and Project Exhibition",
-    altText: "Technical symposium and project exhibitions",
-  },
-  {
-    id: "hr4",
-    url: "/images/gallery/gallery-placeholder.png",
-    caption: "Collaborative Student Development Lab",
-    altText: "Collaborative laboratory workspace",
-  },
+  { id:"hr1", url:"/images/home-campus-day.webp", caption:"Rathinam Institute of Technology — campus", altText:"Campus building" },
+  { id:"hr2", url:"/images/pathways/computing.webp", caption:"Computing and laboratory learning — illustration", altText:"Illustration of a computing laboratory" },
+  { id:"hr3", url:"/images/gallery/coorg-student-group.webp", caption:"Student life — Coorg group outing", altText:"Students gathered during an outing" },
+  { id:"hr4", url:"/images/pathways/library.webp", caption:"Study and collaborative learning — illustration", altText:"Illustration of a library and study hall" },
 ];

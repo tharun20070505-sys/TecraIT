@@ -110,8 +110,7 @@ export function ClubsHomeSection({ clubs }: { clubs: Chapter[] }) {
                 ))}
               </div>
               <Link className={s.where} href="/contact">
-                <MapPin size={16} /> Ask the IT department for the host lab and
-                meeting time
+                <MapPin size={16} /> Contact the department for club schedules
               </Link>
             </div>
           </div>

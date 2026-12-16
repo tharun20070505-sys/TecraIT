@@ -855,3 +855,21 @@ small,
 @media(prefers-reduced-motion:reduce){
   .reel-marquee-track{animation:none!important;transform:none!important}
 }
+
+/* Dock controls use one inset and an explicit vertical stack. */
+:root{--tecra-dock-right:max(16px,env(safe-area-inset-right));--tecra-dock-bottom:max(16px,env(safe-area-inset-bottom))}
+.tecra-chat-dock{right:var(--tecra-dock-right);bottom:var(--tecra-dock-bottom)}
+.tecra-back-to-top{right:var(--tecra-dock-right);bottom:calc(var(--tecra-dock-bottom) + 64px)}
+body:has(.tecra-chat-dock[data-chat-open="true"]) .tecra-back-to-top{display:none}
+.tecra-ticker-viewport{flex:1 1 0%;min-width:0;overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+.tecra-image-strip{scrollbar-width:thin;scrollbar-color:var(--tecra-edge) transparent;overscroll-behavior-inline:contain}
+.tecra-image-card{width:min(85vw,380px)}
+@media screen and (forced-colors:none){
+  body .tecra-head .tecra-brand{background:#e5d7c8;color:#201c19;border-radius:0;border-block:1px solid #bca58f}
+  body .tecra-head .tecra-brand img{mix-blend-mode:multiply}
+  body .tecra-head .tecra-brand .tecra-dept{color:#201c19}
+  body .tecra-head .tecra-brand .tecra-dept strong{color:#85340b}
+  .tecra-head .tecra-tools,.tecra-head .tecra-pill,.tecra-head .tecra-strip{background:var(--tecra-surface)}
+  .tecra-head .tecra-pill{border:1px solid var(--tecra-edge);border-radius:12px;margin-top:8px;box-shadow:none}
+  .tecra-head .tecra-strip{border-radius:8px;margin-top:8px}
+}
