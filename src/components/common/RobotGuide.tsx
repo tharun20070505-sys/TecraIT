@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { RotateCcw, Volume2, VolumeX, X } from "lucide-react";
+import { Volume2, VolumeX, X } from "lucide-react";
 
 const lines = new Map([
   ["Home", "Hi there! Welcome to the Department of Information Technology. I’m your TECRA guide. Shall we explore our AI projects together?"],
@@ -24,7 +24,7 @@ function guideVoice(voices: SpeechSynthesisVoice[]) {
     const indian = /^en[-_]IN\b/i.test(v.lang);
     const preferred = /\b(Neerja|Veena|Heera|Kajal|Aditi|Samantha|Aria|Jenny|Sonia|Ava|Serena|Moira|Zira)\b/i.test(v.name);
     const enhanced = /\b(natural|premium|enhanced|neural)\b/i.test(v.name);
-    return (preferred ? 12 : 0) + (indian ? 10 : 0) + (enhanced ? 4 : 0) + (v.default ? 1 : 0);
+    return (v.localService ? 30 : 0) + (preferred ? 12 : 0) + (indian ? 10 : 0) + (enhanced ? 4 : 0) + (v.default ? 1 : 0);
   }
   return voices.filter(v => /^en(?:[-_]|$)/i.test(v.lang))
     .sort((a,b) => score(b)-score(a))[0];
@@ -47,9 +47,13 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
   const [enabled,setEnabled]=useState(true);
   const [dismissed,setDismissed]=useState(false);
   const pending=useRef(false);
+  const watchdog=useRef<ReturnType<typeof setTimeout>|null>(null);
+  const useDefaultVoice=useRef(false);
+  const [hasSpoken,setHasSpoken]=useState(false);
   const [talking,setTalking]=useState(false);
   const [notice,setNotice]=useState("");
   const stop=useCallback(()=>{
+    if(watchdog.current!==null){clearTimeout(watchdog.current);watchdog.current=null;}
     const previous=current.current;
     current.current=null;
     if(previous){
@@ -59,33 +63,54 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     setTalking(false);
   },[]);
   const play=useCallback((automatic=false)=>{
-    pending.current=automatic;
+    if(!window.speechSynthesis || !window.SpeechSynthesisUtterance)return;
     stop();
+    pending.current=true;
     setNotice("");
     try {
       const synth=window.speechSynthesis;
       const speech=new SpeechSynthesisUtterance(line);
-      const english=guideVoice(synth.getVoices());
+      const english=useDefaultVoice.current ? undefined : guideVoice(synth.getVoices());
       if(english) speech.voice=english;
-      speech.lang=english?.lang ?? "en-IN";
+      speech.lang=english?.lang ?? "en";
       speech.rate=.92;
       speech.pitch=1.1;
       speech.volume=.9;
       current.current=speech;
-      speech.onstart=()=>{if(current.current===speech){pending.current=false;setTalking(true);}};
+      speech.onstart=()=>{
+        if(current.current!==speech)return;
+        if(watchdog.current!==null){clearTimeout(watchdog.current);watchdog.current=null;}
+        pending.current=false;
+        setTalking(true);
+        setHasSpoken(true);
+        setNotice("");
+      };
       speech.onend=()=>{
         if(current.current===speech){pending.current=false;current.current=null;setTalking(false);}
       };
-      speech.onerror=()=>{
+      speech.onerror=(event)=>{
         if(current.current!==speech)return;
+        if(watchdog.current!==null){clearTimeout(watchdog.current);watchdog.current=null;}
         current.current=null;
         setTalking(false);
-        setNotice(pending.current ? "Tap the page to hear your guide." : "Audio could not start. Tap Replay to try again.");
+        useDefaultVoice.current=true;
+        pending.current=automatic;
+        setNotice(event.error==="not-allowed" ? "Your browser requires a tap. Select Listen to guide." : "Voice could not start. Select Listen to guide to try your device's default voice.");
       };
+      watchdog.current=window.setTimeout(()=>{
+        if(current.current!==speech)return;
+        stop();
+        useDefaultVoice.current=true;
+        pending.current=automatic;
+        setNotice("Select Listen to guide to activate audio.");
+      },2200);
+      if(synth.paused)synth.resume();
       synth.speak(speech);
     } catch {
-      current.current=null;
-      setNotice(automatic ? "Tap the page to hear your guide." : "Voice unavailable. You can read the introduction above.");
+      stop();
+      useDefaultVoice.current=true;
+      pending.current=automatic;
+      setNotice("Select Listen to guide to retry audio.");
     }
   },[line,stop]);
 
@@ -112,7 +137,7 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     // Browser autoplay policies can require a real click, tap or key press.
     function unlock(event:Event){
       if(!event.isTrusted || !pending.current || !enabledThisTab || document.hidden)return;
-      if(event.target instanceof Element && event.target.closest("[data-guide-controls]"))return;
+      if(event.target instanceof Element && event.target.closest("[data-guide-controls],a[href]"))return;
       if(event instanceof KeyboardEvent && (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !["Enter"," "].includes(event.key)))return;
       attempted=true;
       play();
@@ -121,7 +146,8 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       if(document.hidden){stop();}
       else introduce();
     }
-    const timer=window.setTimeout(introduce,300);
+    const timer=window.setTimeout(introduce,500);
+    if(enabledThisTab)setNotice("Voice starts automatically when supported. Select Listen to guide if you hear nothing.");
     document.addEventListener("click",unlock,true);
     document.addEventListener("keydown",unlock,true);
     document.addEventListener("visibilitychange",visibility);
@@ -156,11 +182,11 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
         </div>
         <p className="my-2 text-sm leading-relaxed" style={{color:"#f8fafc"}}>{line}</p>
         {supported && <div data-guide-controls="" className="flex flex-wrap items-center gap-2">
+          {enabled && <button type="button" onClick={()=>play()} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#a7430c] hover:bg-[#85340b] px-4 text-sm font-bold text-white"><Volume2 size={16}/>{hasSpoken?"Replay voice":"Listen to guide"}</button>}
           <button type="button" onClick={toggle} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#a7430c] hover:bg-[#85340b] px-4 text-sm font-bold" style={{color:"#ffffff"}}>
             {enabled?<VolumeX size={16}/>:<Volume2 size={16}/>}
             {enabled?"Mute guide":"Enable voice"}
           </button>
-          {enabled && <button type="button" onClick={()=>play()} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/40 px-3 text-sm font-semibold text-white"><RotateCcw size={15}/>Replay</button>}
         </div>}
         {notice && <p role="status" className="mt-2 text-xs">{notice}</p>}
       </div>
