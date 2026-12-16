@@ -62,8 +62,8 @@
 }
 
 :root {
-  --bg-primary: #201c19;
-  --text-primary: #faf6f1;
+  --bg-primary: #090909;
+  --text-primary: #f8f8f8;
   --hero-overlay-opacity: 0.70;
   --hero-crossfade-duration: 1200ms;
 
@@ -123,8 +123,8 @@
 
 html {
   scroll-behavior: auto;
-  background-color: #201c19;
-  color: #faf6f1;
+  background-color: #090909;
+  color: #f8f8f8;
 }
 
 /* Motion starts hidden only after the beforeInteractive script runs. */
@@ -219,7 +219,7 @@ html.reader-mode.motion-js [data-motion-piece] {
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --nav-left-alpha:     #FFFFFF;
-    --nav-right-hero:     #201c19;
+    --nav-right-hero:     #090909;
     --nav-pill-alpha:     #6E6E6E;
     --nav-pill-border:    rgba(255,255,255,0.30);
     --nav-strip-alpha:    #5A5A5A;
@@ -255,7 +255,7 @@ body {
   line-height: 1.6;
   background-color: transparent;
   background-image: none;
-  color: #faf6f1;
+  color: #f8f8f8;
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -518,11 +518,11 @@ small,
 }
 
 .site-content section:not(.admin-content *, .text-white, .bg-ink, .bg-midnight, .bg-deep-navy) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #fff, #faf6f1 70%, #dce6f2);
+  --heading-colors: linear-gradient(100deg, #fff, #f8f8f8 70%, #dce6f2);
 }
 
 .site-content section:is(.text-white, .bg-ink, .bg-midnight, .bg-deep-navy):not(.admin-content *) :where(h1, h2) {
-  --heading-colors: linear-gradient(100deg, #fff, #faf6f1 75%, #dce6f2);
+  --heading-colors: linear-gradient(100deg, #fff, #f8f8f8 75%, #dce6f2);
 }
 
 @media (forced-colors: none) {
@@ -586,19 +586,19 @@ small,
 @media screen {
   .site-content:not(:has(.admin-content)) {
     color-scheme: dark;
-    --color-ivory: #201c19;
-    --color-mist: #261f1b;
+    --color-ivory: #090909;
+    --color-mist: #111111;
     --color-placeholder: #343b46;
-    --color-text: #faf6f1;
-    --color-text-muted: #d4c8bd;
+    --color-text: #f8f8f8;
+    --color-text-muted: #d0d0d0;
     --color-ink: #030405;
-    --color-midnight: #302923;
-    --color-deep-navy: #44372e;
-    --color-sky-wash: #302923;
-    --color-mint-wash: #302923;
-    --color-teal-wash: #302923;
-    --color-rose-wash: #302923;
-    --color-amber-wash: #302923;
+    --color-midnight: #151515;
+    --color-deep-navy: #242424;
+    --color-sky-wash: #151515;
+    --color-mint-wash: #151515;
+    --color-teal-wash: #151515;
+    --color-rose-wash: #151515;
+    --color-amber-wash: #151515;
     --color-blue-text: #ffb57d;
     --color-teal-text: #ffb57d;
     --color-emerald-text: #ffb57d;
@@ -608,38 +608,38 @@ small,
     --color-sand: #eef2f7;
     --color-royal-blue: var(--tecra-action);
     --color-teal: #a7430c;
-    --color-teal-deep: #57351f;
+    --color-teal-deep: #2a2015;
     --color-emerald: #a7430c;
-    --color-emerald-deep: #57351f;
-    --color-indigo-deep: #44372e;
+    --color-emerald-deep: #2a2015;
+    --color-indigo-deep: #242424;
     --color-burgundy: #a7430c;
-    --color-burgundy-deep: #57351f;
+    --color-burgundy-deep: #2a2015;
     background:var(--color-ivory);
     color:var(--color-text);
   }
-  .site-content:not(:has(.admin-content)) .bg-white {background-color:#302923}
-  .site-content:not(:has(.admin-content)) section.bg-white {background-color:#201c19}
+  .site-content:not(:has(.admin-content)) .bg-white {background-color:#151515}
+  .site-content:not(:has(.admin-content)) section.bg-white {background-color:#090909}
   .site-content:not(:has(.admin-content)) :is(.border-sand,.border-black) {border-color:rgb(170 190 218 / 30%)}
   .site-content:not(:has(.admin-content)) :is(.text-black,.text-midnight,.text-deep-navy,.text-indigo-deep,.text-ink):not(.bg-gold) {color:var(--color-text)}
   .site-content:not(:has(.admin-content)) :is(.text-royal-blue,.text-teal,.text-emerald,.text-teal-deep,.text-emerald-deep) {color:#ffb57d}
   .site-content:not(:has(.admin-content)) :is(.text-burgundy,.text-burgundy-deep,.text-coral) {color:#ffb57d}
   .site-content:not(:has(.admin-content)) :is(.bg-gold,.bg-amber-100) {color:#101010}
   .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div) > :is(div,article,a).bg-white {
-    background:#302923;
+    background:#151515;
     border:0;
     border-radius:14px;
     box-shadow:none;
   }
   .site-content:not(:has(.admin-content)) :is(.robot-tile,[data-robot-grid="true"] > div):is(:hover,:focus-within) > .bg-white {border-color:#ffb57d}
   .site-content:not(:has(.admin-content)) :is(input:not([type="checkbox"],[type="radio"],[type="submit"]),textarea,select) {
-    background:#261f1b;
-    color:#faf6f1;
+    background:#111111;
+    color:#f8f8f8;
     border-color:#808997;
   }
   .site-content:not(:has(.admin-content)) :is(input,textarea)::placeholder {color:#b4bdcb;opacity:1}
   .site-content:not(:has(.admin-content)) :focus-visible {outline-color:#ffb57d}
   .site-content:not(:has(.admin-content)) ::selection {background:#ffb57d;color:#080a0e}
-  body > footer {--color-sand:#f0f4fa;--color-gold:#ffb57d;--color-ink:#201c19;--color-midnight:#261f1b;--color-deep-navy:#302923}
+  body > footer {--color-sand:#f0f4fa;--color-gold:#ffb57d;--color-ink:#090909;--color-midnight:#111111;--color-deep-navy:#151515}
 }
 
 @media screen {
@@ -653,11 +653,11 @@ small,
 
 /* Public navigation and interaction states */
 @media screen and (forced-colors: none) {
-  body .tecra-head[data-home] { background:#201c19 }
+  body .tecra-head[data-home] { background:#090909 }
   body .tecra-head .tecra-brand { background:#fff; border-radius:10px }
   body .tecra-head .tecra-brand .tecra-dept strong { color:var(--rit-magenta) }
-  .tecra-head :is(.tecra-tools,.tecra-pill,.tecra-search) { background:#261f1b }
-  .tecra-head .tecra-strip { background:#302923 }
+  .tecra-head :is(.tecra-tools,.tecra-pill,.tecra-search) { background:#111111 }
+  .tecra-head .tecra-strip { background:#151515 }
   .tecra-head .tecra-desktop .nav-active,
   .tecra-head .tecra-pill .tecra-download {
     background:var(--tecra-action) !important;
@@ -677,9 +677,9 @@ small,
 /* Rathinam emblem colours are reserved for details. Red carries primary actions. */
 :root {
   --rit-orange: #f97821;
-  --rit-blue: #f97821;
-  --rit-lime: #d9a441;
-  --rit-magenta: #a7430c;
+  --rit-blue: #1197d2;
+  --rit-lime: #a9bd3a;
+  --rit-magenta: #a5268e;
   --tecra-action: #a7430c;
   --tecra-hover: #85340b;
   --tecra-highlight: #ffb57d;
@@ -766,12 +766,12 @@ small,
   .site-content:not(:has(.admin-content)) :is(.text-gold,.text-gold-text) {color:#ffb57d}
   .site-content:not(:has(.admin-content)) .bg-gold {color:#090909}
   .site-content:not(:has(.admin-content)) :is(.bg-royal-blue,.bg-emerald,.bg-teal):is(a,button) {color:white}
-  .site-content:not(:has(.admin-content)) :is(.bg-black,.bg-ink,.bg-midnight) {color:#faf6f1}
+  .site-content:not(:has(.admin-content)) :is(.bg-black,.bg-ink,.bg-midnight) {color:#f8f8f8}
 }
 
 @media screen {
-  body {background:#201c19;color:#faf6f1}
-  .admin-content {--color-text:#faf6f1;--color-text-muted:#d4c8bd}
+  body {background:#090909;color:#f8f8f8}
+  .admin-content {--color-text:#f8f8f8;--color-text-muted:#d0d0d0}
 }
 @media print { html,body {background:white;color:black} }
 
@@ -795,20 +795,20 @@ small,
   --color-orange-900: #6e2e0e;
 }
 :root {
-  --tecra-base: #201c19;
-  --tecra-surface: #302923;
-  --tecra-elevated: #3b322b;
-  --tecra-paper: #faf6f1;
-  --tecra-muted: #d4c8bd;
-  --tecra-edge: #6f5b4b;
+  --tecra-base: #090909;
+  --tecra-surface: #151515;
+  --tecra-elevated: #202020;
+  --tecra-paper: #f8f8f8;
+  --tecra-muted: #d0d0d0;
+  --tecra-edge: #454545;
   --tecra-action: var(--color-orange-700);
   --tecra-hover: var(--color-orange-800);
   --tecra-highlight: var(--color-orange-300);
-  --tecra-gold: #d9a441;
+  --tecra-gold: #c6d775;
   --tecra-radius: 16px;
   --tecra-shadow: 0 12px 32px #100b0726;
   --tecra-grid: linear-gradient(#ffb57d12 1px,transparent 1px),linear-gradient(90deg,#ffb57d12 1px,transparent 1px);
-  --rit-spectrum: linear-gradient(90deg,var(--color-orange-500),var(--tecra-gold));
+  --rit-spectrum: linear-gradient(90deg,var(--rit-orange) 0 25%,var(--rit-blue) 25% 50%,var(--rit-lime) 50% 75%,var(--rit-magenta) 75%);
   --motion-duration-base: 600ms;
   --motion-distance: 14px;
 }
@@ -835,7 +835,7 @@ small,
   .tecra-head .tecra-brand .tecra-dept strong {color:var(--color-orange-700)}
   .tecra-head .tecra-desktop .nav-hover-underline {font-family:var(--type-body),sans-serif!important}
   .tecra-head .tecra-pill .tecra-download {background:var(--tecra-action)!important;border-color:var(--tecra-highlight)}
-  .site-content .page-banner {background-image:linear-gradient(100deg,#201c19f5,#302923df),var(--lab-image)}
+  .site-content .page-banner {background-image:linear-gradient(100deg,#090909f5,#151515df),var(--lab-image)}
   .site-content .section-color-bar {background:var(--rit-spectrum)}
   .site-content :is(button,a):focus-visible,.tecra-head :is(button,a,input):focus-visible {outline:3px solid var(--tecra-highlight);outline-offset:3px}
 }
@@ -865,11 +865,48 @@ body:has(.tecra-chat-dock[data-chat-open="true"]) .tecra-back-to-top{display:non
 .tecra-image-strip{scrollbar-width:thin;scrollbar-color:var(--tecra-edge) transparent;overscroll-behavior-inline:contain}
 .tecra-image-card{width:min(85vw,380px)}
 @media screen and (forced-colors:none){
-  body .tecra-head .tecra-brand{background:#e5d7c8;color:#201c19;border-radius:0;border-block:1px solid #bca58f}
+  body .tecra-head .tecra-brand{background:#eeeae5;color:#090909;border-radius:0;border-block:1px solid #c7c7c7}
   body .tecra-head .tecra-brand img{mix-blend-mode:multiply}
-  body .tecra-head .tecra-brand .tecra-dept{color:#201c19}
+  body .tecra-head .tecra-brand .tecra-dept{color:#090909}
   body .tecra-head .tecra-brand .tecra-dept strong{color:#85340b}
   .tecra-head .tecra-tools,.tecra-head .tecra-pill,.tecra-head .tecra-strip{background:var(--tecra-surface)}
   .tecra-head .tecra-pill{border:1px solid var(--tecra-edge);border-radius:12px;margin-top:8px;box-shadow:none}
   .tecra-head .tecra-strip{border-radius:8px;margin-top:8px}
+}
+
+/* Rathinam identity: black is the canvas; logo hues are deliberate highlights.
+   Red/blue and neutral grey have limited, semantic or supporting roles. */
+:root {
+  --rit-orange: #f37923;
+  --rit-blue: #1197d2;
+  --rit-lime: #a9bd3a;
+  --rit-magenta: #a5268e;
+  --rit-lime-text: #c6d775;
+  --rit-magenta-text: #f1a6e2;
+  --rit-blue-text: #8ddcff;
+  --rit-red: #c43b35;
+  --tecra-action: #f37923;
+  --tecra-hover: #ff9955;
+  --tecra-highlight: #ffb57d;
+  --tecra-grid: linear-gradient(#a9bd3a0d 1px,transparent 1px),linear-gradient(90deg,#f3792312 1px,transparent 1px);
+}
+@media screen and (forced-colors:none) {
+  .site-content:not(:has(.admin-content)) .bg-white {background-color:var(--tecra-surface)}
+  .site-content:not(:has(.admin-content)) section.bg-white {background-color:var(--tecra-base)}
+  .site-content:not(:has(.admin-content)) :is(a,button).bg-royal-blue,
+  .site-content:not(:has(.admin-content)) :is(a,button).bg-burgundy,
+  .site-content:not(:has(.admin-content)) :is(a,button).bg-teal,
+  .site-content:not(:has(.admin-content)) :is(a,button).bg-emerald,
+  .tecra-head .tecra-desktop .nav-active,
+  .tecra-head .tecra-pill .tecra-download {color:#090909!important}
+  .site-content:not(:has(.admin-content)) :is(.text-gold,.text-gold-text) {color:var(--rit-lime-text)}
+  .site-content:not(:has(.admin-content)) :is(.text-blue-text,.text-royal-blue) {color:var(--rit-blue-text)}
+  .site-content:not(:has(.admin-content)) :is(.text-burgundy-text,.text-burgundy) {color:var(--rit-magenta-text)}
+  .site-content:not(:has(.admin-content)) :is(.text-teal-text,.text-emerald-text) {color:var(--rit-lime-text)}
+  body .tecra-head .tecra-brand {background:#eeeae5;border-block:1px solid #c7c7c7}
+  body .tecra-head .tecra-brand .tecra-dept strong {color:#85340b}
+  .tecra-head .tecra-pill {border-bottom:2px solid var(--rit-orange)}
+  .tecra-head .tecra-strip {border-top:1px solid var(--rit-lime)}
+  .site-content .page-banner {background-image:linear-gradient(100deg,#090909fa,#151515db),var(--lab-image)}
+  .tecra-chat-dock :focus-visible,.tecra-back-to-top:focus-visible {outline:3px solid var(--tecra-highlight);outline-offset:3px}
 }

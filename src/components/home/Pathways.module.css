@@ -1,10 +1,10 @@
 .section.section:nth-of-type(n) {
   --accent: var(--tecra-highlight);
   --hair: 1px solid rgba(171, 193, 222, 0.32);
-  --surface: #302923;
-  --raised: #3b322b;
-  background: #201c19;
-  color: #d4c8bd;
+  --surface: #151515;
+  --raised: #202020;
+  background: #090909;
+  color: #d0d0d0;
   padding: var(--section-space) 0;
   font:
     400 15px/1.6 var(--type-body), sans-serif;
@@ -182,7 +182,7 @@
 }
 .section button[aria-pressed="true"] {
   border-color: var(--accent);
-  background: #57351f;
+  background: #2a2015;
   color: #ffffff;
 }
 .track[aria-pressed="true"] span:last-child {
@@ -513,3 +513,10 @@
 .explore:hover svg {color:white}
 
 .card{border:1px solid var(--tecra-edge)}
+
+.action {color:#090909;background:var(--rit-orange)}
+.action:hover {color:#090909}
+.badge {background:#782468;color:#fff}
+.category {color:var(--rit-lime-text)}
+.directory svg {color:var(--rit-lime-text)}
+.where,.explore svg {color:var(--tecra-highlight)}

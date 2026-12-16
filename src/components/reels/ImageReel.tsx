@@ -29,13 +29,13 @@ export function ImageReel({ images = [], aspectRatio = "video", hideIfEmpty = tr
   return (
     <div aria-label="Image gallery strip" className="min-w-0 w-full">
       <div className="mb-4 flex justify-end gap-2">
-        <button type="button" onClick={()=>scroll(-1)} className="inline-flex size-11 items-center justify-center rounded-full border border-gold/50 bg-[#302923] text-orange-300" aria-label="Scroll images left"><ChevronLeft aria-hidden="true" size={20}/></button>
-        <button type="button" onClick={()=>scroll(1)} className="inline-flex size-11 items-center justify-center rounded-full border border-gold/50 bg-[#302923] text-orange-300" aria-label="Scroll images right"><ChevronRight aria-hidden="true" size={20}/></button>
+        <button type="button" onClick={()=>scroll(-1)} className="inline-flex size-11 items-center justify-center rounded-full border border-gold/50 bg-[#151515] text-orange-300" aria-label="Scroll images left"><ChevronLeft aria-hidden="true" size={20}/></button>
+        <button type="button" onClick={()=>scroll(1)} className="inline-flex size-11 items-center justify-center rounded-full border border-gold/50 bg-[#151515] text-orange-300" aria-label="Scroll images right"><ChevronRight aria-hidden="true" size={20}/></button>
       </div>
       <div ref={scrollContainerRef} className="tecra-image-strip flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4" tabIndex={0} role="region" aria-label="Campus images, scroll horizontally">
         {images.map(item=>(
-          <figure key={item.id} className="tecra-image-card shrink-0 snap-start overflow-hidden rounded-2xl border border-[#6f5b4b] bg-[#302923]">
-            <div className={`relative w-full ${aspect} overflow-hidden bg-[#44372e]`}>
+          <figure key={item.id} className="tecra-image-card shrink-0 snap-start overflow-hidden rounded-2xl border border-[#454545] bg-[#151515]">
+            <div className={`relative w-full ${aspect} overflow-hidden bg-[#242424]`}>
               {failed[item.url] ? <div className="flex h-full items-center justify-center gap-2 p-4 text-orange-200"><ImageOff aria-hidden="true" size={20}/> Image unavailable</div> :
                 <Image src={item.url} alt={item.altText || item.caption || "Department image"} fill unoptimized loading="lazy" sizes="(max-width: 640px) 85vw, 380px" className="object-cover" onError={()=>setFailed(old=>({...old,[item.url]:true}))} style={{objectPosition:item.focalPoint?`${item.focalPoint.x}% ${item.focalPoint.y}%`:"50% 50%"}}/>}
             </div>

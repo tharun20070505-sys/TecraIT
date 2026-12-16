@@ -1,10 +1,10 @@
 .band.band:nth-of-type(n) {
   --cu: var(--tecra-highlight);
   --edge: 1px solid rgba(171, 193, 222, 0.32);
-  --card: #302923;
-  --high: #3b322b;
-  background: #201c19;
-  color: #d4c8bd;
+  --card: #151515;
+  --high: #202020;
+  background: #090909;
+  color: #d0d0d0;
   font:
     400 15px/1.6 var(--type-body), sans-serif;
   padding: var(--section-space) 0;
@@ -126,8 +126,8 @@
   flex-direction: column;
   align-items: flex-start;
   background:
-    radial-gradient(ellipse at 70% 32%, #57351f, transparent 70%),
-    linear-gradient(145deg, #302923, #201c19);
+    radial-gradient(ellipse at 70% 32%, #2a2015, transparent 70%),
+    linear-gradient(145deg, #151515, #090909);
   border-right: var(--edge);
 }
 .code,
@@ -299,7 +299,7 @@
   display: inline-block;
   border-radius: 30px;
   background: var(--rit-lime);
-  color: #201c19;
+  color: #090909;
   font-size: 12px;
   font-weight: 700;
   padding: 6px 14px;
@@ -326,7 +326,7 @@
 }
 .number {
   color: var(--cu);
-  background: #3b322b;
+  background: #202020;
 }
 .split + .split,
 .band:has(.spec) {
@@ -513,3 +513,11 @@
 @media(prefers-reduced-motion:no-preference){.enter .pillars .tile{animation:appear .6s var(--motion-ease) both;animation-delay:calc(var(--tile-index,0)*80ms)}}
 .network line{animation:none!important}
 
+
+.tabs button[aria-pressed="true"] {color:#090909;background:var(--rit-orange)}
+.metrics .metric:nth-child(1) dd {color:var(--tecra-highlight)}
+.metrics .metric:nth-child(2) dd {color:var(--rit-lime-text)}
+.metrics .metric:nth-child(3) dd {color:var(--rit-magenta-text)}
+.metrics .metric:nth-child(4) dd {color:var(--tecra-highlight)}
+.pillars .tile:nth-child(3n+2) svg {color:var(--rit-lime-text)}
+.pillars .tile:nth-child(3n) svg {color:var(--rit-magenta-text)}
