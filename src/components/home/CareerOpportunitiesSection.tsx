@@ -1,65 +1,79 @@
-import { CareerPath } from "@/types";
-import { SectionHeading } from "@/components/common/SectionHeading";
-import { Stagger } from "@/components/common/Stagger";
-import { Briefcase } from "lucide-react";
+"use client";
 
-interface CareerOpportunitiesSectionProps {
-  careers: CareerPath[];
-}
+import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
+import { tracks } from "./tracks";
+import s from "./Pathways.module.css";
 
-export function CareerOpportunitiesSection({ careers }: CareerOpportunitiesSectionProps) {
+export function CareerOpportunitiesSection() {
+  const [index, select] = useState(0);
+  const active = tracks[index];
   return (
-    <section className="py-20 lg:py-24 bg-amber-wash text-text border-b border-sand/30" aria-labelledby="career-paths">
-      <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto space-y-12">
-        <SectionHeading
-          eyebrow="Industry Pathways"
-          eyebrowColor="gold"
-          title="Career Opportunities and Trajectories"
-          description="Graduates in Information Technology are equipped with computational foundations, qualifying them for technical roles across software engineering, analytics, security, and academic research."
-        />
-
-        <Stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {careers.map((career) => (
-            <div
-              key={career.id}
-              className="relative bg-white p-7 rounded-[3px] border border-sand flex flex-col justify-between overflow-hidden"
-            >
-              {/* 4px Top Bar in Royal Blue */}
-              <div className="absolute top-0 left-0 right-0 h-1 bg-gold" />
-
-              <div>
-                <div className="mb-4">
-                  <div className="w-10 h-10 rounded-[2px] bg-amber-wash text-gold-text border border-sand flex items-center justify-center">
-                    <Briefcase className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                </div>
-
-                <h3 className="font-heading font-bold text-[clamp(1.2rem,1.8vw,1.4rem)] text-text leading-snug">
-                  {career.title}
-                </h3>
-                <p className="mt-2 text-[15px] sm:text-[16px] text-text-muted leading-relaxed">
-                  {career.description}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-sand/70">
-                <span className="text-[12px] font-semibold uppercase tracking-wider text-blue-text block mb-2">
-                  Key Competencies
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {career.skills.map((skill, sIdx) => (
-                    <span
-                      key={sIdx}
-                      className="px-2.5 py-0.5 rounded-[2px] bg-amber-wash text-text text-[13px] border border-sand"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
+    <section className={s.section} aria-labelledby="career-paths">
+      <div className={s.inner}>
+        <div className={s.head}>
+          <div>
+            <p className={s.label}>Industry Pathways</p>
+            <h1 id="career-paths">Career Opportunities and Trajectories</h1>
+          </div>
+          <p className={s.summary}>
+            Choose a career track to see the roles, tools and IT student club
+            that can help you get started.
+          </p>
+        </div>
+        <div className={s.split}>
+          <div className={s.left}>
+            <div className={s.options} role="group" aria-label="Career tracks">
+              {tracks.map(({ title, project, icon: Icon }, i) => (
+                <button
+                  type="button"
+                  className={s.track}
+                  key={title}
+                  aria-pressed={index === i}
+                  onClick={() => select(i)}
+                  aria-controls="career-detail"
+                >
+                  <span className={s.row}>
+                    <span className={s.number}>0{i + 1}</span>
+                    {index === i ? <Check size={21} /> : <Icon size={21} />}
+                  </span>
+                  <strong>{title}</strong>
+                  <span>{project}</span>
+                </button>
+              ))}
             </div>
-          ))}
-        </Stagger>
+            <div className={s.detail} id="career-detail" aria-live="polite">
+              <div>
+                <p className={s.label}>Target Roles &amp; Core Stack</p>
+                <p className={s.roles}>{active.roles}</p>
+                <p>{active.stack}</p>
+              </div>
+              <Link className={s.action} href={"/clubs/" + active.slug}>
+                Explore {active.name} <ArrowRight size={17} />
+              </Link>
+            </div>
+          </div>
+          <figure className={s.photo}>
+            <Image
+              src="/images/pathways/studio.webp"
+              alt="Illustration of students working on a robot arm in an engineering studio"
+              fill
+              sizes="(min-width: 1000px) 40vw, 100vw"
+              unoptimized
+            />
+            <div className={s.stat}>
+              <b>4 Tracks</b>Placement Ready
+            </div>
+            <figcaption>
+              <span className={s.badge}>Studio-to-Industry</span>
+              <p>
+                Build a project you can demonstrate in a placement interview.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   );

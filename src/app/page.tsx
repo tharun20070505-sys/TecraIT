@@ -18,27 +18,28 @@ import {
   quickMetrics,
   whyItCards,
   programOverview,
-  careerPaths,
   homeReelImages,
 } from "@/data/site";
+import { clubsData } from "@/data/clubs";
 import { associationData } from "@/data/association";
-import { getEvents, getClubs, getLogoReelData } from "@/lib/db-data";
+import { getEvents, getClubs } from "@/lib/db-data";
 import { getHeroPresentation } from "@/lib/hero-data";
 
 function loadUpdates() {
-  return Promise.all([getEvents(), getClubs(), getLogoReelData()]);
+  return Promise.all([getEvents(), getClubs()]);
 }
 
 async function DepartmentUpdates({ data }: { data: ReturnType<typeof loadUpdates> }) {
-  const [events, clubs, reelData] = await data;
+  const [events, clubs] = await data;
+  const chapters = clubsData.map(fallback => {
+    const item = clubs.find(c => c.slug === fallback.slug) ?? fallback;
+    const { slug, name, type, about, shortDescription } = item;
+    return { slug, name, type, about, shortDescription, logoUrl: item.logoUrl || fallback.logoUrl };
+  });
   return (
     <>
-      {/* 6. Clubs Information and LogoReel */}
-      <ClubsHomeSection
-        clubs={clubs}
-        reelLogos={reelData.items}
-        reelSettings={reelData.settings}
-      />
+      {/* 6. Clubs and chapter directory */}
+      <ClubsHomeSection clubs={chapters} />
 
       {/* 7. Events (Department and College Scope) */}
       <EventsHomeSection events={events} />
@@ -72,7 +73,7 @@ export default async function HomePage() {
       <ProgramOverviewSection overview={programOverview} />
 
       {/* 5. Career Opportunities */}
-      <CareerOpportunitiesSection careers={careerPaths} />
+      <CareerOpportunitiesSection />
 
       <Suspense fallback={null}>
         <DepartmentUpdates data={updates} />
@@ -97,3 +98,4 @@ export default async function HomePage() {
     </div>
   );
 }
+

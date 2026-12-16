@@ -1,119 +1,164 @@
-import { ClubWordmark } from "@/components/clubs/ClubWordmark";
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
-import { Club } from "@/types";
-import { clubsData } from "@/data/clubs";
-import { SectionHeading } from "@/components/common/SectionHeading";
-import { StatusChip } from "@/components/common/StatusChip";
-import { LogoReel, type LogoItem, type LogoReelSettingsProps } from "@/components/reels/LogoReel";
-import { Stagger } from "@/components/common/Stagger";
+import { useRef, useState } from "react";
+import { ArrowRight, Clock, MapPin } from "lucide-react";
+import { ClubWordmark } from "@/components/clubs/ClubWordmark";
+import type { Club } from "@/types";
+import { tracks } from "./tracks";
+import s from "./Pathways.module.css";
 
-interface ClubsHomeSectionProps {
-  clubs: Club[];
-  reelLogos?: LogoItem[];
-  reelSettings?: LogoReelSettingsProps;
-}
+type Chapter = Pick<
+  Club,
+  "slug" | "type" | "name" | "logoUrl" | "about" | "shortDescription"
+>;
 
-export function ClubsHomeSection({
-  clubs,
-  reelLogos,
-  reelSettings,
-}: ClubsHomeSectionProps) {
-  const fallbackLogos = clubs.map((c) => ({
-    id: c.id,
-    name: c.name,
-    logoUrl: c.logoUrl,
-    badge: c.type,
-    href: `/clubs/${c.slug}`,
-  }));
+export function ClubsHomeSection({ clubs }: { clubs: Chapter[] }) {
+  const [filter, setFilter] = useState("All");
+  const [current, setCurrent] = useState("");
+  const feature = useRef<HTMLDivElement>(null);
+  const chapters = tracks.flatMap((track) => {
+    const club = clubs.find((item) => item.slug === track.slug);
+    if (!club) return [];
+    const category = club.type === "technical" ? "Technical" : "Creative";
+    return filter === "All" || category === filter
+      ? [{ ...track, ...club, category }]
+      : [];
+  });
+  const selected = chapters.find((c) => c.slug === current) ?? chapters[0];
 
-  const configuredLogos = reelLogos?.length ? reelLogos : fallbackLogos;
-  const techNexus = clubsData.find((club) => club.slug === "technexus");
-  const isTechNexus = (item: LogoItem) =>
-    item.href?.replace(/\/$/, "").endsWith("/clubs/technexus") ||
-    item.name.replace(/[^a-z]/gi, "").toLowerCase().startsWith("technexus");
-  const activeReelLogos = techNexus
-    ? [
-        {
-          id: "technexus-logo",
-          name: techNexus.name,
-          logoUrl: techNexus.logoUrl,
-          href: "/clubs/technexus",
-          transparent: true,
-        },
-        ...configuredLogos.filter((item) => !isTechNexus(item)),
-      ]
-    : configuredLogos;
+  function spotlight(slug: string) {
+    setCurrent(slug);
+    feature.current?.focus({ preventScroll: true });
+    feature.current?.scrollIntoView({
+      block: "start",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
+    });
+  }
 
   return (
-    <section className="py-20 lg:py-24 bg-mint-wash border-y border-sand text-text" aria-labelledby="clubs-heading">
-      <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto space-y-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <SectionHeading
-            eyebrow="Student Engineering Societies"
-            eyebrowColor="emerald"
-            title="Active Student Clubs and Chapters"
-            description="Explore our specialized technical societies and creative organizations designed to advance practical skills, peer collaboration, and campus community."
-          />
-          <Link
-            href="/clubs"
-            className="inline-flex items-center justify-center px-5 py-2.5 rounded-[3px] bg-emerald-deep text-white text-[14px] font-semibold hover:bg-emerald-text transition-colors shadow-xs shrink-0"
-          >
-            View All Clubs
-          </Link>
-        </div>
-
-        {/* 4 Club Cards: Editorial white card, 1px sand border, 4px emerald top bar, square corners */}
-        <Stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {clubs.map((club) => {
-            return (
-              <div
-                key={club.id}
-                className="relative bg-white p-6 rounded-[3px] border border-sand flex flex-col justify-between overflow-hidden"
-              >
-                {/* 4px Top Bar in Emerald */}
-                <div className="absolute top-0 left-0 right-0 h-1 bg-emerald" />
-
-                <div className="space-y-4">
-                  <div className="flex flex-col items-start gap-4">
-                    <div className="h-32 w-full">
-                      <ClubWordmark url={club.logoUrl} name={club.name} href={club.slug} />
-                    </div>
-                    <StatusChip
-                      label={club.type}
-                      color={club.type === "technical" ? "emerald" : "teal"}
-                      size="sm"
-                    />
-                  </div>
-
-                  <div>
-                    <h3 className="font-heading font-bold text-[18px] text-text hover:text-emerald-text transition-colors">
-                      {club.name}
-                    </h3>
-                    <p className="mt-2 text-[14px] text-text-muted leading-relaxed line-clamp-3">
-                      {club.shortDescription}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-4 border-t border-sand/60">
-                  <Link
-                    href={`/clubs/${club.slug}`}
-                    className="text-[14px] font-semibold text-emerald-text hover:text-gold transition-colors inline-block"
-                  >
-                    Explore Club
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
-        </Stagger>
-
-        {/* Club Logo Reel */}
-        <div className="pt-4 border-t border-sand">
-          <div className="text-[12px] uppercase tracking-widest text-text-muted mb-2 text-left font-semibold">
-            Society Logos and Chapter Affiliations
+    <section className={s.section} aria-labelledby="clubs-heading">
+      <div className={s.inner}>
+        <div className={s.head}>
+          <div>
+            <p className={s.label}>Student Engineering Societies</p>
+            <h2 id="clubs-heading">Active Student Clubs and Chapters</h2>
+            <p className={s.sub}>
+              Find teammates for a coding sprint, an AI experiment, an
+              exhibition or a film.
+            </p>
           </div>
-          <LogoReel logos={activeReelLogos} settings={reelSettings} />
+          <div className={s.controls}>
+            <div className={s.filters} role="group" aria-label="Filter clubs">
+              {["All", "Technical", "Creative"].map((label) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={label === filter}
+                  onClick={() => {
+                    setFilter(label);
+                    setCurrent("");
+                  }}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <Link className={s.action} href="/clubs">
+              View All Clubs <ArrowRight size={17} />
+            </Link>
+          </div>
+        </div>
+        {selected && (
+          <div
+            ref={feature}
+            tabIndex={-1}
+            className={s.spot}
+            id="chapter-spotlight"
+          >
+            <div className={s.scene}>
+              <Image
+                src="/images/pathways/clubs.webp"
+                alt="Studio illustration with a camera, robot and digital drawing tablet"
+                fill
+                unoptimized
+                sizes="(min-width: 1000px) 40vw, 100vw"
+              />
+            </div>
+            <div className={s.story} aria-live="polite">
+              <div className={s.meta}>
+                <span className={s.badge}>Featured Chapter</span>
+                <span>
+                  <Clock size={15} />
+                  {selected.slug === "technexus"
+                    ? "Weekly code reviews"
+                    : "Meeting times by enquiry"}
+                </span>
+              </div>
+              <h3>
+                <Link href={"/clubs/" + selected.slug}>
+                  {selected.name} <ArrowRight size={24} />
+                </Link>
+              </h3>
+              <p>{selected.about || selected.shortDescription}</p>
+              <div className={s.tags}>
+                {selected.highlights.map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
+              </div>
+              <Link className={s.where} href="/contact">
+                <MapPin size={16} /> Ask the IT department for the host lab and
+                meeting time
+              </Link>
+            </div>
+          </div>
+        )}
+        <div className={s.cards}>
+          {chapters.map((c) => (
+            <article key={c.slug} className={s.card}>
+              <button
+                type="button"
+                className={s.logo}
+                aria-label={"Feature " + c.name}
+                aria-controls="chapter-spotlight"
+                onClick={() => spotlight(c.slug)}
+              >
+                <ClubWordmark name={c.name} href={c.slug} url={c.logoUrl} />
+              </button>
+              <span className={s.category}>{c.category}</span>
+              <h3>{c.name}</h3>
+              <p>{c.shortDescription}</p>
+              <Link
+                href={"/clubs/" + c.slug}
+                aria-label={"Explore Club: " + c.name}
+                className={s.explore}
+              >
+                Explore Club <ArrowRight size={16} />
+              </Link>
+            </article>
+          ))}
+        </div>
+        <div
+          className={s.directory}
+          role="group"
+          aria-label="Student chapters directory"
+        >
+          <p className={s.label}>Student Chapters Directory</p>
+          {chapters.map(({ slug, name, icon: Icon }) => (
+            <button
+              key={slug}
+              type="button"
+              aria-pressed={selected?.slug === slug}
+              aria-controls="chapter-spotlight"
+              onClick={() => spotlight(slug)}
+            >
+              <Icon size={17} />
+              {name}
+            </button>
+          ))}
         </div>
       </div>
     </section>
