@@ -104,7 +104,7 @@ function DropdownPanel({
         ...(alignRight ? { right: 0 } : { left: 0 }),
         minWidth: "290px",
         zIndex: 100,
-        background: "#231c18",
+        background: "#101318",
         border: "1px solid rgba(255,255,255,0.18)",
         borderRadius: "10px",
         boxShadow: "0 20px 50px rgba(24,14,8,0.42), 0 4px 20px rgba(0,0,0,0.5)",
@@ -122,7 +122,7 @@ function DropdownPanel({
             fontSize: "11px",
             fontFamily: "var(--font-heading)",
             fontWeight: 700,
-            color: "#ffb888",
+            color: "#ffbd6a",
             letterSpacing: "0.08em",
             textTransform: "uppercase",
             textDecoration: "none",
@@ -131,7 +131,7 @@ function DropdownPanel({
             gap: "6px",
           }}
           onMouseEnter={(e) => (e.currentTarget.style.color = "#ffffff")}
-          onMouseLeave={(e) => (e.currentTarget.style.color = "#ffb888")}
+          onMouseLeave={(e) => (e.currentTarget.style.color = "#ffbd6a")}
         >
           <span>{item.type === "auto" ? "View all clubs" : `${item.label} overview`}</span>
           <span>→</span>
@@ -267,7 +267,7 @@ function NavLink({
     fontFamily: "var(--font-heading)",
     fontWeight: 600,
     fontSize,
-    color: isActive ? "#ffc59c" : isOpen ? "#ffffff" : "rgba(255,255,255,0.92)",
+    color: isActive ? "#ffd096" : isOpen ? "#ffffff" : "rgba(255,255,255,0.92)",
     textDecoration: "none",
     letterSpacing: "0.01em",
     position: "relative",
@@ -343,7 +343,7 @@ function NavLink({
             height: "12px",
             transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
             transition: "transform 200ms ease",
-            color: isOpen ? "#ffb888" : "rgba(255,255,255,0.75)",
+            color: isOpen ? "#ffbd6a" : "rgba(255,255,255,0.75)",
           }}
           aria-hidden="true"
         />

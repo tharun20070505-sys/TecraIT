@@ -54,7 +54,7 @@ function LoginForm() {
   };
 
   return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden bg-[#141210]">
+    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden bg-[#000000]">
       {/* Top Bar Navigation Back */}
       <div className="w-full max-w-md mb-7 flex flex-wrap gap-3 items-center justify-between z-10">
         <Link
@@ -71,7 +71,7 @@ function LoginForm() {
       </div>
 
       {/* Login Card */}
-      <div className="relative w-full max-w-md bg-[#211e1b] rounded-2xl p-6 sm:p-10 z-10">
+      <div className="relative w-full max-w-md bg-[#15181d] rounded-2xl p-6 sm:p-10 z-10">
         {/* Department Crest & Header */}
         <div className="text-center mb-8">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-white/5 mb-4">

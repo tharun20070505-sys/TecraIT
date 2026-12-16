@@ -6,16 +6,16 @@ export function HeroSection({ lineOne, lineTwo }: { lineOne?: string; lineTwo?: 
   return (
     <section className="relative isolate overflow-hidden" aria-label="Department Hero Poster">
       <Image src="/images/home-campus-day.webp" alt="" fill preload sizes="100vw" quality={80} className="object-cover object-center" />
-      <div aria-hidden="true" className="absolute inset-0" style={{background:"linear-gradient(105deg,rgba(17,15,13,.95),rgba(48,31,21,.85) 60%,rgba(97,49,18,.53))"}} />
+      <div aria-hidden="true" className="absolute inset-0" style={{background:"linear-gradient(105deg,rgba(0,0,0,.97),rgba(4,8,14,.84) 60%,rgba(10,20,32,.54))"}} />
       <div className="relative mx-auto grid min-h-[65svh] max-w-[calc(1320px+2*var(--content-gutter))] items-center gap-6 px-[var(--content-gutter)] py-14 md:grid-cols-[minmax(0,1fr)_36%] lg:py-20" style={{color:"white"}}>
         <div>
-          <p className="mb-3 text-xs font-bold uppercase tracking-[.18em]" style={{color:"#ffcc93"}}>AI-integrated learning · B.Tech IT</p>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[.18em]" style={{color:"#ffcc85"}}>AI-integrated learning · B.Tech IT</p>
           <h1 className="font-heading" style={{color:"white"}}>
             <span className="block text-[clamp(3rem,9vw,8rem)] font-extrabold leading-none tracking-[-.055em]">{lineOne || "TECRA"}</span>
             <span className="mt-4 block text-2xl font-semibold md:text-4xl">{lineTwo || "Department of Information Technology"}</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed">Build an AI-powered campus help desk, test its answers with a faculty mentor and explore computing courses from around the world.</p>
-          <a href="#curriculum-lab" className="mt-7 inline-flex rounded-full px-6 py-3 font-bold" style={{background:"#ffab62",color:"#27180e"}}>Explore AI projects and curricula ↓</a>
+          <a href="#curriculum-lab" className="mt-7 inline-flex rounded-full px-6 py-3 font-bold" style={{background:"#ffb454",color:"#090909"}}>Explore AI projects and curricula ↓</a>
 
         </div>
         <RobotGuide title="Home"><CampusRobots /></RobotGuide>

@@ -11,12 +11,12 @@
   font-display: swap;
 }
 .band.band:nth-of-type(n) {
-  --cu: #e29e5b;
-  --edge: 1px solid rgba(226, 158, 91, 0.22);
-  --card: #1b1816;
-  --high: #231f1c;
-  background: #141210;
-  color: #bdb5ad;
+  --cu: #ffb454;
+  --edge: 1px solid rgba(171, 193, 222, 0.32);
+  --card: #0b0d10;
+  --high: #191d24;
+  background: #000000;
+  color: #c4cbd5;
   font:
     400 15px/1.6 AcademicInter,
     sans-serif;
@@ -88,13 +88,13 @@
   border-radius: 32px;
   min-height: 46px;
   padding: 10px 22px;
-  color: #eee8e2;
+  color: #edf1f6;
   font-size: 14px;
 }
 .tabs button[aria-pressed="true"] {
   background: var(--cu);
   border-color: var(--cu);
-  color: #141210;
+  color: #000000;
   font-weight: 700;
 }
 .band button:hover {
@@ -139,8 +139,8 @@
   flex-direction: column;
   align-items: flex-start;
   background:
-    radial-gradient(ellipse at 70% 32%, #66391f, transparent 70%),
-    linear-gradient(145deg, #3c2517, #1d1713);
+    radial-gradient(ellipse at 70% 32%, #193449, transparent 70%),
+    linear-gradient(145deg, #101d29, #080a0e);
   border-right: var(--edge);
 }
 .code,
@@ -151,9 +151,9 @@
     monospace;
   padding: 6px 10px;
   border: var(--edge);
-  color: #ffc88d;
+  color: #ffca85;
   border-radius: 8px;
-  background: #24181299;
+  background: #05070bc9;
 }
 .network {
   width: 100%;
@@ -247,7 +247,7 @@
 }
 .lesson [data-result="no"] {
   color: #ffcd84;
-  border-color: #e29e5b;
+  border-color: #ffb454;
   background: #3c2a17;
 }
 .band .feedback {
@@ -312,7 +312,7 @@
   display: inline-block;
   border-radius: 30px;
   background: var(--cu);
-  color: #141210;
+  color: #000000;
   font-size: 12px;
   font-weight: 700;
   padding: 6px 14px;
@@ -339,7 +339,7 @@
 }
 .number {
   color: var(--cu);
-  background: #2c2723;
+  background: #20252d;
 }
 .split + .split,
 .band:has(.spec) {
@@ -366,7 +366,7 @@
   margin-bottom: 8px;
 }
 .spec dd {
-  color: #f4eee9;
+  color: #f2f6fa;
 }
 .note {
   font-size: 13px;

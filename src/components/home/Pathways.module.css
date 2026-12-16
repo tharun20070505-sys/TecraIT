@@ -11,12 +11,12 @@
   font-display: swap;
 }
 .section.section:nth-of-type(n) {
-  --accent: #e29e5b;
-  --hair: 1px solid rgba(212, 163, 115, 0.22);
-  --surface: #1d1a18;
-  --raised: #25211e;
-  background: #141210;
-  color: #bdb5ad;
+  --accent: #ffb454;
+  --hair: 1px solid rgba(171, 193, 222, 0.32);
+  --surface: #101318;
+  --raised: #1a1e25;
+  background: #000000;
+  color: #c4cbd5;
   padding: var(--section-space) 0;
   font:
     400 15px/1.6 PathwayInter,
@@ -144,7 +144,7 @@
   isolation: isolate;
   overflow: hidden;
   border-radius: 16px;
-  background: #30251f;
+  background: #15191f;
 }
 .photo img,
 .scene img {
@@ -196,11 +196,11 @@
 }
 .section button[aria-pressed="true"] {
   border-color: var(--accent);
-  background: #30251d;
-  color: #fff3e4;
+  background: #272015;
+  color: #ffffff;
 }
 .track[aria-pressed="true"] span:last-child {
-  color: #d0c6bb;
+  color: #ecdfcb;
 }
 .detail {
   background: var(--raised);
@@ -231,7 +231,7 @@
 }
 .action,
 .badge {
-  background: #3d5245;
+  background: #155246;
   color: white;
 }
 .photo {
@@ -252,10 +252,10 @@
   right: 22px;
   padding: 13px 18px;
   border-radius: 14px;
-  background: #161412de;
+  background: #050608eb;
   border: var(--hair);
   font-size: 12px;
-  color: #eee6dd;
+  color: #f2f5fa;
 }
 .stat b {
   display: block;
@@ -299,7 +299,7 @@
 .category,
 .explore {
   border: var(--hair);
-  color: #e9ded4;
+  color: #e4ebf2;
 }
 .filters button,
 .directory button {
@@ -392,7 +392,7 @@
 @media (hover: hover) {
   .action:hover,
   .explore:hover {
-    background: #506b5a;
+    background: #1c6657;
     color: white;
   }
   .where:hover,

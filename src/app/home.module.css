@@ -4,6 +4,6 @@
   overflow-x: clip;
 }
 @media screen {
-  .home > section:not(:first-of-type) {background-color: #141210;}
-  .home > section:nth-of-type(even) {background-color: #1b1816;}
+  .home > section:not(:first-of-type) {background-color: #000000;}
+  .home > section:nth-of-type(even) {background-color: #0b0d10;}
 }

@@ -97,7 +97,7 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
           {/* Column 1: Department Brand and College Name (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="size-20 shrink-0 rounded-2xl bg-[#fff9f0] p-1.5 sm:size-24">
+              <div className="size-20 shrink-0 rounded-2xl bg-[#ffffff] p-1.5 sm:size-24">
                 <Image
                   src="/images/logos/tecra-flame.webp"
                   alt="TECRA Logo"
@@ -126,7 +126,7 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
                   href="/student-life/it-association"
                   className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-sand/20 hover:border-gold/40 transition-colors group"
                 >
-                  <div className="relative w-7 h-7 rounded-md bg-[#fff9f0] flex items-center justify-center">
+                  <div className="relative w-7 h-7 rounded-md bg-[#ffffff] flex items-center justify-center">
                     <Image
                       src={assocLogo.logoUrl}
                       alt={assocLogo.alt}
