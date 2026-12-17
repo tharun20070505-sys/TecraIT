@@ -64,6 +64,14 @@ export default async function HomePage() {
       {/* Prominent, centered TNEA counselling information */}
       <TneaCounsellingHighlight />
 
+      <div className={quiz.invite} style={{ marginBottom: 24, background: "linear-gradient(115deg,#211329,#111b30)" }}>
+        <div>
+          <small>Self-paced courses</small>
+          <h2>Learning Centre</h2>
+          <p>Python with machine learning, JavaScript and Java. Earn completion certificates and prepare for placements.</p>
+        </div>
+        <Link href="/learn" className={quiz.action}>Explore courses <ArrowRight size={18} /></Link>
+      </div>
       <div className={quiz.invite} id="technical-quiz">
         <div>
           <small>Student challenges</small>

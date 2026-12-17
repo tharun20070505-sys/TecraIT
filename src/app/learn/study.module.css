@@ -1,0 +1,330 @@
+.root {
+  width: min(92%, 1180px);
+  margin: auto;
+  color: #f1f5fb;
+  padding: clamp(30px, 5vw, 72px) 0;
+  --tone: #73ceff;
+  overflow-wrap: anywhere;
+}
+.root h1,
+.root h2,
+.root h3 {
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  color: white;
+  line-height: 1.15;
+  margin: 12px 0;
+}
+.root h1 {
+  font-size: clamp(40px, 5vw, 68px);
+}
+.root h2 {
+  font-size: clamp(23px, 2vw, 32px);
+}
+.root p,
+.root li {
+  color: #c4cdda;
+  line-height: 1.65;
+  font-size: 16px;
+  margin: 12px 0;
+}
+.root small {
+  display: block;
+  font-size: 12px;
+  color: var(--tone);
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.root a,
+.root summary {
+  color: #88d7ff;
+  cursor: pointer;
+  font-weight: 650;
+}
+.root a:hover {
+  text-decoration: underline;
+}
+.catalog,
+.guides,
+.layout,
+.fields {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 28px 0;
+}
+.root button {
+  cursor: pointer;
+  text-align: left;
+}
+.root button:disabled {
+  cursor: default;
+  opacity: 0.58;
+}
+.root :is(button, input, a, summary):focus-visible {
+  outline: 3px solid #ff9ee3;
+  outline-offset: 3px;
+}
+.panel,
+.catalog button,
+.side {
+  border: 1px solid #ffffff25;
+  border-radius: 22px;
+  padding: clamp(18px, 2.5vw, 34px);
+  background: #12161f;
+}
+.catalog button {
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      color-mix(in srgb, var(--tone) 18%, transparent),
+      transparent 70%
+    ),
+    #10141c;
+}
+.catalog button:first-child {
+  --tone: #ff994c;
+}
+.catalog button:last-child {
+  --tone: #c4da56;
+}
+.catalog button:hover,
+.catalog button[aria-pressed="true"] {
+  border-color: var(--tone);
+  box-shadow: inset 0 3px var(--tone);
+}
+.catalog button > svg {
+  margin-bottom: 24px;
+  color: var(--tone);
+}
+.catalog strong,
+.root .primary,
+.links,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.catalog strong {
+  margin-top: auto;
+  color: var(--tone);
+}
+.catalog p {
+  margin: 0 0 22px;
+}
+.root .primary,
+.alt,
+.links a {
+  border-radius: 12px;
+  padding: 12px 18px;
+  min-height: 46px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.root .primary {
+  background: #f195da;
+  color: #201021;
+  justify-content: center;
+}
+.root .primary:hover {
+  background: #ffb5e7;
+}
+.links,
+.toolbar {
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.links a,
+.alt {
+  background: #202733;
+}
+.toolbar {
+  justify-content: space-between;
+}
+.fields {
+  align-items: end;
+  grid-template-columns: 1fr 1fr auto;
+}
+.fields input,
+.panel input[type="text"],
+.panel pre {
+  display: block;
+  padding: 14px;
+  border-radius: 10px;
+  background: #070b11;
+  border: 1px solid #414c5b;
+  width: 100%;
+  margin-top: 8px;
+  color: white;
+  font-size: 16px;
+}
+.panel pre {
+  color: #98e7ce;
+  line-height: 1.65;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.layout {
+  grid-template-columns: minmax(240px, 30%) minmax(0, 1fr);
+  align-items: start;
+}
+.side {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+}
+.side progress {
+  width: 100%;
+  accent-color: #b9d849;
+  margin-bottom: 12px;
+}
+.side button,
+.panel fieldset label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  background: #1c2330;
+  border-radius: 10px;
+  line-height: 1.4;
+}
+.side button[aria-pressed="true"],
+.panel label:has(:checked) {
+  color: #a4dfff;
+  background: #14354c;
+}
+.side a {
+  margin: 12px;
+}
+.panel fieldset {
+  min-width: 0;
+  margin: 24px 0;
+}
+.panel legend {
+  font-weight: 650;
+  font-size: 17px;
+}
+.panel fieldset label {
+  margin-top: 8px;
+  cursor: pointer;
+}
+.panel input[type="radio"] {
+  flex: none;
+}
+.panel [role="status"]:not(:empty) {
+  background: #202d3e;
+  color: #fff;
+  padding: 14px;
+  border-radius: 12px;
+}
+.workspace,
+.guides > div {
+  scroll-margin-top: var(--tecra-header-height, 180px);
+  outline: none;
+}
+.guides {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 50px;
+}
+.guides > div:last-child {
+  --tone: #ffc089;
+}
+.panel ol {
+  list-style: decimal;
+  padding-left: 22px;
+}
+.root li::marker {
+  color: var(--tone);
+  font-weight: bold;
+}
+.certificate {
+  text-align: center;
+  color: #14243b;
+  background:
+    linear-gradient(white, white) padding-box,
+    var(--rit-spectrum) border-box;
+  border: 7px solid transparent;
+  padding: clamp(14px, 3vw, 44px);
+  margin-bottom: 20px;
+}
+.certificate img {
+  margin: 0 auto 16px;
+}
+.certificate h2,
+.certificate p {
+  color: #14243b;
+}
+.certificate h3 {
+  color: #a5268e;
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 3vw, 44px);
+}
+@media (max-width: 850px) {
+  .catalog,
+  .layout,
+  .guides,
+  .fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 13px;
+  }
+  .side button {
+    padding: 9px;
+  }
+  .side progress,
+  .side a,
+  .side small {
+    grid-column: 1/-1;
+  }
+  .catalog button > svg {
+    margin-bottom: 10px;
+  }
+}
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 12mm;
+  }
+  :global(body):has(.certificate)
+    :global(*):not(:has(.certificate), .certificate, .certificate *) {
+    display: none !important;
+  }
+  :global(body):has(.certificate) :global(*):has(.certificate) {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    border: 0 !important;
+    background: white !important;
+  }
+  .root .certificate {
+    min-height: 174mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    print-color-adjust: exact;
+    padding: 8mm;
+    font-size: 14pt;
+    break-inside: avoid;
+    margin: 0;
+  }
+  .root .certificate h3 {
+    font-size: 26pt;
+  }
+  .root .certificate h2 {
+    font-size: 21pt;
+  }
+}
+.root .certificate :is(h2,h3,p) {
+  text-align: center !important;
+  max-width: none;
+  margin-inline: auto;
+}
