@@ -1,3 +1,4 @@
+import { readNavItems } from "@/models/NavItemModel";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
   Faculty,
@@ -12,7 +13,6 @@ import {
   LogoReelSettings,
   Placement,
   Notice,
-  NavItemModel,
   type IFaculty,
   type IEvent,
   type IGalleryImage,
@@ -20,7 +20,6 @@ import {
   type IAssociation,
   type IPlacement,
   type INotice,
-  type INavItem,
 } from "@/models";
 import { facultyData } from "@/data/faculty";
 import { eventsData } from "@/data/events";
@@ -432,7 +431,7 @@ export async function getNavItems(): Promise<DbNavItem[]> {
   try {
     const { isConnected } = await connectToDatabase();
     if (isConnected) {
-      const docs = await NavItemModel.find().sort({ order: 1 }).lean<INavItem[]>();
+      const docs = await readNavItems();
       if (docs && docs.length > 0) {
         return docs.map((doc) => ({
           id: String(doc._id),
