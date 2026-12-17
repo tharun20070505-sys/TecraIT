@@ -48,9 +48,11 @@ export default function AdminMessagesPage() {
     try {
       setLoading(true);
       const res = await fetch("/api/admin/messages");
-      if (res.ok) {
+      if (!res.ok) throw Error();
+      {
         const data = await res.json();
         setMessages(data.messages || []);
+        setFeedback(null);
       }
     } catch (err) {
       console.error("Failed to load messages", err);
@@ -66,7 +68,8 @@ export default function AdminMessagesPage() {
     async function initialLoad() {
       try {
         const res = await fetch("/api/admin/messages");
-        if (res.ok) {
+        if (!res.ok) throw Error();
+        {
           const data = await res.json();
           if (isMounted) {
             setMessages(data.messages || []);
@@ -74,6 +77,7 @@ export default function AdminMessagesPage() {
         }
       } catch (err) {
         console.error("Failed to load messages", err);
+        if (isMounted) setFeedback({ type: "error", text: "Inbox unavailable. Please refresh to retry." });
       } finally {
         if (isMounted) {
           setLoading(false);
@@ -206,11 +210,7 @@ export default function AdminMessagesPage() {
 
   return (
     <div className="flex-1 flex flex-col">
-      <AdminHeader
-        onToggleMobile={() => {}}
-        title="Inquiries & Messages Inbox"
-        subtitle="Manage correspondence from prospective students, academics, and industry partners"
-      />
+      <AdminHeader title="Inquiries" />
 
       <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
         {/* Flash Notifications */}
@@ -313,9 +313,6 @@ export default function AdminMessagesPage() {
           <div className="p-4 border-b border-white/10 flex items-center justify-between text-xs text-sand/60">
             <div>
               Showing <span className="text-sand font-bold">{filteredMessages.length}</span> messages
-            </div>
-            <div className="text-[11px] font-mono text-sand/40">
-              Directly connected to `/api/contact`
             </div>
           </div>
 

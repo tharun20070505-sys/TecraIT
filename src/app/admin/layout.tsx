@@ -1,3 +1,4 @@
+import "./portal.css";
 import type { Metadata } from "next";
 import { AdminRouteFade } from "@/components/admin/AdminRouteFade";
 

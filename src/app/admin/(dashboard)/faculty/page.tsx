@@ -107,17 +107,17 @@ export default function AdminFacultyPage() {
     setEditingId(null);
     setFormData({
       name: "",
-      position: "Assistant Professor",
-      qualification: "M.E., Ph.D.",
-      specialisation: "Computer Networks & Cloud Computing",
-      email: "faculty@sriet.ac.in",
-      contactNumber: "+91 94432 00000",
+      position: "",
+      qualification: "",
+      specialisation: "",
+      email: "",
+      contactNumber: "",
       showEmail: true,
       showContactNumber: true,
       photoUrl: "/images/faculty/avatar-placeholder.png",
       isHod: false,
-      bio: "Faculty member in the Department of Information Technology at Rathinam Institute of Technology.",
-      quote: "Committed to nurturing technical innovation and engineering leadership.",
+      bio: "",
+      quote: "",
       quota: "",
       quotaLabel: "",
       order: faculty.length + 1,
@@ -253,11 +253,7 @@ export default function AdminFacultyPage() {
 
   return (
     <div className="flex-1 flex flex-col">
-      <AdminHeader
-        onToggleMobile={() => {}}
-        title="Faculty Directory Management"
-        subtitle="Manage professors, assistant professors, and technical appointments"
-      />
+      <AdminHeader title="Faculty" />
 
       <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
         {/* Flash Notifications */}

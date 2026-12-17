@@ -172,11 +172,7 @@ export default function AdminNoticesPage() {
 
   return (
     <div className="flex-1 pb-16">
-      <AdminHeader
-        onToggleMobile={() => {}}
-        title="Notices & Announcements"
-        subtitle="Manage flash notices and announcements displayed in the header reel"
-      />
+      <AdminHeader title="Notices" />
 
       <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,48px)),1400px)] mx-auto mt-8 space-y-6">
         {/* Status notification */}
