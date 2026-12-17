@@ -104,15 +104,15 @@ export default function AdminEventsPage() {
       title: "",
       slug: "",
       date: new Date().toISOString().split("T")[0],
-      time: "09:30 AM - 04:30 PM IST",
-      venue: "TECRA High Performance Computing Center, Rathinam Institute of Technology",
-      description: "Comprehensive hands-on technical workshop organized by TECRA Department of IT.",
-      fullContent: "Participants will engage in deep-dive architectural discussions and building real-world software modules.",
+      time: "",
+      venue: "",
+      description: "",
+      fullContent: "",
       posterUrl: "/images/events/placeholder-event.png",
       isUpcoming: true,
       scope: "Department",
       category: "Workshop",
-      registrationUrl: "https://forms.gle/tecra-registration",
+      registrationUrl: "",
     });
     setIsModalOpen(true);
   };
@@ -255,11 +255,7 @@ export default function AdminEventsPage() {
 
   return (
     <div className="flex-1 flex flex-col">
-      <AdminHeader
-        onToggleMobile={() => {}}
-        title="Events & Announcements Management"
-        subtitle="Publish workshops, national symposiums, hackathons, and guest lectures"
-      />
+      <AdminHeader title="Events" />
 
       <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
         {/* Flash Notifications */}

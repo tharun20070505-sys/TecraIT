@@ -247,10 +247,7 @@ export default function AdminITAssociationLogoPage() {
 
   return (
     <div className="flex-1 flex flex-col bg-[#070B18]">
-      <AdminHeader
-        title="Information Technology Association Logo"
-        subtitle="Manage official association emblems, dark theme variants, real size previews, and footer toggles"
-      />
+      <AdminHeader title="Association logo" />
 
       <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
         {/* Navigation & Status */}

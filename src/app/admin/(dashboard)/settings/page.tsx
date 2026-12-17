@@ -257,11 +257,7 @@ export default function AdminSettingsPage() {
 
   return (
     <div className="flex-1 pb-16">
-      <AdminHeader
-        onToggleMobile={() => {}}
-        title="Site Settings & Assets"
-        subtitle="Manage navbar branding, contact pills, brand reel, brochure, and hero imagery"
-      />
+      <AdminHeader title="Site settings" />
 
       <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,48px)),1400px)] mx-auto mt-8 space-y-8">
         {/* Status notification */}

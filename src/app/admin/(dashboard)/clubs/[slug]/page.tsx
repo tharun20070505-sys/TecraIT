@@ -840,7 +840,6 @@ export default function AdminClubDetailPage() {
     <div className="flex-1 flex flex-col bg-[#070B18]">
       <AdminHeader
         title={`${club.name} Management`}
-        subtitle="Configure gallery image reel, student coordinators, and official emblem"
       />
 
       <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">

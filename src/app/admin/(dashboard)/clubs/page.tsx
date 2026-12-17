@@ -89,10 +89,7 @@ export default function AdminClubsPage() {
 
   return (
     <div className="flex-1 flex flex-col bg-[#070B18]">
-      <AdminHeader
-        title="Clubs and Societies Administration"
-        subtitle="Manage technical societies, creative chapters, image reels, and student rosters"
-      />
+      <AdminHeader title="Clubs" />
 
       <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
         {/* Navigation Shortcut Cards */}

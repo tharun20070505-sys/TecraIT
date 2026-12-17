@@ -341,10 +341,7 @@ export default function AdminLogoReelPage() {
 
   return (
     <div className="flex-1 flex flex-col bg-[#070B18]">
-      <AdminHeader
-        title="Club Logo Reel Administration"
-        subtitle="Configure seamless continuous scrolling emblems for Home and Clubs pages"
-      />
+      <AdminHeader title="Logo reel" />
 
       <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
         {/* Navigation & Status Notification */}

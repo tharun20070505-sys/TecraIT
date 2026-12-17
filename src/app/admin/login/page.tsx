@@ -1,17 +1,16 @@
 "use client";
 
-import { useState, Suspense } from "react";
+import { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import {
-  Lock,
-  Mail,
-  ShieldCheck,
+
   Eye,
   EyeOff,
-  AlertCircle,
+
   Loader2,
-  ArrowLeft,
+
 } from "lucide-react";
 
 function LoginForm() {
@@ -25,8 +24,15 @@ function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [remaining, setRemaining] = useState(0);
+  useEffect(() => {
+    if (!remaining) return;
+    const timer = window.setTimeout(() => setRemaining(n => n - 1), 1000);
+    return () => window.clearTimeout(timer);
+  }, [remaining]);
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (remaining || loading) return;
     setError(null);
     setLoading(true);
 
@@ -39,6 +45,11 @@ function LoginForm() {
 
       const data = await res.json();
 
+      if (res.status === 429) {
+        setRemaining(Number(res.headers.get("Retry-After")) || 60);
+        return;
+      }
+      if (res.status === 401) throw Error("Check your email and password, then try again.");
       if (!res.ok) {
         throw new Error(data.error || "Authentication failed. Please verify credentials.");
       }
@@ -54,146 +65,33 @@ function LoginForm() {
     }
   };
 
-  return (
-    <div className="relative min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden bg-[#000000]">
-      {/* Top Bar Navigation Back */}
-      <div className="w-full max-w-md mb-7 flex flex-wrap gap-3 items-center justify-between z-10">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-sand/70 hover:text-gold transition-colors px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-gold/30"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Department Home</span>
-        </Link>
-        <span className="text-[11px] font-mono tracking-widest text-[#b2d9bb] uppercase flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#b2d9bb]" />
-          Auth Node v2.6
-        </span>
+  return <div className="portal-login">
+    <form onSubmit={handleSubmit}>
+      <Image src="/favicon.ico" width={48} height={48} unoptimized alt="Rathinam"/>
+      <p className="portal-label">TECRA · Department of IT</p>
+      <h1>Admin sign in</h1>
+      <label htmlFor="admin-email">Email address</label>
+      <input id="admin-email" type="email" autoComplete="username" autoCapitalize="none"
+        required value={email} onChange={e => setEmail(e.target.value)}/>
+      <label htmlFor="admin-password">Password</label>
+      <div className="relative">
+        <input id="admin-password" type={showPassword ? "text" : "password"} autoComplete="current-password"
+          required value={password} onChange={e => setPassword(e.target.value)}/>
+        <button type="button" aria-label={showPassword ? "Hide password" : "Show password"}
+          onClick={() => setShowPassword(!showPassword)}>
+          {showPassword ? <EyeOff size={19}/> : <Eye size={19}/>}
+        </button>
       </div>
-
-      {/* Login Card */}
-      <div className="relative w-full max-w-md bg-[#15181d] rounded-2xl p-6 sm:p-10 z-10">
-        {/* Department Crest & Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-white/5 mb-4">
-            <ShieldCheck className="w-7 h-7 text-gold" />
-          </div>
-          <h1 className="text-xl sm:text-2xl font-bold font-heading text-sand tracking-tight">
-            TECRA Admin Portal
-          </h1>
-          <p className="text-sm text-sand/80 mt-3">
-            Department of Information Technology, Rathinam Institute of Technology
-          </p>
-        </div>
-
-        {/* Error Alert */}
-        {error && (
-          <div className="mb-5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 flex items-start gap-3 text-red-300 text-xs animate-shake">
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-            <div className="flex-1 leading-relaxed">{error}</div>
-          </div>
-        )}
-
-        {/* Login Form */}
-        <form onSubmit={handleSubmit} className="space-y-6">
-          {/* Email */}
-          <div>
-            <label className="block text-xs font-semibold text-sand/80 mb-1.5">
-              Administrative Username
-            </label>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-sand/40">
-                <Mail className="w-4 h-4" />
-              </div>
-              <input
-                type="text"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Admin username"
-                className="w-full pl-10 pr-4 py-2.5 bg-black/30 border border-white/15 focus:border-gold/60 focus:ring-1 focus:ring-gold/60 rounded-xl text-sand text-sm placeholder:text-sand/30 outline-none transition-all"
-              />
-            </div>
-          </div>
-
-          {/* Password */}
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-semibold text-sand/80">
-                Security Password
-              </label>
-            </div>
-            <div className="relative">
-              <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-sand/40">
-                <Lock className="w-4 h-4" />
-              </div>
-              <input
-                type={showPassword ? "text" : "password"}
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Password"
-                className="w-full pl-10 pr-10 py-2.5 bg-black/30 border border-white/15 focus:border-gold/60 focus:ring-1 focus:ring-gold/60 rounded-xl text-sand text-sm placeholder:text-sand/30 outline-none transition-all"
-              />
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-sand/40 hover:text-sand/80 transition-colors"
-                aria-label={showPassword ? "Hide password" : "Show password"}
-              >
-                {showPassword ? (
-                  <EyeOff className="w-4 h-4" />
-                ) : (
-                  <Eye className="w-4 h-4" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Submit Button */}
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full mt-2 py-3 px-4 bg-gradient-to-r from-gold via-[#e6b866] to-gold hover:from-[#e6b866] hover:to-gold text-midnight font-bold text-sm rounded-xl shadow-lg shadow-gold/20 transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {loading ? (
-              <>
-                <Loader2 className="w-4 h-4 text-midnight" />
-                <span>Authenticating Session...</span>
-              </>
-            ) : (
-              <span>Sign In to Admin Portal</span>
-            )}
-          </button>
-        </form>
-
-        {/* Footer Security Badge */}
-        <div className="mt-6 pt-5 border-t border-white/10 text-center">
-          <p className="text-[11px] text-sand/50 flex items-center justify-center gap-1.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-gold/80" />
-            <span>Encrypted Web Crypto HMAC-SHA256 Session</span>
-          </p>
-        </div>
-      </div>
-    </div>
-  );
+      {error && <p role="alert" className="portal-warning">{error}</p>}
+      <button type="submit" disabled={loading || remaining > 0}>
+        {remaining ? "Try again in " + Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0") :
+          loading ? "Signing in…" : "Sign in"}
+      </button>
+      <Link href="/">Back to website</Link>
+    </form>
+  </div>;
 }
 
 export default function AdminLoginPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#070B18] text-sand">
-          <div className="flex flex-col items-center gap-3">
-            <Loader2 className="w-8 h-8 text-gold" />
-            <span className="text-xs font-mono text-sand/60">
-              Loading security portal...
-            </span>
-          </div>
-        </div>
-      }
-    >
-      <LoginForm />
-    </Suspense>
-  );
+  return <Suspense fallback={<Loader2 className="animate-spin"/>}><LoginForm/></Suspense>;
 }

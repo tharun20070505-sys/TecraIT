@@ -206,11 +206,7 @@ export default function AdminGalleryPage() {
 
   return (
     <div className="flex-1 flex flex-col">
-      <AdminHeader
-        onToggleMobile={() => {}}
-        title="Gallery Media Archival"
-        subtitle="Manage and upload laboratory, hackathon, and campus photographs"
-      />
+      <AdminHeader title="Gallery" />
 
       <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl w-full mx-auto">
         {/* Flash Notifications */}
