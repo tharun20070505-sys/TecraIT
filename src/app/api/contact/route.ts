@@ -111,7 +111,7 @@ export async function POST(req: NextRequest) {
         const fromAddress = process.env.EMAIL_FROM || "inquiries@tecra.sriet.ac.in";
         const { data, error } = await resend.emails.send({
           from: fromAddress,
-          to: ["itdepartment@sriet.ac.in"],
+          to: ["tecrait@sriet.ac.in"],
           replyTo: email,
           subject: `[TECRA Inquiry - ${category}] ${subject}`,
           text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "N/A"}\nCategory: ${category}\n\nMessage:\n${message}`,
@@ -124,7 +124,7 @@ export async function POST(req: NextRequest) {
 
     if (!savedToDb && !emailDispatched) {
       return NextResponse.json(
-        { error: "We could not receive your inquiry. Please email itdepartment@sriet.ac.in directly." },
+        { error: "We could not receive your inquiry. Please email tecrait@sriet.ac.in directly." },
         { status: 503 }
       );
     }
@@ -136,7 +136,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "An unexpected error occurred while processing your message. Please reach out to itdepartment@sriet.ac.in directly.",
+          "An unexpected error occurred while processing your message. Please reach out to tecrait@sriet.ac.in directly.",
       },
       { status: 500 }
     );
