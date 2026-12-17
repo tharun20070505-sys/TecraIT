@@ -439,7 +439,7 @@ export function Navbar({ clubs = [] }: NavbarProps) {
       <div className="tecra-tools">
         <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`}><Phone /><span>{phone}</span></a>
         <a href="mailto:it@rathinam.ac.in"><Mail /><span>it@rathinam.ac.in</span></a>
-        <a href="https://rathinam.global/"><House />Rathinam Home</a>
+        <a href="https://rathinam.global/"><Image src="/favicon.ico" alt="" width={18} height={18} unoptimized />Rathinam Home</a>
         <a href="https://portal.rathinam.in/"><GraduationCap />Student Portal</a>
         <span>NAAC A+</span><span>NBA</span>
         {tneaCode && tneaCode !== "2738" && <span>TNEA {tneaCode}</span>}
