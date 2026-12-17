@@ -24,9 +24,13 @@ type Course = {
   title: string;
   tag: string;
   summary: string;
+  tools?: string;
+  capstone?: string;
+  readings: { title: string; source: Reference }[];
 
   steps: {
     title: string;
+    period?: string;
     text: string;
     sample: string;
     reference: Reference | null;
@@ -49,7 +53,13 @@ type Session = {
   key: string;
   feedback: string[];
 };
-export default function Academy({ courses }: { courses: Course[] }) {
+export default function Academy({
+  courses,
+  original,
+}: {
+  courses: Course[];
+  original: boolean;
+}) {
   const [course, pick] = useState(0);
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
@@ -82,7 +92,7 @@ export default function Academy({ courses }: { courses: Course[] }) {
     notify("");
     try {
       const result = await progress(
-        { name, number, course },
+        { name, number, course, original },
         state ? { step: view, answers } : undefined,
       );
       if ("error" in result) {
@@ -129,11 +139,17 @@ export default function Academy({ courses }: { courses: Course[] }) {
         <small>TECRA · Student learning</small>
         <h1>Learning Centre</h1>
         <p>
-          Complete six lesson checks, a final test and a practical test to earn
-          a personalised certificate.
+          {original
+            ? "Original edition · Resume your six lessons, tests or certificate."
+            : "TECRA Global Skill Academy · Six tracks, each with 12 two-week modules, a knowledge test and a practical test."}
         </p>
         {!state && (
           <div className={s.links}>
+            <Link href={original ? "/learn" : "/learn/original"}>
+              {original
+                ? "Open the 24-week syllabus"
+                : "Previous progress and certificates"}
+            </Link>
             <Link href="/learn/career-guide">
               Career Guide <ArrowRight size={17} aria-hidden />
             </Link>
@@ -168,6 +184,54 @@ export default function Academy({ courses }: { courses: Course[] }) {
           })}
         </div>
       )}
+      {!original && (
+        <section className={s.reading} aria-label="Track syllabus">
+          <small>Proposed supplementary curriculum · 70% practical</small>
+          <h2>{current.title}</h2>
+          <p>{current.tools}</p>
+          <details key={course}>
+            <summary>View all 12 modules and practical assignments</summary>
+            <ol>
+              {current.steps.slice(0, 12).map((t) => (
+                <li key={t.title}>
+                  <small>{t.period}</small>
+                  <b>{t.title}</b>
+                  <p>{t.text}</p>
+                  <strong>Practical</strong> {t.practice}
+                </li>
+              ))}
+            </ol>
+          </details>
+          <p>
+            <b>Capstone</b> · {current.capstone}
+          </p>
+          <details>
+            <summary>Assessment plan and progress reviews</summary>
+            <p>
+              Start with a skills check. Complete a lab or recording every two
+              weeks and review feedback monthly. Use public, synthetic or
+              consented data. The parallel schedule includes three weekly
+              project hours for a total of 26 hours across all tracks.
+            </p>
+            <p>
+              By week 8, demonstrate a mini-project independently. By week 16,
+              explain your choices and correct errors. By week 24, demonstrate
+              your tested capstone and answer questions.
+            </p>
+            <p>
+              Proposed department rubric out of 100 · Practical work and
+              capstone 40 · Subject assessment 20 · Reasoning 15 · Communication
+              15 · Concepts 10.
+            </p>
+            <p>
+              Online completion requires 12 module checks, 4/5 on the knowledge
+              test and 3/3 on the practical test. The online certificate records
+              these checks only. Projects and recordings need separate review.
+              Department credit and certification require approval.
+            </p>
+          </details>
+        </section>
+      )}
       <details className={s.reading} id="resources">
         <summary>Study resources · {current.title}</summary>
         <p>
@@ -177,16 +241,13 @@ export default function Academy({ courses }: { courses: Course[] }) {
           endorsement or certification.
         </p>
         <ol>
-          {current.steps.map(
-            (t) =>
-              t.reference && (
-                <li key={t.title}>
-                  <b>{t.title}</b>
-                  <br />
-                  <Reading source={t.reference} />
-                </li>
-              ),
-          )}
+          {current.readings.map(({ title, source }) => (
+            <li key={title}>
+              <b>{title}</b>
+              <br />
+              <Reading source={source} />
+            </li>
+          ))}
         </ol>
       </details>
       <div id="workspace" tabIndex={-1} className={s.workspace}>
@@ -239,7 +300,7 @@ export default function Academy({ courses }: { courses: Course[] }) {
               name or university number.
             </p>
             <details>
-              <summary>Preview the syllabus</summary>
+              <summary>View online assessment steps</summary>
               <ol>
                 {current.steps.map((t) => (
                   <li key={t.title}>{t.title}</li>
@@ -320,6 +381,7 @@ export default function Academy({ courses }: { courses: Course[] }) {
                     <small>
                       Step {view + 1} of {current.steps.length}
                     </small>
+                    {stage.period && <small>{stage.period}</small>}
                     <h2>{stage.title}</h2>
                     <p>{stage.text}</p>
                     {stage.reference && (
@@ -338,7 +400,7 @@ export default function Academy({ courses }: { courses: Course[] }) {
                     {stage.practice && (
                       <p>
                         <b>
-                          {view === 7 ? "Instructions" : "Try it yourself"}{" "}
+                          {view === current.steps.length - 1 ? "Instructions" : "Try it yourself"}{" "}
                           ·{" "}
                         </b>
                         {stage.practice}
@@ -386,7 +448,7 @@ export default function Academy({ courses }: { courses: Course[] }) {
                         >
                           {busy
                             ? "Checking…"
-                            : view < 6
+                            : view < current.steps.length - 2
                               ? "Check and continue"
                               : "Submit test"}
                         </button>
@@ -423,7 +485,8 @@ export default function Academy({ courses }: { courses: Course[] }) {
                         <p>for completing the self-paced course</p>
                         <h2>{current.title}</h2>
                         <p>
-                          Six lesson checks · Knowledge test · Practical test
+                          {original ? "Six lesson checks" : "12 module checks"}{" "}
+                          · Knowledge test · Practical test
                         </p>
                         <b>
                           {new Date(state.completed).toLocaleDateString(
