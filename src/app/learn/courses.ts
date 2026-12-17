@@ -42,6 +42,18 @@ function lab(title: string, text: string, sample: string, tasks: Task[]) {
     pass: 3,
   };
 }
+function scenario(title: string, sample: string, tasks: Task[]) {
+  return {
+    title: "Practical test · " + title,
+    text: "Use the brief below to complete all three tasks.",
+    sample,
+    practice:
+      "All three answers must be correct. Use the hints to retry if needed.",
+    tasks,
+    pass: 3,
+  };
+}
+// Course positions are part of the progress key. Append new courses.
 export const courses = [
   {
     title: "Python with Machine Learning",
@@ -437,6 +449,471 @@ export const courses = [
             "C · Return the list count",
             "size",
             "Use the number of stored entries.",
+          ),
+        ],
+      ),
+    ],
+  },
+  {
+    title: "Aptitude",
+    tag: "Quantitative · Logical",
+    summary:
+      "Solve placement problems with percentages, work rates, patterns and data interpretation.",
+    guide: "https://www.khanacademy.org/math/arithmetic",
+    steps: [
+      lesson(
+        "Percentages and change",
+        "A percentage compares a part with a base of 100. For growth, divide the change by the original value. A discount instead subtracts a fraction of the listed price.",
+        "A fee falls from ₹800 to ₹680.\nReduction = 120 ÷ 800 × 100 = 15%.",
+        "Calculate the percentage increase needed to return from ₹680 to ₹800. Notice how the base changes.",
+        question(
+          "A batch grows from 40 to 50 students. What is the percentage increase?",
+          ["10%", "25%", "20%"],
+          1,
+          "Divide the increase of 10 by the original 40.",
+        ),
+      ),
+      lesson(
+        "Ratios and proportions",
+        "Add the terms to find the total number of equal parts. Divide the total by that sum, then multiply each term by the value of one part.",
+        "Split 60 seats in a 2 to 3 ratio.\nOne part = 60 ÷ 5 = 12. The groups get 24 and 36 seats.",
+        "Split ₹840 in a 3 to 4 ratio. Check that your shares add up to ₹840.",
+        question(
+          "Divide 72 in the ratio 5 to 3. What is the smaller share?",
+          ["27", "45", "24"],
+          0,
+          "The smaller share gets three of eight parts.",
+        ),
+      ),
+      lesson(
+        "Averages and missing values",
+        "The arithmetic mean is the total divided by the count. Recover the total first when a value is missing. For unequal groups, add their totals before dividing by their combined size.",
+        "Four tests average 75. Three scores total 210.\nMissing score = 4 × 75 − 210 = 90.",
+        "Find the combined average for ten students averaging 60 and twenty averaging 75.",
+        question(
+          "Five numbers average 18. Four sum to 70. Find the fifth.",
+          ["18", "22", "20"],
+          2,
+          "Subtract 70 from five times the mean.",
+        ),
+      ),
+      lesson(
+        "Time, speed and work",
+        "Divide distance by time to find speed. For workers completing the same task independently at constant rates, add fractions of the job per hour, then invert the combined rate.",
+        "A takes 4 hours and B takes 12.\nTogether they finish 1/4 + 1/12 = 1/3 per hour, so they need 3 hours.",
+        "Find the average speed over 150 km in 2 hours and 30 minutes. Convert minutes to hours first.",
+        question(
+          "Two printers each take 8 minutes to print a batch. How long if they split it equally?",
+          ["16 minutes", "4 minutes", "8 minutes"],
+          1,
+          "Twice the rate halves the time.",
+        ),
+      ),
+      lesson(
+        "Patterns and deductions",
+        "Check differences and ratios before guessing a rule. For statements about groups, only draw conclusions supported by every possible case. All A are B does not mean all B are A.",
+        "3, 7, 13, 21 → gaps of 4, 6, 8.\nIf the gaps keep increasing by 2, the next term is 31.",
+        "Draw two nested circles for the claim that all coders are learners. Where can a learner who is not a coder sit?",
+        question(
+          "Every finalist passed the test. Mira is a finalist. What follows?",
+          [
+            "Mira passed",
+            "Mira ranked first",
+            "Every person who passed is a finalist",
+          ],
+          0,
+          "Apply the stated condition in its original direction.",
+        ),
+      ),
+      lesson(
+        "Read tables accurately",
+        "Check units, totals and denominators. The largest count may come from the largest group. Compare rates by dividing successes by attempts in each group.",
+        "Team A passed 18 of 30 tests (60%).\nTeam B passed 16 of 20 tests (80%).",
+        "Calculate the overall pass rate across both teams using total passes and total attempts.",
+        question(
+          "Which group has the highest selection rate?",
+          ["30 of 60", "40 of 100", "18 of 24"],
+          2,
+          "Compare each fraction as a percentage.",
+        ),
+      ),
+      exam([
+        question(
+          "What is 15% of ₹600?",
+          ["₹60", "₹90", "₹120"],
+          1,
+          "Add 10% and 5%.",
+        ),
+        question(
+          "Split 90 in the ratio 4 to 5. Find the larger share.",
+          ["40", "45", "50"],
+          2,
+          "Each part is worth 10.",
+        ),
+        question(
+          "Find the mean of 8, 12 and 16.",
+          ["12", "14", "10"],
+          0,
+          "Divide the sum by three.",
+        ),
+        question(
+          "A bus covers 180 km in 3 hours. Find its average speed.",
+          ["90 km/h", "60 km/h", "45 km/h"],
+          1,
+          "Divide distance by hours.",
+        ),
+        question(
+          "What follows 2, 6, 18, 54 if each term triples?",
+          ["108", "72", "162"],
+          2,
+          "Multiply 54 by three.",
+        ),
+      ]),
+      scenario(
+        "Placement report",
+        "Aptitude test attendance\nSection A · 80 attended, 60 qualified\nSection B · 120 attended, 72 qualified\nEnter numbers only, without percent signs.",
+        [
+          code(
+            "How many students qualified in total?",
+            "132",
+            "Add both qualifying counts.",
+          ),
+          code(
+            "What percentage qualified in Section A?",
+            "75",
+            "Divide 60 by 80 and multiply by 100.",
+          ),
+          code(
+            "What percentage qualified across both sections?",
+            "66",
+            "Divide total qualifiers by total attendance.",
+          ),
+        ],
+      ),
+    ],
+  },
+  {
+    title: "Communication Skills",
+    tag: "Workplace · Interviews",
+    summary:
+      "Practise clear emails, listening, presentations and placement interviews.",
+    guide:
+      "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/index.html",
+    steps: [
+      lesson(
+        "Start with your audience",
+        "Decide what your listener needs to do. Put that action first, then give enough context to act. Replace technical terms with the effect they have on the reader.",
+        "Technical update — The API timed out.\nStudent update — Registration is temporarily unavailable. Please retry at 3 pm.",
+        "Explain a slow website to a developer and then to a student in one sentence each.",
+        question(
+          "Which notice helps a visitor find a relocated workshop?",
+          [
+            "Venue updated",
+            "Please take note",
+            "The workshop has moved to Lab 2, first floor.",
+          ],
+          2,
+          "Give the destination.",
+        ),
+      ),
+      lesson(
+        "Listen and confirm",
+        "Listen for the task, owner and deadline. Restate the request in your own words and ask about any missing detail. Pause for confirmation before acting.",
+        "I’ll prepare the slides by Thursday. Do you want the budget figures included?",
+        "Ask a partner to give you a task. Repeat it back and ask them to correct anything you missed.",
+        question(
+          "Your mentor says ‘send it soon’. What clarifies the deadline?",
+          [
+            "Which day and time do you need it?",
+            "I know what you mean.",
+            "Why the hurry?",
+          ],
+          0,
+          "Ask for the missing detail.",
+        ),
+      ),
+      lesson(
+        "Write a useful email",
+        "Use a searchable subject, a short greeting and a specific request. Include a due date and any link or attachment the reader needs. Check permissions before sending.",
+        "Subject — Review request for demo slides by Friday\nHi Priya, could you review slides 3–5 by noon on Friday? The draft is attached. Thank you, Arun.",
+        "Draft an email asking your project mentor for a 15-minute meeting. Offer two times.",
+        question(
+          "Choose the most useful subject.",
+          ["Urgent", "Approval needed for lab booking by 6 May", "Hello"],
+          1,
+          "Name the action and date.",
+        ),
+      ),
+      lesson(
+        "Present a recommendation",
+        "State the decision you want, support it with one relevant fact and close with a next step. Pause after numbers so listeners can process them.",
+        "Let’s add a second help desk. Yesterday 40 students waited over 20 minutes. Can we trial it on Monday?",
+        "Deliver a 30-second proposal. Ask a listener what decision they understood.",
+        question(
+          "Which statement provides measurable evidence?",
+          [
+            "It felt slow.",
+            "Everyone knows.",
+            "Median wait time rose from 5 to 12 minutes.",
+          ],
+          2,
+          "Look for a specific comparison.",
+        ),
+      ),
+      lesson(
+        "Give constructive feedback",
+        "Describe a particular event and its impact. Ask for the other perspective before suggesting a specific change. Discuss conduct without labelling a person.",
+        "The demo started before the test finished, so we missed an error. Could we add a test checkpoint?",
+        "Rewrite ‘You never communicate’ using an observation and one request.",
+        question(
+          "Which response keeps the discussion constructive?",
+          [
+            "You always forget.",
+            "The link was missing. Could you add it to the agenda?",
+            "This is hopeless.",
+          ],
+          1,
+          "Describe the problem and a fix.",
+        ),
+      ),
+      lesson(
+        "Answer behavioural questions",
+        "Use the STAR structure. Give the situation and task briefly, describe your own action and finish with the result. Use numbers only when you can explain how you measured them.",
+        "Our demo failed on mobile. I had to fix the layout. I tested three screen widths and adjusted the grid. All three passed the retest.",
+        "Record a one-minute answer about a real challenge. Check that you explain your own contribution.",
+        question(
+          "Which STAR element explains what changed?",
+          ["Result", "Situation", "Task"],
+          0,
+          "Finish with the outcome.",
+        ),
+      ),
+      exam([
+        question(
+          "What should guide your choice of vocabulary?",
+          ["Audience knowledge", "Message length alone", "Font size"],
+          0,
+          "Consider who is reading.",
+        ),
+        question(
+          "How can you confirm a spoken instruction?",
+          [
+            "Interrupt",
+            "Paraphrase and ask for confirmation",
+            "Change the subject",
+          ],
+          1,
+          "Check understanding.",
+        ),
+        question(
+          "What makes an email request actionable?",
+          ["A long greeting", "All capitals", "A task and deadline"],
+          2,
+          "Tell the reader what and when.",
+        ),
+        question(
+          "Which phrase identifies a personal action?",
+          [
+            "I wrote the test script.",
+            "The team was busy.",
+            "We had a deadline.",
+          ],
+          0,
+          "Look for an individual contribution.",
+        ),
+        question(
+          "How should a proposal end?",
+          ["An unrelated story", "A clear next step", "A second introduction"],
+          1,
+          "Ask for a decision or action.",
+        ),
+      ]),
+      scenario(
+        "Coordinate a project demo",
+        "You lead a group demo on Friday at 2 pm in Lab 3. Sam must check the projector by noon on Thursday. A teammate missed the meeting.",
+        [
+          question(
+            "Choose the most informative subject.",
+            ["Update", "Friday demo in Lab 3 at 2 pm", "Important news"],
+            1,
+            "Include the event, place and time.",
+          ),
+          question(
+            "Delegate the equipment check.",
+            [
+              "Someone should check it.",
+              "Sam, check everything soon.",
+              "Sam, could you test the projector by noon Thursday?",
+            ],
+            2,
+            "State owner, task and deadline.",
+          ),
+          question(
+            "Confirm the missed handover.",
+            [
+              "Could you confirm the demo time and flag any conflicts?",
+              "You should have attended.",
+              "No need to reply.",
+            ],
+            0,
+            "Invite a response without blame.",
+          ),
+        ],
+      ),
+    ],
+  },
+  {
+    title: "American English Communication",
+    tag: "US English · Speaking",
+    summary:
+      "Practise American English listening, pronunciation, everyday conversation and professional calls.",
+    guide: "https://learningenglish.voanews.com/",
+    steps: [
+      lesson(
+        "Introductions and small talk",
+        "In many US workplaces, a short greeting and a simple question open a conversation. Adjust the tone to the setting. Give your name, role and one relevant detail.",
+        "Hi, I’m Maya. I’m the new software intern. What are you working on this week?",
+        "Introduce yourself in twenty seconds. Follow up with a question about the other person’s work.",
+        question(
+          "A new colleague says ‘How’s it going?’ Choose a friendly reply.",
+          [
+            "Pretty well, thanks. How about you?",
+            "At the office.",
+            "It goes by bus.",
+          ],
+          0,
+          "This is usually a greeting.",
+        ),
+      ),
+      lesson(
+        "Listen for stressed syllables",
+        "Many American English speakers stress the first syllable of the noun REcord and the second syllable of the verb reCORD. A stressed syllable often sounds longer and clearer. Accents vary across regions.",
+        "Please record the meeting and keep a record of the decisions.",
+        "Say the sentence slowly, then naturally. Tap once on the strongest syllable in each use of record.",
+        question(
+          "In ‘record the call’, which syllable usually carries the main stress in record?",
+          ["First", "Second", "Neither"],
+          1,
+          "Here record is a verb.",
+        ),
+      ),
+      lesson(
+        "Connected speech and contractions",
+        "In casual speech, words can blend together. Listen for contractions such as I’ll and we’ve. In many US accents, the t in water can sound like a quick soft d. Focus on understanding and clarity rather than copying an accent.",
+        "I’ll bring some water. We’ve got a long meeting today.",
+        "Repeat the example with the contractions expanded, then compare the rhythm.",
+        question(
+          "What does ‘we’ve finished’ mean?",
+          ["We will finish", "We are finishing", "We have finished"],
+          2,
+          "Expand the contracted auxiliary.",
+        ),
+      ),
+      lesson(
+        "US vocabulary and dates",
+        "A US colleague may say elevator for lift, ZIP code for postal code and résumé for a job application summary. Numeric dates often use month before day. Spell out the month when coordinating across countries.",
+        "Let’s meet by the elevator on July eighth at ten in the morning.",
+        "Rewrite 09/12/2027 using the US convention and spell out the month.",
+        question(
+          "How is 04/07/2027 read in US month-day-year order?",
+          ["April 7, 2027", "July 4, 2027", "April 7, 2007"],
+          0,
+          "Read the first number as the month.",
+        ),
+      ),
+      lesson(
+        "Polite requests and clarification",
+        "Use could or would to soften a request. If audio drops, name what you missed and ask for a repeat. Read back dates, numbers and names to check accuracy.",
+        "Could you repeat the last four digits? I heard five, seven, two, nine. Is that right?",
+        "Ask a partner to read a number. Confirm it digit by digit and request a correction.",
+        question(
+          "Which phrase politely asks someone to slow down?",
+          [
+            "You talk too fast.",
+            "Could you say that a little more slowly?",
+            "What?",
+          ],
+          1,
+          "Make a specific, courteous request.",
+        ),
+      ),
+      lesson(
+        "Meetings across time zones",
+        "US time zones differ, and many observe daylight saving. Include the date and time zone, and send a calendar invitation. In a meeting, ‘circle back’ usually means return to an issue later.",
+        "Let’s circle back on Tuesday at ten a.m. Eastern time. I’ll send a calendar invite.",
+        "Practise closing a call with a decision, a named owner and a follow-up time.",
+        question(
+          "What does ‘circle back’ mean here?",
+          ["Cancel the meeting", "Change seats", "Return to the topic later"],
+          2,
+          "Think of a follow-up.",
+        ),
+      ),
+      exam([
+        question(
+          "Which US term means lift in a building?",
+          ["Elevator", "Sidewalk", "Lobby"],
+          0,
+          "Think of moving between floors.",
+        ),
+        question(
+          "What does ‘I’ll call’ mean?",
+          ["I called", "I will call", "I am calling now"],
+          1,
+          "Expand the contraction.",
+        ),
+        question(
+          "Which date is unambiguous internationally?",
+          ["03/04/27", "04/03/27", "March 4, 2027"],
+          2,
+          "Spell out the month.",
+        ),
+        question(
+          "Which word is a noun in ‘Keep a record’?",
+          ["record", "keep", "a"],
+          0,
+          "Identify the thing being kept.",
+        ),
+        question(
+          "Which meeting detail helps remote colleagues convert the time?",
+          ["Job title", "Time zone", "Office floor"],
+          1,
+          "A clock time alone can mean different moments.",
+        ),
+      ]),
+      scenario(
+        "Handle a client call",
+        "Hi, this is Alex from Boston. Could we move our review to May sixth at two p.m. Eastern time? Please send the updated résumé before the call.",
+        [
+          question(
+            "What time should go in the invitation?",
+            [
+              "May 6 at 2 pm Pacific",
+              "June 5 at 2 pm Eastern",
+              "May 6 at 2 pm Eastern",
+            ],
+            2,
+            "Match the month, day and zone.",
+          ),
+          question(
+            "Choose a suitable response.",
+            [
+              "May 6 at 2 pm Eastern works. I’ll update the invite.",
+              "Maybe next month.",
+              "What review?",
+            ],
+            0,
+            "Confirm the proposed change.",
+          ),
+          question(
+            "Which action is still due?",
+            [
+              "Send a résumé after the call",
+              "Send the updated résumé before the call",
+              "Cancel the review",
+            ],
+            1,
+            "Check the last sentence.",
           ),
         ],
       ),

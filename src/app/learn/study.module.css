@@ -85,10 +85,12 @@
     ),
     #10141c;
 }
-.catalog button:first-child {
+.catalog button:first-child,
+.catalog button:nth-child(5) {
   --tone: #ff994c;
 }
-.catalog button:last-child {
+.catalog button:nth-child(3),
+.catalog button:nth-child(6) {
   --tone: #c4da56;
 }
 .catalog button:hover,
@@ -323,8 +325,11 @@
     font-size: 21pt;
   }
 }
-.root .certificate :is(h2,h3,p) {
+.root .certificate :is(h2, h3, p) {
   text-align: center !important;
   max-width: none;
   margin-inline: auto;
+}
+.catalog button:nth-child(4) {
+  --tone: #f195da;
 }

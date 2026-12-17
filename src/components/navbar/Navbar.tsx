@@ -76,7 +76,7 @@ const ITEM_META: Record<string, { desc: string }> = {
   "/about#laboratories":          { desc: "Computing labs and research facilities" },
   "/about#advisory-board":        { desc: "Industry and academic advisors" },
   "/student-life/it-association": { desc: "Student body governing technical initiatives" },
-  "/learn": { desc: "Programming courses, certificates and career guides" },
+  "/learn": { desc: "Programming, aptitude, communication and certificates" },
   "/quiz": { desc: "Daily coding challenges and technical assessments" },
   "/alumni":                      { desc: "Alumni network and graduate stories" },
   "/achievements":                { desc: "Awards, competitions and student laurels" },

@@ -68,7 +68,7 @@ export default async function HomePage() {
         <div>
           <small>Self-paced courses</small>
           <h2>Learning Centre</h2>
-          <p>Python with machine learning, JavaScript and Java. Earn completion certificates and prepare for placements.</p>
+          <p>Practise programming, aptitude, communication skills and American English. Earn course certificates.</p>
         </div>
         <Link href="/learn" className={quiz.action}>Explore courses <ArrowRight size={18} /></Link>
       </div>

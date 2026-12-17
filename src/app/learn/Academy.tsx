@@ -1,7 +1,17 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { BrainCircuit, Braces, Coffee, ArrowRight, Award } from "lucide-react";
+import {
+  BrainCircuit,
+  Braces,
+  Coffee,
+  Calculator,
+  MessagesSquare,
+  Headphones,
+  ArrowRight,
+  Award,
+} from "lucide-react";
+import Listen from "./Listen";
 import { progress } from "./actions";
 import s from "./study.module.css";
 
@@ -19,7 +29,14 @@ type Course = {
     pass: number;
   }[];
 };
-const icons = [BrainCircuit, Braces, Coffee];
+const icons = [
+  BrainCircuit,
+  Braces,
+  Coffee,
+  Calculator,
+  MessagesSquare,
+  Headphones,
+];
 type Session = {
   step: number;
   completed?: string;
@@ -249,7 +266,7 @@ export default function Academy({ courses }: { courses: Course[] }) {
                   </button>
                 )}
                 <a href={current.guide} target="_blank" rel="noreferrer">
-                  Official documentation ↗
+                  Study resources ↗
                 </a>
               </div>
               <div className={s.panel}>
@@ -271,6 +288,8 @@ export default function Academy({ courses }: { courses: Course[] }) {
                         <code>{stage.sample}</code>
                       </pre>
                     )}
+                    {current.title === "American English Communication" &&
+                      stage.sample && <Listen key={view} text={stage.sample} />}
                     {stage.practice && (
                       <p>
                         <b>

@@ -1,9 +1,9 @@
 import { courses } from "./courses";
 import Academy from "./Academy";
 export const metadata = {
-  title: "Learning Centre | Python with ML, JavaScript and Java",
+  title: "Learning Centre | Programming, Aptitude and Communication",
   description:
-    "Study programming with guided lessons, assessments, practical tests and personalised completion certificates.",
+    "Study programming, aptitude, communication skills and American English with guided lessons, assessments, practical tests and personalised completion certificates.",
 };
 export default function Learn() {
   return (
