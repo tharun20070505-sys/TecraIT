@@ -3,25 +3,21 @@ import { verifySession, COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
 import { NavItemModel } from "@/models";
 import { defaultNavItems } from "@/lib/db-data";
-import type { INavItem } from "@/models/NavItemModel";
+import { createHash } from "node:crypto";
+import { readNavItems } from "@/models/NavItemModel";
 
 /** Seed the collection with defaults if it is empty (first run). */
 async function ensureSeeded() {
-  const count = await NavItemModel.countDocuments();
-  if (count === 0) {
-    await NavItemModel.insertMany(
-      defaultNavItems.map((n, i) => ({
-        label: n.label,
-        href: n.href,
-        type: n.type,
-        autoSource: n.autoSource ?? null,
-        children: n.children,
-        order: n.order ?? i + 1,
-        visible: n.visible,
-        isSystem: n.isSystem,
-      }))
-    );
-  }
+  if (await NavItemModel.exists({})) return;
+
+  // Concurrent first requests must address the same eight records.
+  await NavItemModel.bulkWrite(defaultNavItems.map(({ id, ...item }) => ({
+    updateOne: {
+      filter: { _id: createHash("sha256").update(id).digest("hex").slice(0, 24) },
+      update: { $setOnInsert: { ...item, autoSource: item.autoSource ?? undefined } },
+      upsert: true,
+    },
+  })));
 }
 
 // ─── GET /api/admin/nav-items ─────────────────────────────────────────────────
@@ -30,7 +26,7 @@ export async function GET() {
     const { isConnected } = await connectToDatabase();
     if (isConnected) {
       await ensureSeeded();
-      const docs = await NavItemModel.find().sort({ order: 1 }).lean<INavItem[]>();
+      const docs = await readNavItems();
       const items = docs.map((doc) => ({
         id: String(doc._id),
         label: doc.label,
@@ -168,7 +164,7 @@ export async function PUT(req: NextRequest) {
 
     await NavItemModel.bulkWrite(bulkOps);
 
-    const updated = await NavItemModel.find().sort({ order: 1 }).lean<INavItem[]>();
+    const updated = await readNavItems();
     return NextResponse.json({
       items: updated.map((doc) => ({
         id: String(doc._id),

@@ -50,3 +50,16 @@ const NavItemSchema = new Schema<INavItem>(
 export const NavItemModel: Model<INavItem> =
   mongoose.models.NavItem ||
   mongoose.model<INavItem>("NavItem", NavItemSchema);
+
+// Earlier first-load races left multiple copies of the built-in links.
+// Prefer the last edited copy, including edits that hide an item.
+export async function readNavItems() {
+  const docs = await NavItemModel.find().sort({ updatedAt: -1, _id: 1 }).lean<INavItem[]>();
+  const seen = new Set<string>();
+  return docs.filter(item => {
+    if (!item.isSystem) return true;
+    if (seen.has(item.href)) return false;
+    seen.add(item.href);
+    return true;
+  }).sort((a, b) => a.order - b.order);
+}
