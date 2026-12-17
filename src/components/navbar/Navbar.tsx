@@ -42,6 +42,9 @@ function useNavItems(clubs: Club[]): DbNavItem[] {
   const activeClubs = clubs.length > 0 ? clubs : clubsData;
 
   return items.map((item) => {
+    if (item.href === "/student-life" && item.type === "dropdown" && !item.children?.some(child => child.href === "/quiz")) {
+      return {...item, children: [...(item.children ?? []), {label:"Technical Quiz Zone", href:"/quiz", order:6, visible:true}]};
+    }
     if (item.href === "/about" && item.type === "dropdown" && !item.children?.some(child => child.href === "/curriculum")) {
       return {...item, children: [...(item.children ?? []), {label:"IT Curriculum", href:"/curriculum", order:6, visible:true}]};
     }
@@ -69,6 +72,7 @@ const ITEM_META: Record<string, { desc: string }> = {
   "/about#laboratories":          { desc: "Computing labs and research facilities" },
   "/about#advisory-board":        { desc: "Industry and academic advisors" },
   "/student-life/it-association": { desc: "Student body governing technical initiatives" },
+  "/quiz": { desc: "Daily coding challenges and technical assessments" },
   "/alumni":                      { desc: "Alumni network and graduate stories" },
   "/achievements":                { desc: "Awards, competitions and student laurels" },
   "/placements":                  { desc: "Recruitment records and career statistics" },

@@ -1,0 +1,229 @@
+.zone,
+.invite {
+  width: min(92%, 1160px);
+  margin: auto;
+  color: #edf2fa;
+  padding-block: clamp(32px, 5vw, 72px);
+}
+.zone small,
+.invite small {
+  color: #ff8697;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+}
+.zone h1,
+.invite h2 {
+  font-size: clamp(32px, 4vw, 58px);
+  color: white;
+  letter-spacing: -0.05em;
+  font-weight: 750;
+  line-height: 1.1;
+  margin: 12px 0;
+}
+.zone p,
+.invite p {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #bbc6d6;
+}
+.modes,
+.layout {
+  display: grid;
+  gap: 16px;
+}
+.modes {
+  grid-template-columns: repeat(4, 1fr);
+  margin: 32px 0 20px;
+}
+.modes button,
+.zone form,
+.zone aside {
+  border: 1px solid #303642;
+  border-radius: 20px;
+  background: #11151c;
+  padding: clamp(16px, 2.2vw, 32px);
+  text-align: left;
+}
+.modes button {
+  --ink: #79e4c8;
+  color: #bbc6d6;
+  font-size: 14px;
+  cursor: pointer;
+}
+.modes button:nth-child(2) {
+  --ink: #88bcff;
+}
+.modes button:nth-child(3) {
+  --ink: #ffbe76;
+}
+.modes button:nth-child(4) {
+  --ink: #d3abff;
+}
+.modes svg {
+  color: var(--ink);
+}
+.modes strong {
+  display: block;
+  font-size: 18px;
+  line-height: 1.25;
+  margin: 16px 0 5px;
+  color: white;
+}
+.modes button:hover,
+.modes button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: linear-gradient(
+    130deg,
+    color-mix(in srgb, var(--ink) 20%, #10151b),
+    #10151b
+  );
+}
+.layout {
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  align-items: start;
+}
+.zone form {
+  scroll-margin-top: 200px;
+  outline: none;
+}
+.zone h2,
+.zone h3 {
+  color: white;
+  font-size: 26px;
+  font-weight: bold;
+  letter-spacing: -0.03em;
+  margin: 8px 0;
+}
+.zone progress {
+  width: 100%;
+  height: 8px;
+  accent-color: #79e4c8;
+}
+.zone fieldset {
+  min-width: 0;
+  margin: 28px 0;
+  border-bottom: 1px solid #303642;
+  padding-bottom: 24px;
+}
+.zone legend {
+  font-size: 18px;
+  color: white;
+  font-weight: 650;
+  margin-bottom: 10px;
+}
+.zone pre {
+  padding: 18px;
+  border-radius: 12px;
+  color: #93edda;
+  background: #060a11;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  margin: 6px 0 14px;
+}
+.zone label,
+.zone input[type="text"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #191f29;
+  border-radius: 10px;
+  margin: 6px 0;
+  font-size: 15px;
+  border: 1px solid #343b48;
+  color: white;
+  cursor: pointer;
+}
+.zone input[type="text"] {
+  width: 100%;
+  cursor: text;
+}
+.zone input {
+  accent-color: #74dec9;
+  flex-shrink: 0;
+}
+.zone label:has(:checked) {
+  border-color: #74dec9;
+  background: #173332;
+}
+.zone .feedback {
+  margin-top: 14px;
+  color: #ffbd91;
+}
+.zone .feedback[data-correct="true"] {
+  color: #86ecd3;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 22px;
+  background: #c91435;
+  color: white;
+  border-radius: 12px;
+  font-weight: 700;
+  margin-top: 14px;
+  cursor: pointer;
+}
+.action:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.action:hover:not(:disabled) {
+  background: #a10e2a;
+  color: white;
+}
+.zone aside p {
+  margin: 14px 0;
+  font-size: 14px;
+}
+.rank {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #323947;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.rank b {
+  color: #80e6cf;
+}
+.invite {
+  width: min(calc(100% - 2 * var(--content-gutter)), 1320px);
+  background:
+    radial-gradient(ellipse at right bottom, #143b52, transparent 65%), #121620;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding: clamp(24px, 4vw, 60px);
+  border: 1px solid #ffffff24;
+}
+.invite h2 {
+  font-size: clamp(30px, 3.3vw, 46px);
+}
+.invite .action {
+  background: white;
+  color: #111722;
+  margin: 0;
+}
+@media (max-width: 850px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .modes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .modes strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .modes button {
+    padding: 14px;
+  }
+}

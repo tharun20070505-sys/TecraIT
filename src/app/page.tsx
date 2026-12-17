@@ -1,3 +1,6 @@
+import Link from "next/link";
+import quiz from "./quiz/zone.module.css";
+import { ArrowRight } from "lucide-react";
 import { Suspense } from "react";
 import { CurriculumLab } from "@/components/common/CurriculumLab";
 import styles from "./home.module.css";
@@ -60,6 +63,15 @@ export default async function HomePage() {
 
       {/* Prominent, centered TNEA counselling information */}
       <TneaCounsellingHighlight />
+
+      <div className={quiz.invite} id="technical-quiz">
+        <div>
+          <small>Student challenges</small>
+          <h2>Technical Quiz Zone</h2>
+          <p>Programming quizzes, daily coding challenges, leaderboards and technical assessments.</p>
+        </div>
+        <Link href="/quiz" className={quiz.action}>Start practising <ArrowRight size={18} /></Link>
+      </div>
 
       <CurriculumLab />
 
