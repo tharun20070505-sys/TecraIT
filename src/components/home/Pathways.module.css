@@ -534,3 +534,8 @@
 .options .track:hover { border-color: var(--accent); }
 .split .photo .badge { color: #fff; background: #10151ddb; border: 1px solid #ffffff50; }
 .left .detail { border: 1px solid #ffffff20; background: #11151c; }
+
+.split .photo {
+  border-radius: 0 28px 28px 28px;
+  clip-path: polygon(0 16%, 22% 0, 100% 0, 100% 100%, 0 100%);
+}

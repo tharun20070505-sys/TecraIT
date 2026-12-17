@@ -15,3 +15,16 @@
     contain-intrinsic-block-size: auto 640px;
   }
 }
+
+.campusFrames :global(.reel-marquee-track) > div[tabindex] {
+  border-radius: 70px 14px 14px 14px;
+}
+.campusFrames :global(.reel-marquee-track) > div[tabindex]:nth-child(4n+2) {
+  border-radius: 50% 50% 14px 14px / 32% 32% 14px 14px;
+}
+.campusFrames :global(.reel-marquee-track) > div[tabindex]:nth-child(4n+3) {
+  border-radius: 14px 80px 14px 14px;
+}
+.campusFrames :global(.reel-marquee-track) > div[tabindex]:nth-child(4n) {
+  border-radius: 50px 50px 14px 14px;
+}
