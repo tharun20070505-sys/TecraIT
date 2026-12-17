@@ -42,16 +42,16 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Department of Information Technology, Rathinam Institute of Technology" }],
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://tecra.sriet.ac.in"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://tecra-sriet.vercel.app"
   ),
   alternates: {
-    canonical: "/",
+    canonical: "./",
   },
   openGraph: {
     title: "TECRA - Department of Information Technology - Rathinam Institute of Technology",
     description:
       "Department of Information Technology, Rathinam Institute of Technology. Advancing computing education and student innovation.",
-    url: "https://tecra.sriet.ac.in",
+    url: "./",
     siteName: "TECRA IT | Rathinam Institute of Technology",
     locale: "en_IN",
     type: "website",
@@ -72,6 +72,7 @@ export const metadata: Metadata = {
     images: ["/images/hero/sriet-campus.png"],
     creator: "@srietofficial",
   },
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
   robots: {
     index: true,
     follow: true,

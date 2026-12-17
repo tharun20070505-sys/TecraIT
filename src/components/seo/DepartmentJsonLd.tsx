@@ -1,7 +1,7 @@
 import { siteSettings } from "@/data/site";
 
 export function DepartmentJsonLd() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecra.sriet.ac.in";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecra-sriet.vercel.app";
 
   const jsonLd = {
     "@context": "https://schema.org",

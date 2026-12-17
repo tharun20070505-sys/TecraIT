@@ -1,6 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createHash, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
+import { createHash, timingSafeEqual, scrypt } from "node:crypto";
 import { authConfigured, signSession, COOKIE_NAME } from "@/lib/auth";
+
+const deriveKey = promisify(scrypt);
+
+async function matchesPassword(password: string, configured: string) {
+  if (configured.startsWith("scrypt:")) {
+    if (!/^scrypt:[a-f0-9]{32}:[a-f0-9]{128}$/.test(configured)) return false;
+    const [, salt, hash] = configured.split(":");
+    const key = await deriveKey(password, Buffer.from(salt, "hex"), 64) as Buffer;
+    return timingSafeEqual(key, Buffer.from(hash, "hex"));
+  }
+  return timingSafeEqual(
+    createHash("sha256").update(password).digest(),
+    createHash("sha256").update(configured).digest()
+  );
+}
 
 // Per-instance backstop. Bound memory even when clients rotate addresses.
 const attempts = new Map<string, { failures: number; until: number }>();
@@ -25,7 +41,7 @@ export async function POST(req: NextRequest) {
     if (!authConfigured() || !seedEmail || !seedPassword) {
       return NextResponse.json({ error: "Administrative access unavailable" }, { status: 503 });
     }
-    if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
+    if (typeof email !== "string" || typeof password !== "string" || !email || !password || password.length > 1024) {
       return NextResponse.json(
         { error: "Email and password are required" },
         { status: 400 }
@@ -38,10 +54,7 @@ export async function POST(req: NextRequest) {
         createHash("sha256").update(trimmedEmail).digest(),
         createHash("sha256").update(seedEmail.trim().toLowerCase()).digest()
       );
-    const passwordMatches = timingSafeEqual(
-        createHash("sha256").update(password).digest(),
-        createHash("sha256").update(seedPassword).digest()
-      );
+    const passwordMatches = await matchesPassword(password, seedPassword);
 
     if (!isAuthorized || !passwordMatches) {
       if (attempts.size >= 10000) attempts.delete(attempts.keys().next().value!);

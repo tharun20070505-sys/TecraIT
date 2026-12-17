@@ -13,7 +13,7 @@ interface BreadcrumbsProps {
 
 export function Breadcrumbs({ items, theme = "dark" }: BreadcrumbsProps) {
   const isDark = theme === "dark";
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecra.sriet.ac.in";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecra-sriet.vercel.app";
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",

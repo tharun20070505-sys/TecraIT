@@ -402,7 +402,7 @@ export default function SystemHealthPage() {
                   </div>
                   <div className="font-semibold text-sand mt-0.5 flex items-center gap-1.5">
                     <Globe className="w-3.5 h-3.5 text-gold" />
-                    <span>tecra.sriet.ac.in</span>
+                    <span>tecra-sriet.vercel.app</span>
                   </div>
                 </div>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald/10 text-emerald">
