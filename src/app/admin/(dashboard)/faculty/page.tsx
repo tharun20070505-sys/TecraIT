@@ -45,6 +45,7 @@ export default function AdminFacultyPage() {
     name: "",
     position: "Assistant Professor",
     qualification: "",
+      joinedDate: "",
     specialisation: "",
     email: "",
     contactNumber: "",
@@ -109,6 +110,7 @@ export default function AdminFacultyPage() {
       name: "",
       position: "",
       qualification: "",
+      joinedDate: "",
       specialisation: "",
       email: "",
       contactNumber: "",
@@ -131,6 +133,7 @@ export default function AdminFacultyPage() {
       name: member.name,
       position: member.position,
       qualification: member.qualification,
+      joinedDate: member.joinedDate || "",
       specialisation: member.specialisation,
       email: member.email || "",
       contactNumber: member.contactNumber || "",
@@ -391,7 +394,7 @@ export default function AdminFacultyPage() {
                             </div>
                             <div className="text-[11px] text-sand/50 flex items-center gap-1 mt-0.5">
                               <GraduationCap className="w-3 h-3 text-gold/70" />
-                              <span>{member.qualification}</span>
+                              <span>{member.qualification}{member.joinedDate && " · Joined " + member.joinedDate}</span>
                             </div>
                           </div>
                         </div>
@@ -405,7 +408,16 @@ export default function AdminFacultyPage() {
                         </div>
                       </td>
 
-                      {/* Specialisation */}
+                      <label className="text-xs text-sand/80">Joining date (DD.MM.YYYY)
+                  <input className="mt-1 w-full px-3 py-2 bg-black/40 border border-white/15 rounded-xl text-sand"
+                    placeholder="DD.MM.YYYY" value={formData.joinedDate}
+                    onChange={e => setFormData({ ...formData, joinedDate: e.target.value })}/>
+                </label>
+                <label className="text-xs text-sand/80">Category
+                  <input className="mt-1 w-full px-3 py-2 bg-black/40 border border-white/15 rounded-xl text-sand"
+                    value={formData.quota} onChange={e => setFormData({ ...formData, quota: e.target.value })}/>
+                </label>
+                {/* Specialisation */}
                       <td className="py-3.5 px-4 max-w-xs">
                         <div className="truncate text-sand/70 text-[11px]" title={member.specialisation}>
                           {member.specialisation}
@@ -539,12 +551,20 @@ export default function AdminFacultyPage() {
                   />
                 </div>
 
+                <label className="text-xs text-sand/80">Joining date (DD.MM.YYYY)
+                  <input className="mt-1 w-full px-3 py-2 bg-black/40 border border-white/15 rounded-xl text-sand"
+                    placeholder="DD.MM.YYYY" value={formData.joinedDate}
+                    onChange={e => setFormData({ ...formData, joinedDate: e.target.value })}/>
+                </label>
+                <label className="text-xs text-sand/80">Category
+                  <input className="mt-1 w-full px-3 py-2 bg-black/40 border border-white/15 rounded-xl text-sand"
+                    value={formData.quota} onChange={e => setFormData({ ...formData, quota: e.target.value })}/>
+                </label>
                 {/* Specialisation */}
                 <div>
-                  <label className="block text-xs font-semibold text-sand/80 mb-1">Specialisation *</label>
+                  <label className="block text-xs font-semibold text-sand/80 mb-1">Specialisation</label>
                   <input
                     type="text"
-                    required
                     value={formData.specialisation}
                     onChange={(e) => setFormData({ ...formData, specialisation: e.target.value })}
                     placeholder="e.g. Deep Learning & Edge AI"

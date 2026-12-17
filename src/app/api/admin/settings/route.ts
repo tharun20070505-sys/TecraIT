@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { verifySession, COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
@@ -13,6 +14,9 @@ export async function GET() {
         const response = NextResponse.json({
           settings: {
             tneaCode: doc.tneaCode ?? siteSettings.tneaCode ?? "2738",
+            officeEmail: doc.officeEmail || siteSettings.departmentOffice.email,
+            officeAddress: doc.officeAddress || siteSettings.departmentOffice.address,
+            officeHours: doc.officeHours || siteSettings.departmentOffice.officeHours,
             officePhone: doc.officePhone ?? siteSettings.officePhone ?? "",
             highlightPillText: doc.highlightPillText ?? siteSettings.highlightPillText ?? "",
             brochurePdfUrl: doc.brochurePdfUrl ?? siteSettings.brochurePdfUrl ?? "",
@@ -27,7 +31,7 @@ export async function GET() {
             brandReel: doc.brandReel ?? siteSettings.brandReel ?? [],
           },
         });
-        response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
+        response.headers.set("Cache-Control", "no-store");
         return response;
       }
     }
@@ -39,6 +43,9 @@ export async function GET() {
   const response = NextResponse.json({
     settings: {
       tneaCode: siteSettings.tneaCode ?? "2738",
+      officeEmail: siteSettings.departmentOffice.email,
+      officeHours: siteSettings.departmentOffice.officeHours,
+      officeAddress: siteSettings.departmentOffice.address,
       officePhone: siteSettings.officePhone ?? "",
       highlightPillText: siteSettings.highlightPillText ?? "",
       brochurePdfUrl: siteSettings.brochurePdfUrl ?? "",
@@ -53,7 +60,7 @@ export async function GET() {
       brandReel: siteSettings.brandReel ?? [],
     },
   });
-  response.headers.set("Cache-Control", "public, s-maxage=300, stale-while-revalidate=3600");
+  response.headers.set("Cache-Control", "no-store");
   return response;
 }
 
@@ -68,7 +75,7 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const {
       tneaCode,
-      officePhone,
+      officePhone, officeEmail, officeHours, officeAddress,
       highlightPillText,
       brochurePdfUrl,
       srietLogoSrc,
@@ -87,6 +94,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    if ((officeEmail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(officeEmail)) ||
+        (brochurePdfUrl && !/^(?:\/(?!\/)|https:\/\/)/i.test(brochurePdfUrl))) {
+      return NextResponse.json({ error: "Invalid email or brochure URL" }, { status: 400 });
+    }
     const validatedSeconds = heroTextSeconds !== undefined
       ? Math.max(2, Math.min(6, Number(heroTextSeconds) || 3))
       : undefined;
@@ -95,6 +106,9 @@ export async function POST(req: NextRequest) {
       {},
       {
         ...(tneaCode !== undefined && { tneaCode }),
+        ...(officeEmail !== undefined && { officeEmail }),
+        ...(officeHours !== undefined && { officeHours }),
+        ...(officeAddress !== undefined && { officeAddress }),
         ...(officePhone !== undefined && { officePhone }),
         ...(highlightPillText !== undefined && { highlightPillText }),
         ...(brochurePdfUrl !== undefined && { brochurePdfUrl }),
@@ -108,6 +122,8 @@ export async function POST(req: NextRequest) {
       { upsert: true, new: true }
     ).lean();
 
+    revalidatePath("/");
+    revalidatePath("/contact");
     return NextResponse.json({
       success: true,
       settings: {

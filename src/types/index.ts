@@ -178,6 +178,7 @@ export interface CareerPath {
 }
 
 export interface FacultyMember {
+  joinedDate?: string;
   id: string;
   name: string;
   position: string;

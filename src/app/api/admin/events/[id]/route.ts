@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { verifySession, COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
@@ -19,6 +20,7 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
   try {
     const { id } = await params;
     const body = await req.json();
+    if (typeof body.registrationUrl === "string") body.registerUrl = body.registrationUrl;
 
     const { isConnected } = await connectToDatabase();
     if (!isConnected) {
@@ -41,6 +43,10 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ error: "Event not found" }, { status: 404 });
     }
 
+    revalidatePath("/events");
+    revalidatePath("/");
+    revalidatePath("/sitemap.xml");
+    revalidatePath("/events/[slug]", "page");
     return NextResponse.json({ success: true, event: updated });
   } catch (err: unknown) {
     console.error("[Event Update Error]", err);
@@ -71,6 +77,10 @@ export async function DELETE(req: NextRequest, { params }: RouteParams) {
       await Event.findOneAndDelete({ slug: id });
     }
 
+    revalidatePath("/events");
+    revalidatePath("/");
+    revalidatePath("/sitemap.xml");
+    revalidatePath("/events/[slug]", "page");
     return NextResponse.json({ success: true, message: "Event removed" });
   } catch (err: unknown) {
     console.error("[Event Delete Error]", err);

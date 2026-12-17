@@ -21,7 +21,8 @@ import {
   type IPlacement,
   type INotice,
 } from "@/models";
-import { facultyData } from "@/data/faculty";
+import { facultyData } from "@/data/roster";
+import { websiteImported } from "./website-import";
 import { eventsData } from "@/data/events";
 import { galleryItems } from "@/data/gallery";
 import { clubsData } from "@/data/clubs";
@@ -49,13 +50,15 @@ export async function getFaculty(): Promise<FacultyMember[]> {
     const { isConnected } = await connectToDatabase();
     if (isConnected) {
       const docs = await Faculty.find().sort({ isHod: -1, order: 1 }).lean<IFaculty[]>();
-      if (docs && docs.length > 0) {
+      if (docs.length || await websiteImported()) {
         return docs.map((doc) => ({
           id: String(doc._id),
           name: doc.name,
           position: doc.position,
           qualification: doc.qualification,
-          specialisation: doc.specialisation,
+          joinedDate: doc.joinedDate || "",
+          quote: doc.quote || "",
+          specialisation: doc.specialisation || "",
           email: doc.email || "",
           contactNumber: doc.contactNumber || "",
           showEmail: doc.showEmail ?? true,
@@ -84,7 +87,7 @@ export async function getEvents(): Promise<EventItem[]> {
     const { isConnected } = await connectToDatabase();
     if (isConnected) {
       const docs = await Event.find().sort({ date: -1 }).lean<IEvent[]>();
-      if (docs && docs.length > 0) {
+      if (docs.length || await websiteImported()) {
         return docs.map((doc) => ({
           id: String(doc._id),
           title: doc.title,
@@ -133,6 +136,7 @@ export async function getEventBySlug(slug: string): Promise<EventItem | null> {
           registrationUrl: doc.registerUrl,
         };
       }
+      if (await websiteImported()) return null;
     }
   } catch (err) {
     console.warn(`[Data Access] Event (${slug}) DB query error, using static fallback:`, err);
@@ -148,7 +152,7 @@ export async function getGalleryItems(): Promise<GalleryItem[]> {
     const { isConnected } = await connectToDatabase();
     if (isConnected) {
       const docs = await GalleryImage.find().sort({ order: 1, date: -1 }).lean<IGalleryImage[]>();
-      if (docs && docs.length > 0) {
+      if (docs.length || await websiteImported()) {
         return docs.map((doc) => ({
           id: String(doc._id),
           title: doc.title,
@@ -524,4 +528,12 @@ export async function getLogoReelData(): Promise<{
       linkEnabled: true,
     },
   };
+}
+
+// Only return the department-approved public fields to the client.
+export async function getDirectory() {
+  const staff = await getFaculty();
+  return staff.map(({ id, name, qualification, position, joinedDate, quota }) => ({
+    id, name, qualification, position, joinedDate: joinedDate || "", category: quota,
+  }));
 }

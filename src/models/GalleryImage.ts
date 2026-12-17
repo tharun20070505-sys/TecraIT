@@ -17,7 +17,7 @@ const GalleryImageSchema = new Schema<IGalleryImage>(
     imageUrl: { type: String, required: true },
     category: { type: String, required: true, index: true },
     caption: { type: String, default: "" },
-    date: { type: String, required: true },
+    date: { type: String, default: "" },
     order: { type: Number, default: 0 },
   },
   { timestamps: true }

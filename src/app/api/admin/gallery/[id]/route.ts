@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { verifySession, COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
@@ -32,6 +33,7 @@ export async function DELETE(req: NextRequest, { params }: RouteParams) {
       await GalleryImage.findOneAndDelete({ $or: [{ id }, { title: id }] });
     }
 
+    revalidatePath("/gallery");
     return NextResponse.json({ success: true, message: "Photograph removed" });
   } catch (err: unknown) {
     console.error("[Gallery Delete Error]", err);

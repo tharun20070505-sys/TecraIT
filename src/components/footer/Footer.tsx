@@ -1,5 +1,6 @@
 "use client";
 
+import { usePublicSettings } from "@/components/common/useTneaCode";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -12,6 +13,7 @@ import { Stagger } from "@/components/common/Stagger";
 import { useState, useEffect } from "react";
 
 export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
+  const { office } = usePublicSettings();
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
   const [assocLogo, setAssocLogo] = useState<{
@@ -49,7 +51,7 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
     return null;
   }
 
-  const office = siteSettings.departmentOffice;
+
   const isPhoneMissing =
     !office.phone ||
     office.phone.includes("CONTENT") ||

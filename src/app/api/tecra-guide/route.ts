@@ -1,15 +1,17 @@
-import { faculty } from "@/data/teaching";
-import { siteSettings, programOverview } from "@/data/site";
+import { getDirectory } from "@/lib/db-data";
+import { getOffice } from "@/lib/public-settings";
+import { programOverview } from "@/data/site";
 import { aboutData } from "@/data/about";
 import { groups } from "@/data/curriculum";
 import { getClubs, getEvents, getPlacementBatches, getAssociationData, getGalleryItems } from "@/lib/db-data";
 
 export async function GET() {
+  const faculty = await getDirectory();
   const rows: string[][] = [];
   function add(keys: string, answer: string, path: string) {
     if (answer) rows.push([keys, answer, path]);
   }
-  const office = siteSettings.departmentOffice;
+  const office = await getOffice();
   add("contact email phone telephone mobile call mail number", office.email + " · " + office.phone, "/contact");
   add("location address directions office campus where located", [office.room, office.block, office.address].join(", "), "/contact");
   add("office hours timings open working time", office.officeHours, "/contact");

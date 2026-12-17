@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { verifySession, COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
@@ -43,6 +44,7 @@ export async function PUT(req: NextRequest, { params }: RouteParams) {
       return NextResponse.json({ error: "Faculty member not found" }, { status: 404 });
     }
 
+    revalidatePath("/faculty");
     return NextResponse.json({ success: true, faculty: updated });
   } catch (err: unknown) {
     console.error("[Faculty Update Error]", err);
@@ -74,6 +76,7 @@ export async function DELETE(req: NextRequest, { params }: RouteParams) {
       await Faculty.findOneAndDelete(query);
     }
 
+    revalidatePath("/faculty");
     return NextResponse.json({ success: true, message: "Faculty member removed" });
   } catch (err: unknown) {
     console.error("[Faculty Delete Error]", err);

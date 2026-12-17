@@ -11,13 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default async function GalleryPage() {
-  const existing = await getGalleryItems();
-  const additions: typeof existing = [
-    { id: "coorg-temple-group", title: "Student Trip – Temple Visit", category: "Events", caption: "Students and staff gathered at the temple entrance.", date: "", imageUrl: "/images/gallery/coorg-temple-group.webp" },
-    { id: "coorg-student-group", title: "Coorg Student Trip", category: "Events", caption: "Department students together in Coorg.", date: "", imageUrl: "/images/gallery/coorg-student-group.webp" },
-    { id: "tecra-association-artwork", title: "TECRA Association Artwork", category: "Clubs", caption: "TECRA dragon and phoenix emblem.", date: "", imageUrl: "/images/gallery/tecra-association-artwork.webp" },
-  ];
-  const items = [...additions, ...existing.filter((item) => !additions.some((added) => added.imageUrl === item.imageUrl || added.id === item.id))];
+  const items = await getGalleryItems();
 
   return (
     <div className="w-full bg-ivory text-text">

@@ -34,6 +34,7 @@ export default function AdminSettingsPage() {
 
   // Settings State
   const [tneaCode, setTneaCode] = useState("2738");
+  const [office, setOffice] = useState({ officeEmail: "", officeHours: "", officeAddress: "" });
   const [officePhone, setOfficePhone] = useState("");
   const [highlightPillText, setHighlightPillText] = useState("");
   const [brochurePdfUrl, setBrochurePdfUrl] = useState("");
@@ -70,6 +71,7 @@ export default function AdminSettingsPage() {
           if (ignore) return;
           const s = data.settings || {};
           setTneaCode(s.tneaCode || "2738");
+          setOffice({ officeEmail: s.officeEmail || "", officeAddress: s.officeAddress || "", officeHours: s.officeHours || "" });
           setOfficePhone(s.officePhone || "");
           setHighlightPillText(s.highlightPillText || "");
           setBrochurePdfUrl(s.brochurePdfUrl || "");
@@ -106,6 +108,7 @@ export default function AdminSettingsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           tneaCode,
+          ...office,
           officePhone,
           highlightPillText,
           brochurePdfUrl,
@@ -330,20 +333,28 @@ export default function AdminSettingsPage() {
               </span>
             </div>
 
+            {(["officeEmail", "officeHours", "officeAddress"] as const).map(key => (
+              <label key={key} className="block font-semibold text-sand">
+                {{officeEmail:"Public office email",officeHours:"Office hours",officeAddress:"Office address"}[key]}
+                <input type={key === "officeEmail" ? "email" : "text"} value={office[key]}
+                  className="mt-2 w-full px-3 py-2 bg-deep-navy border border-sand/25 rounded text-white"
+                  onChange={e => setOffice({ ...office, [key]: e.target.value })}/>
+              </label>
+            ))}
             {/* Pill 2: Office Phone */}
             <div className="space-y-2">
               <label className="block font-semibold text-sand">
-                Pill 2: Office Phone Number (&quot;Call us&quot;)
+                Office phone number
               </label>
               <input
                 type="text"
-                placeholder="e.g. +91 422 269 7799 (Leave empty to hide)"
+                placeholder="e.g. +91 422 269 7799"
                 value={officePhone}
                 onChange={(e) => setOfficePhone(e.target.value)}
                 className="w-full px-3.5 py-2.5 bg-deep-navy border border-sand/25 rounded-[2px] text-white outline-none focus:border-gold font-mono text-[13px]"
               />
               <span className="text-[12px] text-sand/60 block">
-                Rule: No invented numbers. Hidden if left blank.
+                Leave blank to use the department’s published number.
               </span>
             </div>
 

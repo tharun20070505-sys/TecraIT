@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { verifySession, COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
@@ -28,6 +29,7 @@ export async function POST(req: NextRequest) {
       name,
       position,
       qualification,
+      joinedDate,
       specialisation,
       email,
       contactNumber,
@@ -42,9 +44,9 @@ export async function POST(req: NextRequest) {
       order,
     } = body;
 
-    if (!name || !position || !qualification || !specialisation) {
+    if (!name || !position || !qualification) {
       return NextResponse.json(
-        { error: "Name, position, qualification, and specialisation are required." },
+        { error: "Name, position and qualification are required." },
         { status: 400 }
       );
     }
@@ -61,6 +63,7 @@ export async function POST(req: NextRequest) {
       name,
       position,
       qualification,
+      joinedDate,
       specialisation,
       email: email || "",
       contactNumber: contactNumber || "",
@@ -75,6 +78,7 @@ export async function POST(req: NextRequest) {
       order: Number(order) || 0,
     });
 
+    revalidatePath("/faculty");
     return NextResponse.json({ success: true, faculty: newFaculty }, { status: 201 });
   } catch (err: unknown) {
     console.error("[Faculty Create Error]", err);
