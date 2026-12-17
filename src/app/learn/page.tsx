@@ -1,9 +1,10 @@
+import { references } from "./references";
 import { courses } from "./courses";
 import Academy from "./Academy";
 export const metadata = {
-  title: "Learning Centre | Python with ML, JavaScript and Java",
+  title: "Learning Centre | Programming, Aptitude and Communication",
   description:
-    "Study programming with guided lessons, assessments, practical tests and personalised completion certificates.",
+    "Study programming, aptitude, communication skills and American English with guided lessons, assessments, practical tests and personalised completion certificates.",
 };
 export default function Learn() {
   return (
@@ -12,6 +13,7 @@ export default function Learn() {
         ...c,
         steps: c.steps.map((step) => ({
           ...step,
+          reference: references[step.title] ?? null,
           tasks: step.tasks.map(({ prompt, choices }) => ({ prompt, choices })),
         })),
       }))}
