@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import frames from "./Frames.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
@@ -55,14 +56,16 @@ export function CareerOpportunitiesSection() {
               </Link>
             </div>
           </div>
-          <figure className={s.photo}>
-            <Image
-              src="/images/pathways/studio.webp"
-              alt="Illustration of students working on a robot arm in an engineering studio"
-              fill
-              sizes="(min-width: 1000px) 40vw, 100vw"
-              unoptimized
-            />
+          <figure className={`${s.photo} ${frames.figure}`}>
+            <div className={frames.bloom}>
+              <Image
+                src="/images/pathways/studio.webp"
+                alt="Illustration of students working on a robot arm in an engineering studio"
+                fill
+                sizes="(min-width: 1000px) 40vw, 100vw"
+                unoptimized
+              />
+            </div>
             <figcaption>
               <span className={s.badge}>Project portfolio</span>
               <p>

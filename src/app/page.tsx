@@ -92,9 +92,7 @@ export default async function HomePage() {
             description="Explore our laboratories, technical symposiums, research studios, and student community spaces."
           />
 
-          <div className={styles.campusFrames}>
-            <ImageReel images={homeReelImages} aspectRatio="video" />
-          </div>
+          <ImageReel images={homeReelImages} aspectRatio="video" />
         </div>
       </section>
     </div>

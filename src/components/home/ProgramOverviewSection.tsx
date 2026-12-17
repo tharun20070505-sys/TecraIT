@@ -1,6 +1,7 @@
 import type { ProgramOverview } from "@/types";
 import { AcademicSection } from "./AcademicSection";
 import s from "./Academics.module.css";
+import frames from "./Frames.module.css";
 import Image from "next/image";
 import Link from "next/link";
 const values: Record<string, string> = {
@@ -39,14 +40,16 @@ export function ProgramOverviewSection({
             Explore the curriculum →
           </Link>
         </div>
-        <figure className={s.photo}>
-          <Image
-            fill
-            unoptimized
-            src="/images/pathways/library.webp"
-            alt="Illustration of a wood-panelled university library and study hall"
-            sizes="(min-width:1000px) 40vw,100vw"
-          />
+        <figure className={`${s.photo} ${frames.figure}`}>
+          <div className={frames.cell}>
+            <Image
+              fill
+              unoptimized
+              src="/images/pathways/library.webp"
+              alt="Illustration of a wood-panelled university library and study hall"
+              sizes="(min-width:1000px) 40vw,100vw"
+            />
+          </div>
           <figcaption>
             <span>8 semesters</span>
             <p>

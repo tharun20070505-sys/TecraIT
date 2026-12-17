@@ -1,6 +1,7 @@
 import type { WhyItCard } from "@/types";
 import { AcademicSection } from "./AcademicSection";
 import s from "./Academics.module.css";
+import frames from "./Frames.module.css";
 import Image from "next/image";
 import {
   Layers,
@@ -23,14 +24,16 @@ export function WhyITSection({ cards }: { cards: WhyItCard[] }) {
         first service to connecting sensors and deploying applications.
       </p>
       <div className={s.split}>
-        <figure className={s.photo}>
-          <Image
-            fill
-            unoptimized
-            src="/images/pathways/computing.webp"
-            alt="Illustration of a modern computing lab with student workstations"
-            sizes="(min-width:1000px) 40vw,100vw"
-          />
+        <figure className={`${s.photo} ${frames.figure}`}>
+          <div className={frames.star}>
+            <Image
+              fill
+              unoptimized
+              src="/images/pathways/computing.webp"
+              alt="Illustration of a modern computing lab with student workstations"
+              sizes="(min-width:1000px) 40vw,100vw"
+            />
+          </div>
           <figcaption>
             <span>Hands-On Labs</span>
             <p>

@@ -567,12 +567,3 @@
 @media (max-width: 620px) {
   .split .pillars { gap: 12px; }
 }
-
-/* Keep the caption edge shallow on both portrait and landscape crops. */
-.split .photo:first-child {
-  border-radius: 50% 50% 24px 24px / 32% 32% 24px 24px;
-}
-.split .photo:last-child {
-  border-radius: 24px 46% 24px 12% / 24px 34% 24px 10%;
-  padding-left: max(8%, 24px);
-}
