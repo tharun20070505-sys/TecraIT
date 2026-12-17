@@ -59,7 +59,7 @@ export const siteSettings: SiteSettings = {
     room: "IT Department Block, Level 2",
     block: "Academic Block B",
     address: "Athipalayam, Coimbatore, Tamil Nadu 641110, India",
-    email: "itdepartment@sriet.ac.in",
+    email: "tecrait@sriet.ac.in",
     phone: "+91 422 269 7799",
     officeHours: "Monday to Friday, 8:45 AM to 4:45 PM",
   },

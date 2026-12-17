@@ -1,9 +1,7 @@
 import mongoose from "mongoose";
 
 const MONGODB_URI =
-  process.env.DATABASE_URL ||
-  process.env.MONGODB_URI ||
-  "mongodb://localhost:27017/tecra_it";
+  process.env.MONGODB_URI?.trim() || process.env.DATABASE_URL?.trim();
 
 interface MongooseCache {
   conn: typeof mongoose | null;
@@ -27,6 +25,7 @@ export async function connectToDatabase(): Promise<{
   isConnected: boolean;
   error?: string;
 }> {
+  if (!MONGODB_URI) return { isConnected: false, error: "Database not configured" };
   if (cached.conn && cached.conn.connection.readyState === 1) {
     return { isConnected: true };
   }
@@ -38,6 +37,8 @@ export async function connectToDatabase(): Promise<{
   if (!cached.promise) {
     const opts: mongoose.ConnectOptions = {
       maxPoolSize: 5,
+      maxIdleTimeMS: 60000,
+      dbName: "tecra_it",
       bufferCommands: false,
       serverSelectionTimeoutMS: 4000,
       connectTimeoutMS: 5000,
@@ -48,10 +49,6 @@ export async function connectToDatabase(): Promise<{
       .then((m) => m)
       .catch((err) => {
         cached.promise = null;
-        console.warn(
-          "[MongoDB] Connection skipped or failed, using local resilient fallback data:",
-          err?.message || err
-        );
         throw err;
       });
   }
@@ -59,9 +56,8 @@ export async function connectToDatabase(): Promise<{
   try {
     cached.conn = await cached.promise;
     return { isConnected: true };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Database connection failed";
-    return { isConnected: false, error: message };
+  } catch {
+    return { isConnected: false, error: "Database connection failed" };
   }
 }
 

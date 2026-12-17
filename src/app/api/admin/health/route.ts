@@ -73,8 +73,8 @@ export async function GET(req: NextRequest) {
       database: {
         status: dbStatus,
         latencyMs: dbLatency,
-        engine: "MongoDB Atlas M0 / Mongoose 8",
-        host: process.env.DATABASE_URL
+        engine: "MongoDB Atlas M0 / Mongoose 9",
+        host: process.env.MONGODB_URI ? "MongoDB (configured)" : process.env.DATABASE_URL
           ? process.env.DATABASE_URL.includes("@")
             ? "Atlas Cluster (Sanitized)"
             : "localhost:27017"

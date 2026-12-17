@@ -42,6 +42,10 @@ for (const configured of [false, true]) {
     const me = "/api/admin/me";
     const upload = "/api/admin/upload";
     await check(me, 401);
+    await check("/admin", 307);
+    await check("/api/admin/health", 401);
+    await check("/api/admin/messages", 401);
+    await check(login, configured ? 400 : 503, post(null));
     await check(upload, 401, { method: "POST" });
     await check(login, configured ? 401 : 503, post({ email, password: "wrong" }));
     if (!configured) continue;
@@ -55,12 +59,16 @@ for (const configured of [false, true]) {
     const body = new FormData();
     body.append("file", new Blob(["invalid"], { type: "image/png" }), "test.png");
     await check(upload, 400, { method: "POST", headers, body });
+    for (let n = 0; n < 5; n++) await check(login, 401, post({email,password:"wrong"}));
+    await check(login, 429, post({email,password:"wrong"}));
     const logout = await check("/api/admin/logout", 200, { method: "POST", headers });
     assert.match(logout.headers.get("set-cookie"), /Max-Age=0/i);
     await check("/api/contact", 400, post({}));
-    await check("/api/contact", 503, post({
+    await check("/api/contact", 400, {...post({}),body:"{"});
+    const unavailable = await check("/api/contact", 503, post({
       name: "Smoke test", email, subject: "Local test", message: "No delivery expected.",
     }));
+    assert.match((await unavailable.json()).error, /tecrait@sriet\.ac\.in/);
   } finally {
     if (server.exitCode === null) {
       const ended = once(server, "exit");

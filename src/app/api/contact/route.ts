@@ -15,7 +15,7 @@ const MAX_REQUESTS_PER_WINDOW = 5;
 
 // Validation Schema
 const contactSchema = z.object({
-  name: z.string().min(2, "Full name must be at least 2 characters").max(100),
+  name: z.string().trim().min(2, "Full name must be at least 2 characters").max(100),
   email: z.string().email("Please provide a valid institutional or personal email"),
   phone: z
     .string()
@@ -25,8 +25,8 @@ const contactSchema = z.object({
   category: z
     .enum(["General", "Admissions", "Academics", "Placements", "Alumni", "Collaboration"])
     .default("General"),
-  subject: z.string().min(3, "Subject must be at least 3 characters").max(150),
-  message: z.string().min(10, "Please provide a detailed inquiry message (at least 10 characters)").max(3000),
+  subject: z.string().trim().min(3, "Subject must be at least 3 characters").max(150),
+  message: z.string().trim().min(10, "Please provide a detailed inquiry message (at least 10 characters)").max(3000),
   // Anti-spam honeypot (should be empty if sent by human)
   website_hp: z.string().max(0, "Spam detected").optional().or(z.literal("")),
 });
@@ -38,6 +38,9 @@ export async function POST(req: NextRequest) {
     const ip = forwardedFor ? forwardedFor.split(",")[0].trim() : "127.0.0.1";
     const now = Date.now();
 
+    if (rateLimitMap.size >= 10000 && !rateLimitMap.has(ip)) {
+      rateLimitMap.delete(rateLimitMap.keys().next().value!);
+    }
     const rateData = rateLimitMap.get(ip);
     if (rateData) {
       if (now - rateData.firstRequestTime < RATE_LIMIT_WINDOW_MS) {
@@ -102,7 +105,7 @@ export async function POST(req: NextRequest) {
     }
 
     // 4. Send Email Notification via Resend (if key provided)
-    const emailApiKey = process.env.EMAIL_API_KEY;
+    const emailApiKey = process.env.EMAIL_API_KEY || process.env.RESEND_API_KEY;
     let emailDispatched = false;
 
     if (emailApiKey && emailApiKey.startsWith("re_")) {
@@ -111,12 +114,13 @@ export async function POST(req: NextRequest) {
         const fromAddress = process.env.EMAIL_FROM || "inquiries@tecra.sriet.ac.in";
         const { data, error } = await resend.emails.send({
           from: fromAddress,
-          to: ["itdepartment@sriet.ac.in"],
+          to: ["tecrait@sriet.ac.in"],
           replyTo: email,
           subject: `[TECRA Inquiry - ${category}] ${subject}`,
           text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "N/A"}\nCategory: ${category}\n\nMessage:\n${message}`,
         });
         emailDispatched = Boolean(data?.id && !error);
+        if (error) console.warn("[Contact API] Resend rejected delivery", error.name);
       } catch {
         console.warn("[Contact API] Resend email dispatch failed");
       }
@@ -124,7 +128,7 @@ export async function POST(req: NextRequest) {
 
     if (!savedToDb && !emailDispatched) {
       return NextResponse.json(
-        { error: "We could not receive your inquiry. Please email itdepartment@sriet.ac.in directly." },
+        { error: "We could not receive your inquiry. Please email tecrait@sriet.ac.in directly." },
         { status: 503 }
       );
     }
@@ -136,7 +140,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "An unexpected error occurred while processing your message. Please reach out to itdepartment@sriet.ac.in directly.",
+          "An unexpected error occurred while processing your message. Please reach out to tecrait@sriet.ac.in directly.",
       },
       { status: 500 }
     );
