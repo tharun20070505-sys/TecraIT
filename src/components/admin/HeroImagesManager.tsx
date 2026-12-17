@@ -19,7 +19,7 @@ interface ReadabilityResult {
 
 type FocalTarget = "desktop" | "mobile";
 
-const MAX_FILE_SIZE = 8 * 1024 * 1024;
+const MAX_FILE_SIZE = 4 * 1024 * 1024;
 const MAX_ACTIVE_IMAGES = 8;
 const DEFAULT_OVERLAY_MINIMUM = 0.7;
 
@@ -139,7 +139,7 @@ export function HeroImagesManager() {
     const warnings: string[] = [];
     for (const file of files) {
       if (file.size > MAX_FILE_SIZE) {
-        throw new Error(`${file.name} is larger than 8 MB`);
+        throw new Error(`${file.name} is larger than 4 MB`);
       }
       if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
         throw new Error(`${file.name} is not a JPG, PNG, or WebP image`);
@@ -169,13 +169,15 @@ export function HeroImagesManager() {
         throw new Error(`You can have at most ${MAX_ACTIVE_IMAGES} active hero images. Choose inactive uploads or deactivate an image first.`);
       }
       setUploading(true);
-      const formData = new FormData();
-      files.forEach((file) => formData.append("files", file));
-      formData.append("active", String(uploadActive));
-      const response = await fetch("/api/admin/hero-slides", { method: "POST", body: formData });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Image upload failed");
-      setSuccess(`${data.slides.length} hero image${data.slides.length === 1 ? "" : "s"} uploaded and converted to WebP.`);
+      for (const file of files) {
+        const formData = new FormData();
+        formData.append("files", file);
+        formData.append("active", String(uploadActive));
+        const response = await fetch("/api/admin/hero-slides", { method: "POST", body: formData });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "Image upload failed");
+      }
+      setSuccess(`${files.length} hero image${files.length === 1 ? "" : "s"} uploaded and converted to WebP.`);
       await load();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Image upload failed");
@@ -316,7 +318,7 @@ export function HeroImagesManager() {
           </div>
 
           <div className="rounded-[3px] border border-sand/15 bg-deep-navy/70 p-3 text-xs leading-relaxed text-sand/80">
-            JPG, PNG, or WebP; maximum 8 MB each. Recommended: 2400 by 1350, 16:9, at least 1920 pixels wide. Uploads are EXIF-stripped, resized to responsive WebP variants, and given a blur placeholder.
+            JPG, PNG, or WebP; maximum 4 MB each. Recommended: 2400 by 1350, 16:9, at least 1920 pixels wide. Uploads are EXIF-stripped, resized to responsive WebP variants, and given a blur placeholder.
           </div>
 
           {dimensionWarnings.length > 0 && (

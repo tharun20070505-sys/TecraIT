@@ -217,11 +217,6 @@ export default function AdminClubDetailPage() {
     }
     setUploadProgress(initialProgress);
 
-    const formData = new FormData();
-    for (let i = 0; i < files.length; i++) {
-      formData.append("files", files[i]);
-    }
-
     // Progress simulation
     const interval = setInterval(() => {
       setUploadProgress((prev) => {
@@ -234,18 +229,17 @@ export default function AdminClubDetailPage() {
     }, 150);
 
     try {
-      const res = await fetch(`/api/admin/clubs/${slug}/images`, {
-        method: "POST",
-        body: formData,
-      });
-
-      clearInterval(interval);
-      const json = await res.json();
-
-      if (!res.ok) {
-        throw new Error(json.error || "Image upload failed");
+      let count = 0;
+      for (const file of Array.from(files)) {
+        if (file.size > 4 * 1024 * 1024) throw new Error("Choose photos up to 4 MB each.");
+        const formData = new FormData();
+        formData.append("files", file);
+        const res = await fetch(`/api/admin/clubs/${slug}/images`, { method: "POST", body: formData });
+        const result = await res.json();
+        if (!res.ok) throw new Error(result.error || "Image upload failed");
+        count += result.uploadedCount;
       }
-
+      clearInterval(interval);
       // Complete progress
       const finalProgress: { [key: string]: number } = {};
       for (let i = 0; i < files.length; i++) {
@@ -255,7 +249,7 @@ export default function AdminClubDetailPage() {
 
       setStatusMessage({
         type: "success",
-        text: `Successfully uploaded ${json.createdCount} image${json.createdCount === 1 ? "" : "s"}.`,
+        text: `Successfully uploaded ${count} image${count === 1 ? "" : "s"}.`,
       });
 
       // Reload images
@@ -1001,7 +995,7 @@ export default function AdminClubDetailPage() {
                   Continuous Scrolling Image Reel
                 </h2>
                 <p className="text-xs text-sand/60">
-                  Upload up to 30 photos in JPG, PNG or WebP format up to 8 MB each. Recommended 1600 by 1000 pixels.
+                  Upload up to 30 photos in JPG, PNG or WebP format up to 4 MB each. Recommended 1600 by 1000 pixels.
                 </p>
               </div>
 

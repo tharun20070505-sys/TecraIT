@@ -48,8 +48,7 @@ export async function PUT(
       const buffer = Buffer.from(await file.arrayBuffer());
       const processed = await validateAndProcessClubImage(buffer, `clubs/${slug}`);
 
-      // Delete old file
-      await deleteUploadedFile(existing.url);
+      const oldUrl = existing.url;
 
       existing.url = processed.url;
       existing.blurDataUrl = processed.blurDataUrl;
@@ -61,6 +60,7 @@ export async function PUT(
       if (caption !== null) existing.caption = caption.trim();
 
       await existing.save();
+      await deleteUploadedFile(oldUrl);
 
       await logAuditAction({
         actorEmail: session.email,
@@ -149,11 +149,8 @@ export async function DELETE(
 
     const before = doc.toObject();
 
-    // 1. Unlink file from disk
-    await deleteUploadedFile(doc.url);
-
-    // 2. Remove document from DB
     await ClubImage.deleteOne({ _id: id });
+    await deleteUploadedFile(doc.url);
 
     // 3. Log Audit
     await logAuditAction({

@@ -16,6 +16,15 @@ function words(s:string) {
     .split(/[^a-z0-9]+/).filter(Boolean).map(w=>w.replace(/s$/,""));
 }
 
+async function refreshGuide(rows: { current: Row[] }, expires: { current: number }) {
+  if(!rows.current.length || Date.now()>expires.current){
+    const res=await fetch("/api/tecra-guide",{signal:AbortSignal.timeout(10000)});
+    if(!res.ok) throw Error();
+    rows.current=await res.json();
+    expires.current=Date.now()+300000;
+  }
+}
+
 function reply(question:string, rows:Row[], code:string):Row {
   const nameQuery = question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
   if ((/\btecra\b/.test(nameQuery) && /\b(mean|means|meaning|full ?form|stands? for|expand|expansion|acronym|tag ?line|motto|slogan)\b/.test(nameQuery))
@@ -64,12 +73,7 @@ export default function AskTecra(){
     if(input.current) input.current.value="";
     let result:Row;
     try {
-      if(!rows.current.length || Date.now()>expires.current){
-        const res=await fetch("/api/tecra-guide",{signal:AbortSignal.timeout(10000)});
-        if(!res.ok) throw Error();
-        rows.current=await res.json();
-        expires.current=Date.now()+300000;
-      }
+      await refreshGuide(rows, expires);
       result=reply(q,rows.current,code);
     } catch {result=["","I couldn't load the department guide. Please try again or contact the office.","/contact"]}
     setLog(old=>[...old.slice(-19),[q,result[1],result[2]] as Row]);

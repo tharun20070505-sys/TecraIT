@@ -1,16 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { verifySession, COOKIE_NAME } from "@/lib/auth";
-import path from "path";
-import fs from "fs/promises";
+import { isJpgSignature, isPngSignature, isWebpSignature, saveMedia } from "@/lib/media-upload";
 
-const ALLOWED_TYPES = [
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-  "image/svg+xml",
-  "application/pdf",
-];
-const MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
+const MAX_SIZE_BYTES = 4 * 1024 * 1024;
 
 export async function POST(req: NextRequest) {
   try {
@@ -28,50 +20,25 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    if (!ALLOWED_TYPES.includes(file.type)) {
-      return NextResponse.json(
-        {
-          error:
-            "Invalid file format. Allowed formats: PNG, JPEG, WebP, SVG, PDF.",
-        },
-        { status: 400 }
-      );
+    if (!(file instanceof File) || file.size > MAX_SIZE_BYTES) {
+      return NextResponse.json({ error: "Choose a file up to 4 MB." }, { status: 413 });
     }
-
-    if (file.size > MAX_SIZE_BYTES) {
-      return NextResponse.json(
-        { error: "File exceeds 5MB maximum limit." },
-        { status: 400 }
-      );
+    const bytes = Buffer.from(await file.arrayBuffer());
+    const ext = isJpgSignature(bytes) ? "jpg" : isPngSignature(bytes) ? "png" :
+      isWebpSignature(bytes) ? "webp" : bytes.subarray(0, 5).toString() === "%PDF-" ? "pdf" : null;
+    if (!ext) {
+      return NextResponse.json({ error: "Choose a JPEG, PNG, WebP or PDF." }, { status: 400 });
     }
-
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-
-    // Sanitize and create unique file name
-    const timestamp = Date.now();
-    const originalExt = path.extname(file.name) || ".png";
-    const baseName = path
-      .basename(file.name, originalExt)
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, "-")
-      .slice(0, 30);
-    const fileName = `${baseName}-${timestamp}${originalExt}`;
-
-    const uploadDir = path.join(process.cwd(), "public", "uploads");
-    await fs.mkdir(uploadDir, { recursive: true });
-
-    const filePath = path.join(uploadDir, fileName);
-    await fs.writeFile(filePath, buffer);
+    const fileName = `${crypto.randomUUID()}.${ext}`;
+    const url = await saveMedia("general", fileName, bytes);
 
     return NextResponse.json({
       success: true,
-      url: `/uploads/${fileName}`,
+      url,
       fileName,
       size: file.size,
     });
-  } catch (err) {
-    console.error("[Upload API Error]", err);
+  } catch {
     return NextResponse.json(
       { error: "Failed to process file upload" },
       { status: 500 }

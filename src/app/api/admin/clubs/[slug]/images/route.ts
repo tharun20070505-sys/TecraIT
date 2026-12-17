@@ -222,10 +222,10 @@ export async function PUT(
     // 3. Bulk Delete with confirmation and file unlinking
     if (action === "bulk-delete" && Array.isArray(ids) && ids.length > 0) {
       const docsToDelete = await ClubImage.find({ _id: { $in: ids }, clubId: slug });
+      await ClubImage.deleteMany({ _id: { $in: ids }, clubId: slug });
       for (const doc of docsToDelete) {
         await deleteUploadedFile(doc.url);
       }
-      await ClubImage.deleteMany({ _id: { $in: ids }, clubId: slug });
 
       await logAuditAction({
         actorEmail: session.email,

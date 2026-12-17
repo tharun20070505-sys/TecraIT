@@ -54,16 +54,15 @@ export async function PUT(
       if (active !== null) doc.active = active !== "false";
 
       if (removePhoto && doc.photo) {
-        await deleteUploadedFile(doc.photo);
         doc.photo = "";
       } else if (photoFile && photoFile.size > 0) {
-        if (doc.photo) await deleteUploadedFile(doc.photo);
         const buffer = Buffer.from(await photoFile.arrayBuffer());
         const processed = await validateAndProcessMemberPhoto(buffer);
         doc.photo = processed.url;
       }
 
       await doc.save();
+      if (before.photo !== doc.photo) await deleteUploadedFile(before.photo);
     } else {
       const body = await req.json();
       const { name, role, batch, photo, order, active, clubId: newClubId } = body;
@@ -122,11 +121,8 @@ export async function DELETE(
 
     const before = doc.toObject();
 
-    if (doc.photo) {
-      await deleteUploadedFile(doc.photo);
-    }
-
     await ClubMember.deleteOne({ _id: id });
+    await deleteUploadedFile(doc.photo);
 
     await logAuditAction({
       actorEmail: session.email,

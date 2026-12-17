@@ -60,3 +60,6 @@ jobs:
         run: |
           test -d .next || (echo "Error: .next folder not created" && exit 1)
           echo "Production build verified successfully."
+
+      - name: Check authentication, uploads and inquiry failure handling
+        run: node scripts/smoke.mjs

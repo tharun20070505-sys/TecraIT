@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 80],
+    remotePatterns: [{ protocol: "https", hostname: "weofqoauh1e2cv4b.public.blob.vercel-storage.com", pathname: "/uploads/**" }],
     localPatterns: [
       {
         pathname: "/**",

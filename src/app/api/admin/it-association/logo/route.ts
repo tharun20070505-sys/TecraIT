@@ -88,9 +88,6 @@ export async function POST(req: NextRequest) {
       const removeDark = formData.get("removeDark") === "true";
 
       if (lightFile && lightFile.size > 0) {
-        if (doc.logoLight && doc.logoLight.startsWith("/uploads/")) {
-          await deleteUploadedFile(doc.logoLight);
-        }
         const buf = Buffer.from(await lightFile.arrayBuffer());
         const processedLight = await validateAndProcessLogo(buf, "association");
         doc.logoLight = processedLight.url;
@@ -98,12 +95,8 @@ export async function POST(req: NextRequest) {
       }
 
       if (removeDark && doc.logoDark) {
-        await deleteUploadedFile(doc.logoDark);
         doc.logoDark = "";
       } else if (darkFile && darkFile.size > 0) {
-        if (doc.logoDark && doc.logoDark.startsWith("/uploads/")) {
-          await deleteUploadedFile(doc.logoDark);
-        }
         const darkBuf = Buffer.from(await darkFile.arrayBuffer());
         const processedDark = await validateAndProcessLogo(darkBuf, "association");
         doc.logoDark = processedDark.url;
@@ -118,6 +111,8 @@ export async function POST(req: NextRequest) {
       }
 
       await doc.save();
+      if (before.logoLight !== doc.logoLight) await deleteUploadedFile(before.logoLight);
+      if (before.logoDark !== doc.logoDark) await deleteUploadedFile(before.logoDark);
     } else {
       const body = await req.json();
       if (body.alt) doc.alt = String(body.alt).trim();
@@ -127,6 +122,8 @@ export async function POST(req: NextRequest) {
       if (body.logoDark !== undefined) doc.logoDark = String(body.logoDark).trim();
 
       await doc.save();
+      if (before.logoLight !== doc.logoLight) await deleteUploadedFile(before.logoLight);
+      if (before.logoDark !== doc.logoDark) await deleteUploadedFile(before.logoDark);
     }
 
     // Sync with Logo Reel if showInReel
@@ -191,18 +188,14 @@ export async function DELETE(req: NextRequest) {
     const doc = await AssociationLogo.findOne();
     if (doc) {
       const before = doc.toObject();
-      if (doc.logoLight && doc.logoLight.startsWith("/uploads/")) {
-        await deleteUploadedFile(doc.logoLight);
-      }
-      if (doc.logoDark && doc.logoDark.startsWith("/uploads/")) {
-        await deleteUploadedFile(doc.logoDark);
-      }
 
       doc.logoLight = "/images/logos/tecra-flame.webp";
       doc.logoDark = "";
       doc.showInFooter = false;
       doc.showInReel = false;
       await doc.save();
+      if (before.logoLight !== doc.logoLight) await deleteUploadedFile(before.logoLight);
+      if (before.logoDark !== doc.logoDark) await deleteUploadedFile(before.logoDark);
 
       await LogoReelItem.deleteOne({ type: "association" });
 

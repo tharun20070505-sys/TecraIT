@@ -1,5 +1,4 @@
-import fs from "node:fs/promises";
-import path from "node:path";
+import { put, del } from "@vercel/blob";
 import { randomUUID } from "node:crypto";
 import sharp from "sharp";
 import { AuditLog } from "@/models";
@@ -57,29 +56,21 @@ export async function logAuditAction(params: {
   }
 }
 
-/**
- * Safely delete a file from the uploads directory
- */
+export async function saveMedia(folder: string, name: string, bytes: Buffer) {
+  const blob = await put(`uploads/${folder}/${name}`, bytes, {
+    access: "public",
+    addRandomSuffix: true,
+  });
+  return blob.url;
+}
+
 export async function deleteUploadedFile(fileUrl: string | undefined): Promise<boolean> {
-  if (!fileUrl || !fileUrl.startsWith("/uploads/")) return false;
+  if (!fileUrl?.startsWith("https://weofqoauh1e2cv4b.public.blob.vercel-storage.com/uploads/")) return false;
   try {
-    const relativePath = fileUrl.replace(/^\/+/, "");
-    const uploadRoot = path.resolve(process.cwd(), "public", "uploads");
-    const absolutePath = path.resolve(process.cwd(), "public", relativePath);
-
-    // Prevent path traversal outside public/uploads
-    if (!absolutePath.startsWith(uploadRoot)) {
-      console.warn("[Delete File] Path traversal attempt blocked:", fileUrl);
-      return false;
-    }
-
-    await fs.unlink(absolutePath);
+    await del(fileUrl);
     return true;
-  } catch (err: unknown) {
-    const error = err as NodeJS.ErrnoException;
-    if (error.code !== "ENOENT") {
-      console.warn("[Delete File] Could not delete file:", fileUrl, err);
-    }
+  } catch {
+    console.warn("Unable to remove media from Blob");
     return false;
   }
 }
@@ -175,14 +166,10 @@ export async function validateAndProcessLogo(
 
   // Output optimized PNG
   const fileName = `logo-${randomUUID().slice(0, 10)}.png`;
-  const uploadDir = path.join(process.cwd(), "public", "uploads", subFolder);
-  await fs.mkdir(uploadDir, { recursive: true });
-
-  const filePath = path.join(uploadDir, fileName);
-  const outInfo = await trimmedImage.png({ quality: 90, compressionLevel: 9 }).toFile(filePath);
+  const { data, info: outInfo } = await trimmedImage.png({ quality: 90, compressionLevel: 9 }).toBuffer({ resolveWithObject: true });
 
   return {
-    url: `/uploads/${subFolder}/${fileName}`,
+    url: await saveMedia(subFolder, fileName, data),
     fileName,
     width: outInfo.width,
     height: outInfo.height,
@@ -193,7 +180,7 @@ export async function validateAndProcessLogo(
 /**
  * Process and validate Club Images (Reel):
  * - JPG, PNG or WebP
- * - Up to 8 MB
+ * - Up to 4 MB
  * - Strip EXIF
  * - Convert to optimized WebP
  * - Generate blurDataUrl
@@ -208,8 +195,8 @@ export async function validateAndProcessClubImage(
   width: number;
   height: number;
 }> {
-  if (buffer.length > 8 * 1024 * 1024) {
-    throw new Error("Club image exceeds 8 MB limit");
+  if (buffer.length > 4 * 1024 * 1024) {
+    throw new Error("Club image exceeds 4 MB limit");
   }
 
   if (!isJpgSignature(buffer) && !isPngSignature(buffer) && !isWebpSignature(buffer)) {
@@ -234,11 +221,7 @@ export async function validateAndProcessClubImage(
   }
 
   const fileName = `club-img-${randomUUID().slice(0, 10)}.webp`;
-  const uploadDir = path.join(process.cwd(), "public", "uploads", subFolder);
-  await fs.mkdir(uploadDir, { recursive: true });
-
-  const filePath = path.join(uploadDir, fileName);
-  const outInfo = await processed.webp({ quality: 85 }).toFile(filePath);
+  const { data, info: outInfo } = await processed.webp({ quality: 85 }).toBuffer({ resolveWithObject: true });
 
   // Generate tiny blur placeholder base64
   let blurDataUrl = "";
@@ -253,7 +236,7 @@ export async function validateAndProcessClubImage(
   }
 
   return {
-    url: `/uploads/${subFolder}/${fileName}`,
+    url: await saveMedia(subFolder, fileName, data),
     blurDataUrl,
     fileName,
     width: outInfo.width,
@@ -282,18 +265,14 @@ export async function validateAndProcessMemberPhoto(
   }
 
   const fileName = `member-${randomUUID().slice(0, 10)}.webp`;
-  const uploadDir = path.join(process.cwd(), "public", "uploads", "members");
-  await fs.mkdir(uploadDir, { recursive: true });
-
-  const filePath = path.join(uploadDir, fileName);
-  await sharp(buffer)
+  const { data } = await sharp(buffer)
     .rotate()
     .resize(400, 400, { fit: "cover", position: "attention" })
     .webp({ quality: 85 })
-    .toFile(filePath);
+    .toBuffer({ resolveWithObject: true });
 
   return {
-    url: `/uploads/members/${fileName}`,
+    url: await saveMedia("members", fileName, data),
     fileName,
   };
 }

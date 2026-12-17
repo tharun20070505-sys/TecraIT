@@ -73,7 +73,7 @@ Inspired by premier engineering institutions (such as KGiSL Institute of Technol
 | `/api/admin/logout` | `POST` | Clears administrative session cookie |
 | `/api/admin/me` | `GET` | Validates session token and returns active administrator profile |
 | `/api/admin/health` | `GET`, `POST` | System diagnostics endpoint checking DB latency, memory, SSL, and error logs |
-| `/api/admin/upload` | `POST` | Secure asset upload handler validating MIME type and 5MB size limit to `/public/uploads/` |
+| `/api/admin/upload` | `POST` | Public Vercel Blob uploads up to 4 MB each, with JPEG, WebP, PNG or PDF signature checks |
 | `/api/admin/faculty` | `GET`, `POST` | Query all faculty or register new faculty member |
 | `/api/admin/faculty/[id]` | `PUT`, `DELETE` | Update faculty profile or remove faculty from directory |
 | `/api/admin/events` | `GET`, `POST` | Query all event notices or publish new event |
@@ -160,12 +160,9 @@ npm run start
 ## 🔐 Administrative Access & Management
 
 1. Navigate to **[http://localhost:3000/admin/login](http://localhost:3000/admin/login)**.
-2. Enter the authorized administrative credentials:
-   - **Administrative Username**: `tecrasriet.ac.in`
-   - **Security Password**: `Admin@123456`
-   *(A "Fill Credentials" auto-fill button is provided on the login page for convenience during evaluation).*
+2. Set an administrator email in ADMIN_SEED_EMAIL, a unique random password of at least 16 characters in ADMIN_SEED_PASSWORD, and a separate random signing key of at least 32 characters in AUTH_SECRET. Keep all three server-side. Missing credentials disable administrative access.
 3. Upon authentication, you will be redirected to the **Admin Control Center (`/admin`)**.
-4. The administrative session is cryptographically signed using Web Crypto HMAC-SHA256 and stored in an HTTP-Only secure cookie (`tecra_admin_session`, 7-day validity).
+4. The administrative session is cryptographically signed using Web Crypto HMAC-SHA256 and stored in an HTTP-Only secure cookie (`tecra_admin_session`, 8-hour validity).
 
 ---
 

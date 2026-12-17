@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import fs from "node:fs/promises";
+import { saveMedia, deleteUploadedFile } from "@/lib/media-upload";
 import path from "node:path";
 import { NextRequest, NextResponse } from "next/server";
 import sharp from "sharp";
@@ -11,11 +11,10 @@ import { DEFAULT_HERO_INTERVAL_SECONDS, HERO_OVERLAY_MINIMUM } from "@/lib/hero-
 
 export const runtime = "nodejs";
 
-const MAX_FILE_BYTES = 8 * 1024 * 1024;
+const MAX_FILE_BYTES = 4 * 1024 * 1024;
 const MAX_ACTIVE = 8;
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 const OUTPUT_WIDTHS = [960, 1600, 2400];
-const HERO_UPLOAD_DIR = path.join(process.cwd(), "public", "uploads", "hero");
 
 type HeroPatch = {
   id: string;
@@ -118,7 +117,7 @@ export async function POST(req: NextRequest) {
     const uploadActive = form.get("active") !== "false";
     if (files.length === 0) return NextResponse.json({ error: "Choose at least one image" }, { status: 400 });
     if (files.some((file) => file.size > MAX_FILE_BYTES)) {
-      return NextResponse.json({ error: "Each image must be 8 MB or smaller" }, { status: 413 });
+      return NextResponse.json({ error: "Each image must be 4 MB or smaller" }, { status: 413 });
     }
     if (files.some((file) => !ALLOWED_MIME_TYPES.has(file.type))) {
       return NextResponse.json({ error: "Only JPG, PNG, and WebP images are accepted" }, { status: 400 });
@@ -131,7 +130,6 @@ export async function POST(req: NextRequest) {
       }, { status: 409 });
     }
 
-    await fs.mkdir(HERO_UPLOAD_DIR, { recursive: true });
     const last = await HeroImage.findOne().sort({ order: -1 }).select("order").lean();
     let nextOrder = (last?.order ?? 0) + 1;
     const created = [];
@@ -150,14 +148,14 @@ export async function POST(req: NextRequest) {
       const urls: string[] = [];
       for (const width of uniqueWidths) {
         const fileName = `${id}-${width}.webp`;
-        const outputPath = path.join(HERO_UPLOAD_DIR, fileName);
-        await sharp(source, { limitInputPixels: 60_000_000 })
+        const bytes = await sharp(source, { limitInputPixels: 60_000_000 })
           .rotate()
           .resize({ width, withoutEnlargement: true })
           .webp({ quality: 82, effort: 4 })
-          .toFile(outputPath);
+          .toBuffer();
+        const outputPath = await saveMedia("hero", fileName, bytes);
         writtenFiles.push(outputPath);
-        urls.push(`/uploads/hero/${fileName}`);
+        urls.push(outputPath);
       }
       const blurBuffer = await sharp(source, { limitInputPixels: 60_000_000 })
         .rotate()
@@ -174,6 +172,7 @@ export async function POST(req: NextRequest) {
         active: uploadActive,
         order: nextOrder++,
       });
+      writtenFiles.length = 0;
       created.push(doc);
       await writeAudit(session.email, "create", String(doc._id), undefined, slideJson(doc));
     }
@@ -181,7 +180,7 @@ export async function POST(req: NextRequest) {
     await refreshPublicHero();
     return NextResponse.json({ success: true, slides: created.map((doc) => slideJson(doc)) });
   } catch (error) {
-    await Promise.all(writtenFiles.map((file) => fs.unlink(file).catch(() => undefined)));
+    await Promise.all(writtenFiles.map(deleteUploadedFile));
     console.error("[Hero Slides POST]", error);
     return NextResponse.json({ error: error instanceof Error ? error.message : "Image upload failed" }, { status: 500 });
   }
@@ -289,14 +288,7 @@ export async function DELETE(req: NextRequest) {
 
     const urls = new Set([doc.url, ...(doc.responsiveUrls ?? [])]);
     for (const url of urls) {
-      const relative = url.replace(/^\/+/, "");
-      if (!relative.startsWith("uploads/hero/")) continue;
-      const filePath = path.join(process.cwd(), "public", relative);
-      const resolvedDirectory = path.resolve(HERO_UPLOAD_DIR);
-      if (!path.resolve(filePath).startsWith(`${resolvedDirectory}${path.sep}`)) continue;
-      await fs.unlink(filePath).catch((error: NodeJS.ErrnoException) => {
-        if (error.code !== "ENOENT") console.warn("[Hero Slides DELETE] Could not remove image asset", error);
-      });
+      await deleteUploadedFile(url);
     }
 
     await refreshPublicHero();

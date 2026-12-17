@@ -90,9 +90,11 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
 
   useEffect(()=>{
     if(!window.speechSynthesis || !window.SpeechSynthesisUtterance){
-      setSupported(false);
-      setNotice("This browser supports text introductions only.");
-      return;
+      const frame=requestAnimationFrame(()=>{
+        setSupported(false);
+        setNotice("This browser supports text introductions only.");
+      });
+      return ()=>cancelAnimationFrame(frame);
     }
     let saved:string|null=null;
     try { saved=localStorage.getItem(key); } catch {}
@@ -100,7 +102,7 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
       try { saved=sessionStorage.getItem(key); } catch {}
     }
     if(saved!==null) enabledThisTab=saved!=="off";
-    setEnabled(enabledThisTab);
+    const frame=requestAnimationFrame(()=>setEnabled(enabledThisTab));
     pending.current=enabledThisTab;
     function introduce(){
       if(pending.current && enabledThisTab && !document.hidden && !current.current) play(true);
@@ -120,6 +122,7 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     window.addEventListener("pagehide",stop);
     return ()=>{
       pending.current=false;
+      cancelAnimationFrame(frame);
       window.clearTimeout(timer);
       document.removeEventListener("click",unlock,true);
       document.removeEventListener("keydown",unlock,true);
