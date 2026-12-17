@@ -59,7 +59,6 @@ export const courses = [
     title: "Python with Machine Learning",
     tag: "Python · scikit-learn",
     summary: "Train and evaluate a classifier using real flower measurements.",
-    guide: "https://scikit-learn.org/stable/getting_started.html",
     steps: [
       lesson(
         "Python fundamentals",
@@ -197,8 +196,6 @@ export const courses = [
     title: "JavaScript",
     tag: "ES modules · Browser APIs",
     summary: "Build a searchable project list and handle asynchronous data.",
-    guide:
-      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting",
     steps: [
       lesson(
         "Values and variables",
@@ -324,7 +321,6 @@ export const courses = [
     title: "Java",
     tag: "Java 17 · Collections",
     summary: "Model student records and build a command-line score tracker.",
-    guide: "https://dev.java/learn/",
     steps: [
       lesson(
         "Compile your first class",
@@ -459,7 +455,6 @@ export const courses = [
     tag: "Quantitative · Logical",
     summary:
       "Solve placement problems with percentages, work rates, patterns and data interpretation.",
-    guide: "https://www.khanacademy.org/math/arithmetic",
     steps: [
       lesson(
         "Percentages and change",
@@ -597,8 +592,6 @@ export const courses = [
     tag: "Workplace · Interviews",
     summary:
       "Practise clear emails, listening, presentations and placement interviews.",
-    guide:
-      "https://owl.purdue.edu/owl/subject_specific_writing/professional_technical_writing/index.html",
     steps: [
       lesson(
         "Start with your audience",
@@ -767,7 +760,6 @@ export const courses = [
     tag: "US English · Speaking",
     summary:
       "Practise American English listening, pronunciation, everyday conversation and professional calls.",
-    guide: "https://learningenglish.voanews.com/",
     steps: [
       lesson(
         "Introductions and small talk",

@@ -1,3 +1,4 @@
+import { references } from "./references";
 import { courses } from "./courses";
 import Academy from "./Academy";
 export const metadata = {
@@ -12,6 +13,7 @@ export default function Learn() {
         ...c,
         steps: c.steps.map((step) => ({
           ...step,
+          reference: references[step.title] ?? null,
           tasks: step.tasks.map(({ prompt, choices }) => ({ prompt, choices })),
         })),
       }))}

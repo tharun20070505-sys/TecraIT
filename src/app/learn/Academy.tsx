@@ -15,15 +15,25 @@ import Listen from "./Listen";
 import { progress } from "./actions";
 import s from "./study.module.css";
 
+import type { Reference } from "./references";
+
+function Reading({ source }: { source: Reference }) {
+  return (
+    <a href={source.url} target="_blank" rel="noopener noreferrer">
+      {source.publisher} · {source.title} ↗
+    </a>
+  );
+}
 type Course = {
   title: string;
   tag: string;
   summary: string;
-  guide: string;
+
   steps: {
     title: string;
     text: string;
     sample: string;
+    reference: Reference | null;
     practice: string;
     tasks: { prompt: string; choices: string[] }[];
     pass: number;
@@ -157,6 +167,27 @@ export default function Academy({ courses }: { courses: Course[] }) {
           })}
         </div>
       )}
+      <details className={s.reading} id="resources">
+        <summary>Study resources · {current.title}</summary>
+        <p>
+          Open the original publisher’s site in a new tab. TECRA writes its own
+          lessons and assessments. Each publisher retains rights to its
+          materials and sets its own reuse terms. These links do not imply
+          endorsement or certification.
+        </p>
+        <ol>
+          {current.steps.map(
+            (t) =>
+              t.reference && (
+                <li key={t.title}>
+                  <b>{t.title}</b>
+                  <br />
+                  <Reading source={t.reference} />
+                </li>
+              ),
+          )}
+        </ol>
+      </details>
       <div id="workspace" tabIndex={-1} className={s.workspace}>
         {!state ? (
           <form
@@ -265,8 +296,15 @@ export default function Academy({ courses }: { courses: Course[] }) {
                     View certificate
                   </button>
                 )}
-                <a href={current.guide} target="_blank" rel="noreferrer">
-                  Study resources ↗
+                <a
+                  href="#resources"
+                  onClick={() =>
+                    document
+                      .querySelector<HTMLDetailsElement>("#resources")
+                      ?.setAttribute("open", "")
+                  }
+                >
+                  All course references ↑
                 </a>
               </div>
               <div className={s.panel}>
@@ -283,6 +321,12 @@ export default function Academy({ courses }: { courses: Course[] }) {
                     </small>
                     <h2>{stage.title}</h2>
                     <p>{stage.text}</p>
+                    {stage.reference && (
+                      <div className={s.source}>
+                        <small>Further reading</small>
+                        <Reading source={stage.reference} />
+                      </div>
+                    )}
                     {stage.sample && (
                       <pre>
                         <code>{stage.sample}</code>
@@ -409,6 +453,13 @@ export default function Academy({ courses }: { courses: Course[] }) {
         <div className={s.panel} id="resume">
           <small>Career guide · 01</small>
           <h2>Build your résumé</h2>
+          <Reading
+            source={{
+              publisher: "National Careers Service",
+              title: "How to write a CV",
+              url: "https://nationalcareers.service.gov.uk/careers-advice/cv-sections",
+            }}
+          />
           <ol>
             <li>
               Start with your name, professional email, phone, city and links to
@@ -440,6 +491,13 @@ export default function Academy({ courses }: { courses: Course[] }) {
         <div className={s.panel} id="linkedin">
           <small>Career guide · 02</small>
           <h2>Update LinkedIn</h2>
+          <Reading
+            source={{
+              publisher: "LinkedIn Help",
+              title: "Create a good LinkedIn profile",
+              url: "https://www.linkedin.com/help/linkedin/answer/a554351",
+            }}
+          />
           <ol>
             <li>
               Open{" "}
