@@ -59,7 +59,7 @@ export function ClubsHomeSection({ clubs }: { clubs: Chapter[] }) {
           {!selected && <p>No clubs in this category yet.</p>}
         </div>
         <div className={s.feature} id="chapter-spotlight" aria-live="polite">
-          <div className={frames.blob}>
+          <div className={frames.club}>
             <Image src="/images/pathways/clubs.webp" fill unoptimized alt="" className="object-cover" />
           </div>
           {selected && (

@@ -25,7 +25,7 @@ export function WhyITSection({ cards }: { cards: WhyItCard[] }) {
       </p>
       <div className={s.split}>
         <figure className={`${s.photo} ${frames.figure}`}>
-          <div className={frames.star}>
+          <div className={frames.lab}>
             <Image
               fill
               unoptimized
