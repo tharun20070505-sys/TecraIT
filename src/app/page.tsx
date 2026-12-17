@@ -1,6 +1,5 @@
 import Link from "next/link";
-import quiz from "./quiz/zone.module.css";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, GraduationCap, SquareTerminal } from "lucide-react";
 import { Suspense } from "react";
 import { CurriculumLab } from "@/components/common/CurriculumLab";
 import styles from "./home.module.css";
@@ -64,21 +63,19 @@ export default async function HomePage() {
       {/* Prominent, centered TNEA counselling information */}
       <TneaCounsellingHighlight />
 
-      <div className={quiz.invite} style={{ marginBottom: 24, background: "linear-gradient(115deg,#211329,#111b30)" }}>
-        <div>
-          <small>Self-paced courses</small>
+      <div className={styles.activities} id="student-tools">
+        <Link href="/learn" className={styles.activity}>
+          <small><GraduationCap aria-hidden /> Self-paced courses</small>
           <h2>Learning Centre</h2>
-          <p>Practise programming, aptitude, communication skills and American English. Earn course certificates.</p>
-        </div>
-        <Link href="/learn" className={quiz.action}>Explore courses <ArrowRight size={18} /></Link>
-      </div>
-      <div className={quiz.invite} id="technical-quiz">
-        <div>
-          <small>Student challenges</small>
+          <p>Build programming, aptitude and communication skills. Complete a course to earn a certificate.</p>
+          <span>Explore courses <ArrowRight size={18} aria-hidden /></span>
+        </Link>
+        <Link href="/quiz" className={styles.activity} id="technical-quiz">
+          <small><SquareTerminal aria-hidden /> Student challenges</small>
           <h2>Technical Quiz Zone</h2>
-          <p>Programming quizzes, daily coding challenges, leaderboards and technical assessments.</p>
-        </div>
-        <Link href="/quiz" className={quiz.action}>Start practising <ArrowRight size={18} /></Link>
+          <p>Try daily coding challenges, programming quizzes and technical assessments. Compare scores on the leaderboard.</p>
+          <span>Start practising <ArrowRight size={18} aria-hidden /></span>
+        </Link>
       </div>
 
       <CurriculumLab />

@@ -1,20 +1,17 @@
-.zone,
-.invite {
+.zone {
   width: min(92%, 1160px);
   margin: auto;
   color: #edf2fa;
   padding-block: clamp(32px, 5vw, 72px);
 }
-.zone small,
-.invite small {
+.zone small {
   color: #ff8697;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   font-size: 12px;
 }
-.zone h1,
-.invite h2 {
+.zone h1 {
   font-size: clamp(32px, 4vw, 58px);
   color: white;
   letter-spacing: -0.05em;
@@ -22,8 +19,7 @@
   line-height: 1.1;
   margin: 12px 0;
 }
-.zone p,
-.invite p {
+.zone p {
   font-size: 16px;
   line-height: 1.55;
   color: #bbc6d6;
@@ -189,27 +185,6 @@
 }
 .rank b {
   color: #80e6cf;
-}
-.invite {
-  width: min(calc(100% - 2 * var(--content-gutter)), 1320px);
-  background:
-    radial-gradient(ellipse at right bottom, #143b52, transparent 65%), #121620;
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  flex-wrap: wrap;
-  padding: clamp(24px, 4vw, 60px);
-  border: 1px solid #ffffff24;
-}
-.invite h2 {
-  font-size: clamp(30px, 3.3vw, 46px);
-}
-.invite .action {
-  background: white;
-  color: #111722;
-  margin: 0;
 }
 @media (max-width: 850px) {
   .layout {
