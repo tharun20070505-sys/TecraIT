@@ -11,24 +11,20 @@
 .figure.figure::before { content: none; }
 .figure.figure figcaption p { margin: 12px auto 0; font-size: clamp(20px, 1.7vw, 26px); }
 
-.lab, .cell, .bloom, .club {
+.lab, .cell, .career, .club {
   position: relative;
   isolation: isolate;
   width: min(100%, 540px);
   aspect-ratio: 1.1;
 }
-.lab, .club {
+.lab, .career, .club {
   overflow: hidden;
   border-radius: 16px;
 }
-.cell, .bloom {
-  mask: var(--shape) center / 100% 100% no-repeat;
-}
 .cell {
+  mask: var(--shape) center / 100% 100% no-repeat;
+
   --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M6 34C13 8 34 -9 51 7S74 3 90 18S99 49 87 58S98 81 78 94S46 91 35 84S12 91 4 72S3 48 6 34Z'/%3E%3C/svg%3E");
-}
-.bloom {
-  --shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M30 11C39 -3 61 -3 70 11C89 8 95 20 91 35C103 42 103 58 91 65C95 80 89 92 70 89C61 103 39 103 30 89C11 92 5 80 9 65C-3 58 -3 42 9 35C5 20 11 8 30 11Z'/%3E%3C/svg%3E");
 }
 .club {
   width: 100%;
