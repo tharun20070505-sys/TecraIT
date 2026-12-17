@@ -6,12 +6,11 @@ import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, Phone, Mail, House, GraduationCap, Download, Search } from "lucide-react";
-import { siteSettings } from "@/data/site";
 import { defaultNavItems } from "@/data/navItems";
 import { clubsData } from "@/data/clubs";
 import { WordReelStrip } from "./WordReelStrip";
 import dynamic from "next/dynamic";
-import { useTneaCode } from "@/components/common/useTneaCode";
+import { usePublicSettings } from "@/components/common/useTneaCode";
 import "./reference-header.css";
 import type { Club, DbNavItem } from "@/types";
 
@@ -365,7 +364,7 @@ function NavLink({
 export function Navbar({ clubs = [] }: NavbarProps) {
   const pathname = usePathname();
   const navItems = useNavItems(clubs);
-  const tneaCode = useTneaCode();
+  const { tneaCode, office, brochure } = usePublicSettings();
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -420,8 +419,8 @@ export function Navbar({ clubs = [] }: NavbarProps) {
   // Admin routes do not show public department navbar
   if (pathname?.startsWith("/admin")) return null;
 
-  const phone = siteSettings.officePhone || siteSettings.departmentOffice?.phone || "+91 422 269 7799";
-  const brochureUrl = siteSettings.brochurePdfUrl || "/docs/brochure.pdf";
+  const phone = office.phone;
+  const brochureUrl = brochure || "/docs/brochure.pdf";
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : !!pathname?.startsWith(href);
 
@@ -438,7 +437,7 @@ export function Navbar({ clubs = [] }: NavbarProps) {
     <header ref={navRef} className="tecra-head" data-home={pathname === "/"}>
       <div className="tecra-tools">
         <a href={`tel:${phone.replace(/[^0-9+]/g, "")}`}><Phone /><span>{phone}</span></a>
-        <a href="mailto:it@rathinam.ac.in"><Mail /><span>it@rathinam.ac.in</span></a>
+        <a href={`mailto:${office.email}`}><Mail /><span>{office.email}</span></a>
         <a href="https://rathinam.global/"><Image src="/favicon.ico" alt="" width={18} height={18} unoptimized />Rathinam Home</a>
         <a href="https://portal.rathinam.in/"><GraduationCap />Student Portal</a>
         <span>NAAC A+</span><span>NBA</span>

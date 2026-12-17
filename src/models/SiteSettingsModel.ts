@@ -3,6 +3,9 @@ import mongoose, { Schema, Document, Model } from "mongoose";
 export interface ISiteSettings extends Document {
   tneaCode: string;
   officePhone: string;
+  officeEmail?: string;
+  officeHours?: string;
+  officeAddress?: string;
   highlightPillText: string;
   brochurePdfUrl: string;
   srietLogoSrc: string;
@@ -31,6 +34,9 @@ export interface ISiteSettings extends Document {
 const SiteSettingsSchema = new Schema<ISiteSettings>(
   {
     tneaCode: { type: String, default: "2738" },
+    officeEmail: String,
+    officeHours: String,
+    officeAddress: String,
     officePhone: { type: String, default: "" },
     highlightPillText: { type: String, default: "" },
     brochurePdfUrl: { type: String, default: "" },

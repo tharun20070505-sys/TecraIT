@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getClubs, getEvents } from "@/lib/db-data";
 import { clubsData } from "@/data/clubs";
-import { eventsData } from "@/data/events";
 
 export const revalidate = 3600;
 
@@ -13,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/student-life/it-association", "/alumni", "/achievements", "/placements",
     "/campus-life", "/clubs", "/events", "/gallery", "/contact", "/privacy",
     ...[...clubsData, ...clubs].map(c => "/clubs/" + encodeURIComponent(c.slug)),
-    ...[...eventsData, ...events].map(e => "/events/" + encodeURIComponent(e.slug)),
+    ...events.map(e => "/events/" + encodeURIComponent(e.slug)),
   ]);
   return Array.from(paths, path => ({ url: new URL(path, base).href }));
 }

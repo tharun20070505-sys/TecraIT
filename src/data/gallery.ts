@@ -13,6 +13,9 @@ export const galleryCategories = [
 ] as const;
 
 export const galleryItems: GalleryItem[] = [
+    { id: "coorg-temple-group", title: "Student Trip – Temple Visit", category: "Events", caption: "Students and staff gathered at the temple entrance.", date: "", imageUrl: "/images/gallery/coorg-temple-group.webp" },
+    { id: "coorg-student-group", title: "Coorg Student Trip", category: "Events", caption: "Department students together in Coorg.", date: "", imageUrl: "/images/gallery/coorg-student-group.webp" },
+    { id: "tecra-association-artwork", title: "TECRA Association Artwork", category: "Clubs", caption: "TECRA dragon and phoenix emblem.", date: "", imageUrl: "/images/gallery/tecra-association-artwork.webp" },
   {
     id: "gal-1",
     title: "National Academic Conference on Computing Technologies",

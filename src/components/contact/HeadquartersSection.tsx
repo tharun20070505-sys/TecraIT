@@ -1,4 +1,5 @@
 import { siteSettings } from "@/data/site";
+import { getOffice } from "@/lib/public-settings";
 import {
   MapPin,
   Mail,
@@ -8,8 +9,8 @@ import {
   ExternalLink,
 } from "lucide-react";
 
-export function HeadquartersSection() {
-  const { departmentOffice } = siteSettings;
+export async function HeadquartersSection() {
+  const departmentOffice = await getOffice();
 
   return (
     <div className="relative bg-white p-8 sm:p-10 rounded-[3px] border border-sand shadow-xs space-y-8 overflow-hidden">

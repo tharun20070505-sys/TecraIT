@@ -4,6 +4,7 @@ export interface IFaculty extends Document {
   name: string;
   position: string;
   qualification: string;
+  joinedDate?: string;
   specialisation: string;
   email: string;
   contactNumber: string;
@@ -25,7 +26,8 @@ const FacultySchema = new Schema<IFaculty>(
     name: { type: String, required: true },
     position: { type: String, required: true },
     qualification: { type: String, required: true },
-    specialisation: { type: String, required: true },
+    joinedDate: { type: String, default: "" },
+    specialisation: { type: String, default: "" },
     email: { type: String, default: "" },
     contactNumber: { type: String, default: "" },
     showEmail: { type: Boolean, default: true },

@@ -23,7 +23,7 @@ import {
 import { clubsData } from "@/data/clubs";
 import { associationData } from "@/data/association";
 import { getEvents, getClubs } from "@/lib/db-data";
-import { getHeroPresentation } from "@/lib/hero-data";
+import { getSettings } from "@/lib/public-settings";
 
 function loadUpdates() {
   return Promise.all([getEvents(), getClubs()]);
@@ -49,13 +49,13 @@ async function DepartmentUpdates({ data }: { data: ReturnType<typeof loadUpdates
 
 export default async function HomePage() {
   const updates = loadUpdates();
-  const heroPresentation = await getHeroPresentation();
+  const heroPresentation = await getSettings();
 
   return (
     <div className={styles.home}>
       <HeroSection
-        lineOne={heroPresentation.heroTitleLineOne}
-        lineTwo={heroPresentation.heroTitleLineTwo}
+        lineOne={heroPresentation?.heroTitleLineOne}
+        lineTwo={heroPresentation?.heroTitleLineTwo}
       />
 
       {/* Prominent, centered TNEA counselling information */}

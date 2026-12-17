@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { verifySession, COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
@@ -76,6 +77,10 @@ export async function POST(req: NextRequest) {
       registerUrl: registrationUrl || "",
     });
 
+    revalidatePath("/events");
+    revalidatePath("/");
+    revalidatePath("/sitemap.xml");
+    revalidatePath("/events/[slug]", "page");
     return NextResponse.json({ success: true, event: newEvent }, { status: 201 });
   } catch (err: unknown) {
     console.error("[Event Create Error]", err);

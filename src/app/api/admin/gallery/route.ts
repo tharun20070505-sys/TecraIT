@@ -1,3 +1,4 @@
+import { revalidatePath } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 import { verifySession, COOKIE_NAME } from "@/lib/auth";
 import { connectToDatabase } from "@/lib/mongodb";
@@ -50,6 +51,7 @@ export async function POST(req: NextRequest) {
       order: Number(order) || 0,
     });
 
+    revalidatePath("/gallery");
     return NextResponse.json({ success: true, image: newImage }, { status: 201 });
   } catch (err: unknown) {
     console.error("[Gallery Create Error]", err);

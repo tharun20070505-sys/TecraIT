@@ -9,9 +9,10 @@ export const metadata: Metadata = {
 };
 
 // Department-provided public roster; publish only supplied profile details.
-import { faculty } from "@/data/teaching";
+import { getDirectory } from "@/lib/db-data";
 
-export default function FacultyPage() {
+export default async function FacultyPage() {
+  const faculty = await getDirectory();
   return (
     <div className="w-full bg-ivory text-text">
       <PageBanner
