@@ -57,7 +57,7 @@ export function CareerOpportunitiesSection() {
             </div>
           </div>
           <figure className={`${s.photo} ${frames.figure}`}>
-            <div className={frames.bloom}>
+            <div className={frames.career}>
               <Image
                 src="/images/pathways/studio.webp"
                 alt="Illustration of students working on a robot arm in an engineering studio"
