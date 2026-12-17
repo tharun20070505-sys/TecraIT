@@ -1,5 +1,6 @@
 "use client";
 
+import frames from "./Frames.module.css";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
@@ -58,7 +59,9 @@ export function ClubsHomeSection({ clubs }: { clubs: Chapter[] }) {
           {!selected && <p>No clubs in this category yet.</p>}
         </div>
         <div className={s.feature} id="chapter-spotlight" aria-live="polite">
-          <Image src="/images/pathways/clubs.webp" fill unoptimized alt="" />
+          <div className={frames.blob}>
+            <Image src="/images/pathways/clubs.webp" fill unoptimized alt="" className="object-cover" />
+          </div>
           {selected && (
             <>
               <div className={s.logo}>
