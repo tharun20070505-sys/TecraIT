@@ -133,3 +133,7 @@
   .tags { gap: 6px; }
   .tags span { font-size: 12px; }
 }
+
+.root .feature {
+  border-radius: 24px 34% 24px 24px / 24px 44% 24px 24px;
+}
