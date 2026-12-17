@@ -11,12 +11,12 @@ export function CareerOpportunitiesSection() {
   const [index, select] = useState(0);
   const active = tracks[index];
   return (
-    <section className={s.section} aria-labelledby="career-paths">
+    <div role="region" className={s.section} aria-labelledby="career-paths">
       <div className={s.inner}>
         <div className={s.head}>
           <div>
-            <p className={s.label}>Industry Pathways</p>
-            <h1 id="career-paths">Career Opportunities and Trajectories</h1>
+            <p className={s.label}>Careers in IT</p>
+            <h2 id="career-paths">Explore career paths</h2>
           </div>
           <p className={s.summary}>
             Choose a career track to see the roles, tools and IT student club
@@ -63,11 +63,8 @@ export function CareerOpportunitiesSection() {
               sizes="(min-width: 1000px) 40vw, 100vw"
               unoptimized
             />
-            <div className={s.stat}>
-              <b>4 Tracks</b>Placement Ready
-            </div>
             <figcaption>
-              <span className={s.badge}>Studio-to-Industry</span>
+              <span className={s.badge}>Project portfolio</span>
               <p>
                 Build a project you can demonstrate in a placement interview.
               </p>
@@ -75,6 +72,6 @@ export function CareerOpportunitiesSection() {
           </figure>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

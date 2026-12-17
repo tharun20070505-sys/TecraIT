@@ -520,3 +520,17 @@
 .badge {background:var(--rit-magenta)}
 .where,.directory svg,.explore svg {color:#87d4ff}
 .explore:hover svg {color:white}
+
+.options .track { --accent: #8fbcff; }
+.options .track:nth-child(2) { --accent: #71e7c4; }
+.options .track:nth-child(3) { --accent: #ffbd97; }
+.options .track:nth-child(4) { --accent: #c3a7ff; }
+.options .track:not([aria-pressed=true]):not(:hover) { border-color: #ffffff20; }
+.options .track[aria-pressed=true] {
+  background: linear-gradient(130deg,color-mix(in srgb,var(--accent) 23%,#111621),#10151d);
+  border-color: var(--accent);
+}
+.options .track[aria-pressed=true] span:last-child { color: #e1e7f0; }
+.options .track:hover { border-color: var(--accent); }
+.split .photo .badge { color: #fff; background: #10151ddb; border: 1px solid #ffffff50; }
+.left .detail { border: 1px solid #ffffff20; background: #11151c; }

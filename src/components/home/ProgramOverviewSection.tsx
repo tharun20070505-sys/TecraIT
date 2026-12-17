@@ -16,12 +16,12 @@ export function ProgramOverviewSection({
 }) {
   return (
     <AcademicSection heading="program-overview">
-      <p className={s.eye}>Curriculum and Degree Framework</p>
+      <p className={s.eye}>Undergraduate programme</p>
       <h2 id="program-overview">{overview.title}</h2>
       <p className={s.intro}>{overview.description}</p>
       <div className={s.split}>
         <div className={s.spec}>
-          <h3>Undergraduate Degree Specifications</h3>
+          <h3>Degree at a glance</h3>
           <p>Affiliated to Anna University, Chennai</p>
           <dl>
             {overview.details.map((d) => (
@@ -36,7 +36,7 @@ export function ProgramOverviewSection({
             requirement with the department.
           </p>
           <Link className={s.link} href="/curriculum">
-            View semester courses, credits and electives →
+            Explore the curriculum →
           </Link>
         </div>
         <figure className={s.photo}>
@@ -48,7 +48,7 @@ export function ProgramOverviewSection({
             sizes="(min-width:1000px) 40vw,100vw"
           />
           <figcaption>
-            <span>161 Credits</span>
+            <span>8 semesters</span>
             <p>
               Four years of coursework, laboratory practice and project work.
             </p>
