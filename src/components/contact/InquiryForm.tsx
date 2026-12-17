@@ -69,7 +69,7 @@ export function InquiryForm() {
 
       const result = await res.json();
 
-      if (!res.ok) {
+      if (!res.ok || result?.success !== true) {
         throw new Error(result.error || "Failed to transmit message");
       }
 
@@ -77,9 +77,9 @@ export function InquiryForm() {
       reset();
     } catch (err: unknown) {
       const msg =
-        err instanceof Error
+        err instanceof Error && !(err instanceof SyntaxError) && !(err instanceof TypeError)
           ? err.message
-          : "Failed to deliver your inquiry. Please try again or email the office directly.";
+          : "Delivery could not be confirmed. Please retry or email tecrait@sriet.ac.in.";
       setSubmitError(msg);
     } finally {
       setIsSubmitting(false);

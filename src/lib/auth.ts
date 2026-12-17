@@ -21,7 +21,7 @@ async function getCryptoKey(): Promise<CryptoKey> {
   const enc = new TextEncoder();
   return crypto.subtle.importKey(
     "raw",
-    enc.encode(SECRET),
+    enc.encode(JSON.stringify([SECRET, process.env.ADMIN_SEED_PASSWORD])),
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign", "verify"]
@@ -72,11 +72,12 @@ function bufferToBase64Url(buf: ArrayBuffer): string {
  * Sign a session token for an admin user
  */
 export async function signSession(email: string): Promise<string> {
+  const issuedAt = Date.now();
   const payload: SessionPayload = {
     email,
     role: "admin",
-    issuedAt: Date.now(),
-    expiresAt: Date.now() + 8 * 60 * 60 * 1000,
+    issuedAt,
+    expiresAt: issuedAt + 8 * 60 * 60 * 1000,
   };
 
   const payloadStr = JSON.stringify(payload);
@@ -131,7 +132,8 @@ export async function verifySession(
     const payload: SessionPayload = JSON.parse(payloadJson);
 
     if (payload.role !== "admin" || payload.email !== process.env.ADMIN_SEED_EMAIL?.trim().toLowerCase() ||
-        !Number.isFinite(payload.expiresAt) || Date.now() >= payload.expiresAt) {
+        !Number.isSafeInteger(payload.issuedAt) || payload.issuedAt > Date.now() ||
+        payload.expiresAt !== payload.issuedAt + 8 * 60 * 60 * 1000 || Date.now() >= payload.expiresAt) {
       return null;
     }
 
