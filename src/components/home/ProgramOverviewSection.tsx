@@ -45,8 +45,8 @@ export function ProgramOverviewSection({
             <Image
               fill
               unoptimized
-              src="/images/pathways/library.webp"
-              alt="Illustration of a wood-panelled university library and study hall"
+              src="/images/pathways/rit-campus.webp"
+              alt="Colour-edited view of the Rathinam Institute of Technology campus entrance and academic building"
               sizes="(min-width:1000px) 40vw,100vw"
             />
           </div>
