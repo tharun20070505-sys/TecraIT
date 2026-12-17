@@ -6,7 +6,10 @@ import mongoose from "mongoose";
 import { connectToDatabase } from "@/lib/mongodb";
 import { courses } from "./courses";
 
+import { tracks } from "./tracks";
+
 const identity = z.object({
+  original: z.boolean().default(true),
   name: z
     .string()
     .trim()
@@ -56,7 +59,7 @@ export async function progress(
   const id = createHmac("sha256", secret)
     .update(
       JSON.stringify([
-        "learning-v1",
+        valid.data.original ? "learning-v1" : "academy-v2",
         name.normalize().toLowerCase().replace(/\s+/g, " "),
         number.toUpperCase(),
         course,
@@ -67,7 +70,7 @@ export async function progress(
     if (!(await connectToDatabase()).isConnected) throw Error();
     const records =
       mongoose.connection.db!.collection<RecordData>("learning_progress");
-    const steps = courses[course].steps;
+    const steps = (valid.data.original ? courses : tracks)[course].steps;
     let record = (await records.findOne({ _id: id })) ?? { _id: id, step: 0 };
     let feedback: string[] = [];
     if (submission) {

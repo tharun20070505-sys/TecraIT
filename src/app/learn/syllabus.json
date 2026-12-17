@@ -1,0 +1,1338 @@
+[
+  {
+    "title": "Python & Machine Learning",
+    "summary": "Programming, data science and applied AI",
+    "tools": "Python 3, Jupyter/Colab, NumPy, pandas, scikit-learn, PyTorch or TensorFlow, Streamlit, Git",
+    "hours": 6,
+    "modules": [
+      {
+        "title": "Python foundations",
+        "text": "Setup, syntax, variables, types, input/output, operators, conversions and debugging.",
+        "practice": "Build a bill calculator and unit converter."
+      },
+      {
+        "title": "Control flow & collections",
+        "text": "Conditions, loops, lists, tuples, dictionaries, sets, slicing and comprehensions.",
+        "practice": "Create a marks and attendance analyzer."
+      },
+      {
+        "title": "Functions & software design",
+        "text": "Functions, scope, modules, packages, virtual environments, OOP, exceptions, files and tests.",
+        "practice": "Build a tested student-record CLI with CSV/JSON storage."
+      },
+      {
+        "title": "Numerical & tabular data",
+        "text": "NumPy arrays, broadcasting, indexing; pandas DataFrames, joins, grouping and missing values.",
+        "practice": "Clean and summarize an open dataset."
+      },
+      {
+        "title": "Statistics & visualization",
+        "text": "Descriptive statistics, distributions, correlation, probability, sampling, Matplotlib and Seaborn.",
+        "practice": "Produce an exploratory analysis report."
+      },
+      {
+        "title": "ML workflow",
+        "text": "Feature engineering, encoding, scaling, train/validation/test split, pipelines, leakage prevention.",
+        "practice": "Prepare a repeatable preprocessing pipeline."
+      },
+      {
+        "title": "Supervised ML",
+        "text": "Linear and logistic regression, k-NN, decision trees, random forest, SVM and boosting.",
+        "practice": "Predict an outcome and compare baseline models."
+      },
+      {
+        "title": "Unsupervised ML",
+        "text": "K-means, hierarchical clustering, DBSCAN, PCA and cluster evaluation.",
+        "practice": "Segment anonymized customer data."
+      },
+      {
+        "title": "Model evaluation",
+        "text": "MAE, RMSE, R², precision, recall, F1, confusion matrix, ROC-AUC, cross-validation and tuning.",
+        "practice": "Evaluate models, explain errors and write a model card."
+      },
+      {
+        "title": "Deep learning & NLP",
+        "text": "Neural networks, activation, loss, gradient descent, CNNs, text preprocessing and embeddings.",
+        "practice": "Train an image classifier or text sentiment model."
+      },
+      {
+        "title": "Generative AI & deployment",
+        "text": "LLM basics, prompting, retrieval, evaluation, responsible AI, FastAPI/Streamlit, model versioning.",
+        "practice": "Build a source-grounded mini assistant with evaluation."
+      },
+      {
+        "title": "Production capstone",
+        "text": "Reproducibility, version control, API validation, monitoring, privacy, fairness and documentation.",
+        "practice": "Deploy a tested ML demo using public or synthetic data."
+      }
+    ],
+    "capstone": "A reproducible end-to-end ML application with dataset documentation, baseline comparison, test metrics and deployment demo.",
+    "sample": "A: train = scaler.A(X_train)\nB: test = scaler.B(X_test)\nThe evaluation set contains 20 actual positives.",
+    "tasks": [
+      {
+        "prompt": "What does int(\"12\") + 3 return?",
+        "choices": ["123", "15", "TypeError"],
+        "solution": "15",
+        "hint": "Convert the input before adding."
+      },
+      {
+        "prompt": "Which structure stores a unique set of student IDs?",
+        "choices": ["set", "list", "tuple"],
+        "solution": "set",
+        "hint": "Sets discard duplicates."
+      },
+      {
+        "prompt": "Which handler catches int(\"absent\")?",
+        "choices": ["KeyError", "FileNotFoundError", "ValueError"],
+        "solution": "ValueError",
+        "hint": "The string has the expected type but an invalid value."
+      },
+      {
+        "prompt": "Which pandas operation computes a mean per class?",
+        "choices": ["drop_duplicates()", "groupby(\"class\").mean()", "head()"],
+        "solution": "groupby(\"class\").mean()",
+        "hint": "Form one group per class before aggregating."
+      },
+      {
+        "prompt": "Which centre resists a single extreme salary?",
+        "choices": ["Range", "Mean", "Median"],
+        "solution": "Median",
+        "hint": "Order observations and take the middle."
+      },
+      {
+        "prompt": "Where should a scaler learn its mean?",
+        "choices": ["Training fold only", "All rows", "Test fold only"],
+        "solution": "Training fold only",
+        "hint": "Keep validation statistics out of training."
+      },
+      {
+        "prompt": "Which model directly estimates a binary class probability?",
+        "choices": ["PCA", "K-means", "Logistic regression"],
+        "solution": "Logistic regression",
+        "hint": "Use a supervised classifier with a probability output."
+      },
+      {
+        "prompt": "Which algorithm labels sparse points as noise?",
+        "choices": ["DBSCAN", "PCA", "Linear regression"],
+        "solution": "DBSCAN",
+        "hint": "Look for density-based clustering."
+      },
+      {
+        "prompt": "Which metric measures the fraction of actual positives detected?",
+        "choices": ["Precision", "Specificity", "Recall"],
+        "solution": "Recall",
+        "hint": "Count missed positives in the denominator."
+      },
+      {
+        "prompt": "What converts token IDs to learned vectors?",
+        "choices": ["Embedding layer", "Loss function", "Max pooling"],
+        "solution": "Embedding layer",
+        "hint": "Look up a vector for each token."
+      },
+      {
+        "prompt": "How can you check a retrieved answer for grounding?",
+        "choices": [
+          "Count tokens",
+          "Compare claims with cited passages",
+          "Increase temperature"
+        ],
+        "solution": "Compare claims with cited passages",
+        "hint": "Each claim needs supporting evidence."
+      },
+      {
+        "prompt": "What makes a deployed experiment reproducible?",
+        "choices": [
+          "Keep only a screenshot",
+          "Pin data, code and dependency versions",
+          "Discard the split seed"
+        ],
+        "solution": "Pin data, code and dependency versions",
+        "hint": "Another person needs to recreate the run."
+      },
+      {
+        "prompt": "Which prevents repeated patient records crossing splits?",
+        "choices": [
+          "Sort by age",
+          "Group by patient",
+          "Shuffle rows independently"
+        ],
+        "solution": "Group by patient",
+        "hint": "Keep one person in one split."
+      },
+      {
+        "prompt": "What does PCA preserve in its first component?",
+        "choices": [
+          "Maximum projected variance",
+          "Row order",
+          "Label accuracy"
+        ],
+        "solution": "Maximum projected variance",
+        "hint": "PCA uses the data spread."
+      },
+      {
+        "prompt": "Which metric penalizes large regression errors more than MAE?",
+        "choices": ["F1", "RMSE", "Recall"],
+        "solution": "RMSE",
+        "hint": "Square errors before taking their mean."
+      },
+      {
+        "prompt": "What does a convolution learn in an image?",
+        "choices": ["File paths", "Class names", "Local patterns"],
+        "solution": "Local patterns",
+        "hint": "Filters move across nearby pixels."
+      },
+      {
+        "prompt": "How do you detect drift after release?",
+        "choices": [
+          "Delete logs",
+          "Compare incoming features with training distributions",
+          "Raise batch size"
+        ],
+        "solution": "Compare incoming features with training distributions",
+        "hint": "Monitor changes in input statistics."
+      },
+      {
+        "prompt": "Fill A with the scaler method that learns and transforms training rows.",
+        "choices": [],
+        "solution": "fit_transform",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Fill B with the method that reuses the learned scale.",
+        "choices": [],
+        "solution": "transform",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Of 20 positive cases the model finds 15. Enter recall as a whole percent.",
+        "choices": [],
+        "solution": "75",
+        "hint": "Review the brief and use the exact requested format."
+      }
+    ]
+  },
+  {
+    "title": "JavaScript & Full-Stack Development",
+    "summary": "Browser, modern frontend and backend engineering",
+    "tools": "VS Code, Node.js, Git, React, TypeScript, Express, MongoDB, Postman, Vite",
+    "hours": 4,
+    "modules": [
+      {
+        "title": "Web foundations",
+        "text": "Semantic HTML, CSS box model, Flexbox, Grid, responsive layouts and accessibility.",
+        "practice": "Create a responsive department profile page."
+      },
+      {
+        "title": "JavaScript fundamentals",
+        "text": "Variables, types, operators, control flow, functions, scope and error handling.",
+        "practice": "Create a calculator and quiz engine."
+      },
+      {
+        "title": "Data & language features",
+        "text": "Arrays, objects, destructuring, spread, modules, closures and higher-order functions.",
+        "practice": "Implement a searchable project directory."
+      },
+      {
+        "title": "Browser interaction",
+        "text": "DOM, events, forms, validation, local storage and accessibility testing.",
+        "practice": "Build an interactive task tracker."
+      },
+      {
+        "title": "Asynchronous JavaScript",
+        "text": "Promises, async/await, fetch, JSON, error and loading states.",
+        "practice": "Build a dashboard consuming a public API."
+      },
+      {
+        "title": "React & TypeScript",
+        "text": "Components, props, state, effects, routing, typed interfaces and reusable design.",
+        "practice": "Create a multi-page student portfolio."
+      },
+      {
+        "title": "Backend foundations",
+        "text": "Node.js runtime, npm, Express, routing, middleware and REST conventions.",
+        "practice": "Develop a documented events API."
+      },
+      {
+        "title": "Database engineering",
+        "text": "MongoDB schemas, CRUD, indexing, aggregation, pagination and data validation.",
+        "practice": "Create a searchable event management database."
+      },
+      {
+        "title": "Authentication & security",
+        "text": "Password hashing, session/token auth, authorization, input validation, CSRF/XSS and rate limits.",
+        "practice": "Build role-based login with protected routes."
+      },
+      {
+        "title": "Testing & quality",
+        "text": "Unit, integration and browser tests, linting, debugging and error boundaries.",
+        "practice": "Test a full registration and approval flow."
+      },
+      {
+        "title": "Advanced web engineering",
+        "text": "Caching, code splitting, performance, accessibility, real-time updates and CI/CD.",
+        "practice": "Optimize a dashboard and configure automated checks."
+      },
+      {
+        "title": "Full-stack capstone",
+        "text": "Architecture, deployment, environment variables, logs, secure configuration and documentation.",
+        "practice": "Deploy an event registration or student project portal."
+      }
+    ],
+    "capstone": "A responsive full-stack application with secure access, CRUD, tests, deployment and a documented API.",
+    "sample": "app.A(\"/registrations\", authenticate, (req, res) => {\n  if (!req.user.canRegister) return res.sendStatus(B);\n  // Save a validated registration successfully\n  return res.sendStatus(C);\n});",
+    "tasks": [
+      {
+        "prompt": "Which element identifies the primary page content?",
+        "choices": ["span", "footer", "main"],
+        "solution": "main",
+        "hint": "Use a semantic landmark."
+      },
+      {
+        "prompt": "What is the result of 2 + \"3\" in JavaScript?",
+        "choices": ["NaN", "5", "\"23\""],
+        "solution": "\"23\"",
+        "hint": "A string operand triggers concatenation."
+      },
+      {
+        "prompt": "Which array method returns all matching projects?",
+        "choices": ["some", "find", "filter"],
+        "solution": "filter",
+        "hint": "Keep every item passing the predicate."
+      },
+      {
+        "prompt": "Which event covers both Enter and the form submit button?",
+        "choices": ["focus", "mouseover", "submit"],
+        "solution": "submit",
+        "hint": "Handle submission on the form itself."
+      },
+      {
+        "prompt": "How should fetch handle an HTTP 404?",
+        "choices": [
+          "Assume valid JSON",
+          "Check response.ok",
+          "Rely on catch alone"
+        ],
+        "solution": "Check response.ok",
+        "hint": "HTTP failures can resolve the promise."
+      },
+      {
+        "prompt": "What updates a React counter and schedules a render?",
+        "choices": [
+          "Mutating props",
+          "A state setter",
+          "Assigning a local variable"
+        ],
+        "solution": "A state setter",
+        "hint": "State persists between renders."
+      },
+      {
+        "prompt": "Which Express route creates an event in a REST collection?",
+        "choices": ["GET /events", "POST /events", "DELETE /events"],
+        "solution": "POST /events",
+        "hint": "Submit a representation to the collection."
+      },
+      {
+        "prompt": "What speeds frequent exact searches by event code?",
+        "choices": [
+          "An extra collection scan",
+          "Larger documents",
+          "An index on code"
+        ],
+        "solution": "An index on code",
+        "hint": "Index fields used by frequent queries."
+      },
+      {
+        "prompt": "Where must admin permission be enforced?",
+        "choices": ["Hidden menu", "Server endpoint", "Browser storage"],
+        "solution": "Server endpoint",
+        "hint": "Clients can send requests directly."
+      },
+      {
+        "prompt": "Which test exercises registration through approval in a browser?",
+        "choices": ["Unit test of a label", "Formatter", "End-to-end test"],
+        "solution": "End-to-end test",
+        "hint": "Exercise the entire user journey."
+      },
+      {
+        "prompt": "How can a dashboard defer a heavy chart bundle?",
+        "choices": [
+          "Load all routes upfront",
+          "Disable caching",
+          "Dynamic import"
+        ],
+        "solution": "Dynamic import",
+        "hint": "Request code when the chart opens."
+      },
+      {
+        "prompt": "Where should production database credentials live?",
+        "choices": [
+          "Client bundle",
+          "Public Git history",
+          "Server environment secrets"
+        ],
+        "solution": "Server environment secrets",
+        "hint": "Only the server needs the credentials."
+      },
+      {
+        "prompt": "Which CSS layout handles rows and columns together?",
+        "choices": ["Grid", "Inline text", "Float"],
+        "solution": "Grid",
+        "hint": "Use two-dimensional tracks."
+      },
+      {
+        "prompt": "Which status signals successful resource creation?",
+        "choices": ["401", "201", "500"],
+        "solution": "201",
+        "hint": "Creation is a successful 2xx operation."
+      },
+      {
+        "prompt": "How should passwords be stored?",
+        "choices": ["Base64", "Plain text", "Salted adaptive hashes"],
+        "solution": "Salted adaptive hashes",
+        "hint": "Use a one-way password-specific algorithm."
+      },
+      {
+        "prompt": "Which MongoDB operation changes a single matching record?",
+        "choices": ["findOne", "updateOne", "countDocuments"],
+        "solution": "updateOne",
+        "hint": "Choose a single-document write."
+      },
+      {
+        "prompt": "What should CI do when registration tests fail?",
+        "choices": [
+          "Block release and report the failure",
+          "Ignore the failure",
+          "Remove the tests"
+        ],
+        "solution": "Block release and report the failure",
+        "hint": "Resolve regressions before release."
+      },
+      {
+        "prompt": "Fill A with the lowercase Express method to create a registration.",
+        "choices": [],
+        "solution": "post",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Fill B with the HTTP status for an authenticated user lacking permission.",
+        "choices": [],
+        "solution": "403",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Fill C with the HTTP created status.",
+        "choices": [],
+        "solution": "201",
+        "hint": "Review the brief and use the exact requested format."
+      }
+    ]
+  },
+  {
+    "title": "Java & Backend Engineering",
+    "summary": "Core Java, algorithms and enterprise backend",
+    "tools": "JDK, IntelliJ IDEA, Maven or Gradle, JUnit, SQL, Spring Boot, Git",
+    "hours": 4,
+    "modules": [
+      {
+        "title": "Java foundations",
+        "text": "JDK/JVM, compilation, types, variables, operators, I/O and debugging.",
+        "practice": "Build a console billing application."
+      },
+      {
+        "title": "Control flow & data",
+        "text": "Conditions, loops, arrays, strings, methods, recursion and complexity basics.",
+        "practice": "Solve number, string and array problems."
+      },
+      {
+        "title": "Object-oriented programming",
+        "text": "Classes, objects, constructors, inheritance, interfaces, polymorphism and encapsulation.",
+        "practice": "Develop a library lending model."
+      },
+      {
+        "title": "Robust Java",
+        "text": "Exceptions, generics, packages, file I/O, date/time and unit testing.",
+        "practice": "Create a validated student record manager."
+      },
+      {
+        "title": "Collections & streams",
+        "text": "Lists, sets, maps, queues, comparators, lambdas, streams and Optional.",
+        "practice": "Summarize attendance and marks data."
+      },
+      {
+        "title": "Data structures & algorithms",
+        "text": "Stacks, queues, linked lists, trees, graphs, hashing, searching, sorting and Big-O.",
+        "practice": "Implement and benchmark common algorithms."
+      },
+      {
+        "title": "Concurrency",
+        "text": "Threads, executors, synchronization, race conditions, futures and basic JVM memory.",
+        "practice": "Build a thread-safe booking simulator."
+      },
+      {
+        "title": "SQL & JDBC",
+        "text": "Relational modeling, joins, transactions, prepared statements and JDBC.",
+        "practice": "Create a database-backed inventory tool."
+      },
+      {
+        "title": "Spring Boot fundamentals",
+        "text": "Dependency injection, configuration, controllers, services and REST APIs.",
+        "practice": "Build a campus events REST service."
+      },
+      {
+        "title": "Persistence & security",
+        "text": "JPA, entity relationships, migrations, validation, Spring Security and role checks.",
+        "practice": "Implement secure user and event management."
+      },
+      {
+        "title": "Advanced backend",
+        "text": "Pagination, caching, logging, API testing, Docker basics, CI/CD and deployment.",
+        "practice": "Package and test a backend service."
+      },
+      {
+        "title": "Enterprise capstone",
+        "text": "Layered architecture, transactions, documentation, load testing basics and monitoring.",
+        "practice": "Deploy a library or placement management API."
+      }
+    ],
+    "capstone": "A layered Java backend with SQL database, access control, unit/integration tests, API documentation and demo.",
+    "sample": "@A\npublic void lend(int id) throws SQLException {\n  // Prepared UPDATE with one integer placeholder\n  statement.B(1, id);\n  int changed = statement.C();\n}",
+    "tasks": [
+      {
+        "prompt": "Which tool compiles a Java source file?",
+        "choices": ["javac", "javadoc", "java -version"],
+        "solution": "javac",
+        "hint": "Compilation produces bytecode."
+      },
+      {
+        "prompt": "Which index accesses the last item of a nonempty array a?",
+        "choices": ["a.length", "a.length - 1", "1"],
+        "solution": "a.length - 1",
+        "hint": "Indexing starts at zero."
+      },
+      {
+        "prompt": "How do you protect a book’s loan state?",
+        "choices": [
+          "Global variable",
+          "Private field with validated methods",
+          "Public writable field"
+        ],
+        "solution": "Private field with validated methods",
+        "hint": "Encapsulation controls updates."
+      },
+      {
+        "prompt": "Which JUnit assertion checks rejection of invalid input by exception?",
+        "choices": ["assertNull", "assertSame", "assertThrows"],
+        "solution": "assertThrows",
+        "hint": "Specify the expected exception class."
+      },
+      {
+        "prompt": "Which collection keeps unique attendance IDs?",
+        "choices": ["LinkedList", "HashSet", "ArrayList"],
+        "solution": "HashSet",
+        "hint": "A set rejects duplicates."
+      },
+      {
+        "prompt": "What is binary search time on a sorted array in the worst case?",
+        "choices": ["O(n²)", "O(log n)", "O(1)"],
+        "solution": "O(log n)",
+        "hint": "Each comparison halves the search space."
+      },
+      {
+        "prompt": "What prevents two threads booking the last seat in one JVM?",
+        "choices": [
+          "Use a volatile count alone",
+          "Sleep before writing",
+          "Lock the check and update together"
+        ],
+        "solution": "Lock the check and update together",
+        "hint": "The entire decision must be atomic."
+      },
+      {
+        "prompt": "How should JDBC bind a user-supplied product ID?",
+        "choices": [
+          "Comment in SQL",
+          "PreparedStatement parameter",
+          "SQL string concatenation"
+        ],
+        "solution": "PreparedStatement parameter",
+        "hint": "Keep values separate from SQL syntax."
+      },
+      {
+        "prompt": "How can Spring supply a required service to a controller?",
+        "choices": [
+          "Static global lookup",
+          "Constructor injection",
+          "Copy service code"
+        ],
+        "solution": "Constructor injection",
+        "hint": "Declare the dependency as a constructor argument."
+      },
+      {
+        "prompt": "Which annotation identifies a JPA primary key?",
+        "choices": ["@Service", "@Bean", "@Id"],
+        "solution": "@Id",
+        "hint": "Each entity needs a stable identifier."
+      },
+      {
+        "prompt": "What limits response size for a large catalogue?",
+        "choices": ["More threads", "Pagination", "Verbose logging"],
+        "solution": "Pagination",
+        "hint": "Return one bounded page at a time."
+      },
+      {
+        "prompt": "What keeps a loan and its stock update consistent on failure?",
+        "choices": [
+          "Independent commits",
+          "A longer timeout",
+          "One transaction"
+        ],
+        "solution": "One transaction",
+        "hint": "Both writes must succeed together."
+      },
+      {
+        "prompt": "Which interface models first-in first-out processing with a standard FIFO implementation?",
+        "choices": ["Set", "Queue", "Map"],
+        "solution": "Queue",
+        "hint": "Remove from the head and add at the tail."
+      },
+      {
+        "prompt": "Which stream operation keeps only passing marks?",
+        "choices": ["sorted", "map", "filter"],
+        "solution": "filter",
+        "hint": "Evaluate a condition on each mark."
+      },
+      {
+        "prompt": "Which SQL join keeps books without loans on the left?",
+        "choices": ["CROSS JOIN", "LEFT JOIN", "INNER JOIN"],
+        "solution": "LEFT JOIN",
+        "hint": "Keep unmatched rows of the first table."
+      },
+      {
+        "prompt": "Where should lending rules be shared across controllers?",
+        "choices": ["Service layer", "Log file", "HTML template"],
+        "solution": "Service layer",
+        "hint": "Centralize business decisions."
+      },
+      {
+        "prompt": "What verifies persistence against a real test database?",
+        "choices": [
+          "Mock-only controller test",
+          "Integration test",
+          "Code formatting"
+        ],
+        "solution": "Integration test",
+        "hint": "Exercise the repository and database together."
+      },
+      {
+        "prompt": "Fill A with the Spring annotation for an atomic loan operation, without @.",
+        "choices": [],
+        "solution": "Transactional",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Fill B with the JDBC method for binding an integer ID.",
+        "choices": [],
+        "solution": "setInt",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Fill C with the JDBC method returning the affected row count.",
+        "choices": [],
+        "solution": "executeUpdate",
+        "hint": "Review the brief and use the exact requested format."
+      }
+    ]
+  },
+  {
+    "title": "Aptitude & Logical Reasoning",
+    "summary": "Placement mathematics, reasoning and problem solving",
+    "tools": "Practice notebooks, timed quizzes, spreadsheets, mock assessments and error logs",
+    "hours": 5,
+    "modules": [
+      {
+        "title": "Number fundamentals",
+        "text": "Integers, fractions, decimals, divisibility, HCF, LCM, simplification and approximation.",
+        "practice": "Solve 30 mixed accuracy questions."
+      },
+      {
+        "title": "Arithmetic essentials",
+        "text": "Percentages, averages, ratio, proportion, mixtures and ages.",
+        "practice": "Solve real-life marks and budget problems."
+      },
+      {
+        "title": "Commercial mathematics",
+        "text": "Profit/loss, discount, simple and compound interest and partnership.",
+        "practice": "Compare pricing and interest scenarios."
+      },
+      {
+        "title": "Rates & motion",
+        "text": "Time and work, pipes, speed, distance, trains, boats and relative motion.",
+        "practice": "Complete a timed rate-problem set."
+      },
+      {
+        "title": "Algebra & geometry",
+        "text": "Equations, inequalities, sequences, mensuration, basic geometry and coordinate concepts.",
+        "practice": "Calculate areas and solve equation puzzles."
+      },
+      {
+        "title": "Counting & probability",
+        "text": "Factorials, permutations, combinations, probability and conditional probability basics.",
+        "practice": "Analyze card, dice and arrangement problems."
+      },
+      {
+        "title": "Pattern reasoning",
+        "text": "Series, analogy, coding-decoding, odd-one-out and alphabet patterns.",
+        "practice": "Complete a pattern challenge with explanations."
+      },
+      {
+        "title": "Analytical reasoning",
+        "text": "Directions, blood relations, syllogisms, arrangements and statement/conclusion.",
+        "practice": "Solve seating and scheduling puzzles."
+      },
+      {
+        "title": "Data interpretation",
+        "text": "Tables, bar/line/pie charts, comparison, caselets, estimation and data sufficiency.",
+        "practice": "Interpret a business dataset under time limits."
+      },
+      {
+        "title": "Verbal aptitude",
+        "text": "Grammar, sentence correction, vocabulary in context, paragraph ordering and comprehension.",
+        "practice": "Complete a reading and correction assessment."
+      },
+      {
+        "title": "Programming aptitude",
+        "text": "Pseudocode, trace tables, output prediction, debugging, algorithmic logic and complexity.",
+        "practice": "Trace and correct 15 code snippets."
+      },
+      {
+        "title": "Placement simulation",
+        "text": "Mixed difficulty sets, time allocation, skip strategy, error analysis and revision.",
+        "practice": "Complete three timed mocks and review mistakes."
+      }
+    ],
+    "capstone": "A tracked improvement portfolio with timed mock scores, accuracy, time per question and an error-remediation log.",
+    "sample": "Mock | Correct | Attempted | Minutes\n1    | 24      | 40        | 40\n2    | 36      | 40        | 35\n3    | 36      | 40        | 30",
+    "tasks": [
+      {
+        "prompt": "What is the LCM of 6 and 8?",
+        "choices": ["2", "48", "24"],
+        "solution": "24",
+        "hint": "Find the smallest shared positive multiple."
+      },
+      {
+        "prompt": "A score rises from 60 to 75. What is the percentage increase?",
+        "choices": ["25%", "15%", "20%"],
+        "solution": "25%",
+        "hint": "Divide the gain by the starting score."
+      },
+      {
+        "prompt": "What is ₹1,000 worth after two years at 10% compounded annually?",
+        "choices": ["₹1,200", "₹1,210", "₹1,100"],
+        "solution": "₹1,210",
+        "hint": "Multiply by 1.1 twice."
+      },
+      {
+        "prompt": "Two taps each fill a tank in 6 hours. Together they need how long?",
+        "choices": ["3 hours", "12 hours", "6 hours"],
+        "solution": "3 hours",
+        "hint": "Add the rates of filling."
+      },
+      {
+        "prompt": "A square has perimeter 36 cm. What is its area?",
+        "choices": ["81 cm²", "36 cm²", "144 cm²"],
+        "solution": "81 cm²",
+        "hint": "Divide by four before squaring."
+      },
+      {
+        "prompt": "How many pairs can be selected from five students?",
+        "choices": ["10", "20", "25"],
+        "solution": "10",
+        "hint": "Each unordered pair is counted twice in 5 × 4."
+      },
+      {
+        "prompt": "Continue the doubling sequence 3, 6, 12, 24.",
+        "choices": ["36", "27", "48"],
+        "solution": "48",
+        "hint": "Multiply the last term by two."
+      },
+      {
+        "prompt": "All interns are students. No student is a manager. What follows?",
+        "choices": [
+          "Some interns are managers",
+          "No intern is a manager",
+          "All students are interns"
+        ],
+        "solution": "No intern is a manager",
+        "hint": "Follow the subset relationship."
+      },
+      {
+        "prompt": "Sales are 80, 90 and 130. What is the quarterly total?",
+        "choices": ["220", "300", "100"],
+        "solution": "300",
+        "hint": "Sum all three months."
+      },
+      {
+        "prompt": "Choose the correct sentence.",
+        "choices": [
+          "Each student have a pass.",
+          "Each students has a pass.",
+          "Each student has a pass."
+        ],
+        "solution": "Each student has a pass.",
+        "hint": "Each takes a singular verb."
+      },
+      {
+        "prompt": "Start x at 2 and double it three times. What is x?",
+        "choices": ["16", "12", "8"],
+        "solution": "16",
+        "hint": "Trace each iteration separately."
+      },
+      {
+        "prompt": "Which review helps prevent repeat errors?",
+        "choices": [
+          "Log the cause and retry similar items",
+          "Skip all wrong answers",
+          "Record only the rank"
+        ],
+        "solution": "Log the cause and retry similar items",
+        "hint": "Track the reasoning that failed."
+      },
+      {
+        "prompt": "What is the average of 12, 15 and 24?",
+        "choices": ["17", "18", "16"],
+        "solution": "17",
+        "hint": "Divide the sum by three."
+      },
+      {
+        "prompt": "A train travels 150 km in 2.5 hours. Find its speed.",
+        "choices": ["60 km/h", "75 km/h", "50 km/h"],
+        "solution": "60 km/h",
+        "hint": "Divide distance by time."
+      },
+      {
+        "prompt": "Given an even roll on a fair die, what is the chance of 6?",
+        "choices": ["1/6", "1/2", "1/3"],
+        "solution": "1/3",
+        "hint": "Only three even outcomes remain."
+      },
+      {
+        "prompt": "A must precede B and B precedes C. Which is valid?",
+        "choices": ["BCA", "CAB", "ABC"],
+        "solution": "ABC",
+        "hint": "Apply both constraints."
+      },
+      {
+        "prompt": "How many iterations run for i from 0 while i < 8, adding 2?",
+        "choices": ["4", "5", "8"],
+        "solution": "4",
+        "hint": "List the values below eight."
+      },
+      {
+        "prompt": "Enter mock 2 accuracy as a whole percentage of attempted questions.",
+        "choices": [],
+        "solution": "90",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Enter average seconds per attempted question in mock 3.",
+        "choices": [],
+        "solution": "45",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Enter the increase in correct answers from mock 1 to mock 3.",
+        "choices": [],
+        "solution": "12",
+        "hint": "Review the brief and use the exact requested format."
+      }
+    ]
+  },
+  {
+    "title": "English Communication Skills",
+    "summary": "Confident academic and professional English",
+    "tools": "Reading materials, recorded speaking, peer feedback, presentations and interview practice",
+    "hours": 2,
+    "modules": [
+      {
+        "title": "Foundation grammar",
+        "text": "Parts of speech, subject-verb agreement, sentence structure and articles.",
+        "practice": "Write and speak ten accurate everyday sentences."
+      },
+      {
+        "title": "Tenses & vocabulary",
+        "text": "Present, past and future forms; word families, collocations and contextual vocabulary.",
+        "practice": "Describe daily routines and past experiences."
+      },
+      {
+        "title": "Everyday dialogue",
+        "text": "Greetings, requests, directions, clarification, polite disagreement and turn-taking.",
+        "practice": "Role-play campus and classroom conversations."
+      },
+      {
+        "title": "Listening & intelligibility",
+        "text": "Main ideas, details, pronunciation, stress, pauses and active listening.",
+        "practice": "Summarize a short talk and record a response."
+      },
+      {
+        "title": "Speaking fluency",
+        "text": "Thought organization, storytelling, filler control and self-correction.",
+        "practice": "Deliver a two-minute unscripted speech."
+      },
+      {
+        "title": "Reading & writing",
+        "text": "Skimming, scanning, summaries, paragraph structure, punctuation and editing.",
+        "practice": "Write a clear technical summary."
+      },
+      {
+        "title": "Professional communication",
+        "text": "Email, notices, formal requests, reports, messages and tone.",
+        "practice": "Draft an internship enquiry and meeting summary."
+      },
+      {
+        "title": "Group discussion",
+        "text": "Evidence, active listening, consensus, respectful debate and inclusive participation.",
+        "practice": "Participate in a moderated discussion."
+      },
+      {
+        "title": "Presentation skills",
+        "text": "Audience analysis, slide narrative, visuals, transitions, delivery and Q&A.",
+        "practice": "Present a technical project for five minutes."
+      },
+      {
+        "title": "Workplace interaction",
+        "text": "Meetings, feedback, collaboration, conflict resolution and status updates.",
+        "practice": "Simulate a product-team meeting."
+      },
+      {
+        "title": "Interview preparation",
+        "text": "Self-introduction, STAR responses, project explanation, HR questions and follow-up.",
+        "practice": "Record and review a mock interview."
+      },
+      {
+        "title": "Communication capstone",
+        "text": "Formal presentation, negotiation basics, technical explanation and reflection.",
+        "practice": "Deliver a project pitch, answer questions and receive feedback."
+      }
+    ],
+    "capstone": "An English communication portfolio: professional emails, recorded presentations, group-discussion feedback and a mock interview.",
+    "sample": "Maya will revise the demo. Ravi will arrange the room. We moved the rehearsal from Thursday to Friday. Our prototype reduced waiting time from 30 seconds to 18 seconds.",
+    "tasks": [
+      {
+        "prompt": "Which sentence agrees with its subject?",
+        "choices": [
+          "The team be ready.",
+          "The team are readying is.",
+          "The team is ready."
+        ],
+        "solution": "The team is ready.",
+        "hint": "Use a singular verb with a singular unit."
+      },
+      {
+        "prompt": "Which describes a finished action yesterday?",
+        "choices": [
+          "I will submit it yesterday.",
+          "I submit it yesterday.",
+          "I submitted it yesterday."
+        ],
+        "solution": "I submitted it yesterday.",
+        "hint": "Use simple past for a finished time."
+      },
+      {
+        "prompt": "How can you clarify a classroom instruction?",
+        "choices": [
+          "Could you repeat the last step?",
+          "I will guess.",
+          "That makes no sense."
+        ],
+        "solution": "Could you repeat the last step?",
+        "hint": "Ask for the specific missing detail."
+      },
+      {
+        "prompt": "A speaker says the room changed but the time did not. What should you confirm?",
+        "choices": ["The new room", "A cancellation", "A new date"],
+        "solution": "The new room",
+        "hint": "Listen for what changed."
+      },
+      {
+        "prompt": "How should you recover after losing your train of thought?",
+        "choices": [
+          "Rush through unrelated details",
+          "Repeat fillers",
+          "Pause and restate the main idea"
+        ],
+        "solution": "Pause and restate the main idea",
+        "hint": "Use a short pause to reorganize."
+      },
+      {
+        "prompt": "How do you find a specific deadline in a long notice?",
+        "choices": [
+          "Read only the title",
+          "Scan for dates",
+          "Count paragraphs"
+        ],
+        "solution": "Scan for dates",
+        "hint": "Search for the information type."
+      },
+      {
+        "prompt": "Which subject line makes a request clear?",
+        "choices": [
+          "Very urgent",
+          "Request for June internship details",
+          "Hello"
+        ],
+        "solution": "Request for June internship details",
+        "hint": "Name the purpose and relevant period."
+      },
+      {
+        "prompt": "How can you include a quieter teammate?",
+        "choices": [
+          "Close the discussion",
+          "Speak for them",
+          "Invite their view and pause"
+        ],
+        "solution": "Invite their view and pause",
+        "hint": "Leave room for another perspective."
+      },
+      {
+        "prompt": "What helps a nontechnical audience understand a chart?",
+        "choices": [
+          "Hide the labels",
+          "Explain the main trend in plain language",
+          "Read every cell"
+        ],
+        "solution": "Explain the main trend in plain language",
+        "hint": "Connect the visual to one takeaway."
+      },
+      {
+        "prompt": "What makes feedback actionable?",
+        "choices": [
+          "Name the issue and suggest a change",
+          "Say only “bad”",
+          "Judge the person"
+        ],
+        "solution": "Name the issue and suggest a change",
+        "hint": "Focus on observable behaviour."
+      },
+      {
+        "prompt": "What does R represent in a STAR answer?",
+        "choices": ["Role", "Result", "Request"],
+        "solution": "Result",
+        "hint": "Finish with the outcome."
+      },
+      {
+        "prompt": "How should you answer an unknown question after a pitch?",
+        "choices": [
+          "Acknowledge it and agree on a follow-up",
+          "Ignore the question",
+          "Invent a number"
+        ],
+        "solution": "Acknowledge it and agree on a follow-up",
+        "hint": "Be transparent about uncertainty."
+      },
+      {
+        "prompt": "Which article fits “___ engineer joined us”?",
+        "choices": ["An", "A", "No article"],
+        "solution": "An",
+        "hint": "Listen to the first vowel sound."
+      },
+      {
+        "prompt": "Which transition introduces a contrast?",
+        "choices": ["However", "Additionally", "Similarly"],
+        "solution": "However",
+        "hint": "Signal a shift in direction."
+      },
+      {
+        "prompt": "What belongs in meeting minutes?",
+        "choices": [
+          "Every filler word",
+          "Unrelated opinions",
+          "Decision, owner and deadline"
+        ],
+        "solution": "Decision, owner and deadline",
+        "hint": "Record commitments for follow-up."
+      },
+      {
+        "prompt": "Which supports a project claim?",
+        "choices": [
+          "An unsupported adjective",
+          "Measured before-and-after results",
+          "A longer title"
+        ],
+        "solution": "Measured before-and-after results",
+        "hint": "Provide verifiable evidence."
+      },
+      {
+        "prompt": "Which closes an interview professionally?",
+        "choices": [
+          "Interrupt the last question",
+          "Thank the panel and confirm next steps",
+          "Demand an immediate offer"
+        ],
+        "solution": "Thank the panel and confirm next steps",
+        "hint": "Respect the panel’s time."
+      },
+      {
+        "prompt": "Who owns the revised demo? Enter the first name exactly as given.",
+        "choices": [],
+        "solution": "Maya",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Enter the agreed day for the rehearsal.",
+        "choices": [],
+        "solution": "Friday",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Enter the measured reduction in waiting time in seconds.",
+        "choices": [],
+        "solution": "12",
+        "hint": "Review the brief and use the exact requested format."
+      }
+    ]
+  },
+  {
+    "title": "American English Communication",
+    "summary": "US-oriented professional and cross-cultural communication",
+    "tools": "US English audio, authentic transcripts, recording tools, conversation partners and role-play",
+    "hours": 2,
+    "modules": [
+      {
+        "title": "US English essentials",
+        "text": "Common US vocabulary, spelling conventions, numbers, dates and everyday expressions.",
+        "practice": "Compare workplace vocabulary and introduce yourself."
+      },
+      {
+        "title": "Speech sound awareness",
+        "text": "Common US vowel contrasts, consonants, syllables and intelligible articulation.",
+        "practice": "Record minimal-pair and clear speech practice."
+      },
+      {
+        "title": "Stress & rhythm",
+        "text": "Word stress, sentence emphasis, reductions, linking and natural pausing.",
+        "practice": "Shadow short spoken examples at comfortable speed."
+      },
+      {
+        "title": "Listening comprehension",
+        "text": "Varied US regional and individual accents, fast speech, context and clarification.",
+        "practice": "Summarize short interviews or podcasts."
+      },
+      {
+        "title": "Everyday conversation",
+        "text": "Small talk, questions, polite requests, conversational transitions and idioms in context.",
+        "practice": "Role-play networking and informal discussions."
+      },
+      {
+        "title": "Professional writing",
+        "text": "Concise US-style emails, meeting notes, resume wording and direct but courteous tone.",
+        "practice": "Write a follow-up email and status message."
+      },
+      {
+        "title": "Workplace meetings",
+        "text": "Agendas, updates, turn-taking, asking for clarification and summarizing decisions.",
+        "practice": "Run a stand-up and document action items."
+      },
+      {
+        "title": "Cross-cultural collaboration",
+        "text": "Time zones, inclusive language, feedback styles, boundaries and avoiding stereotypes.",
+        "practice": "Handle a remote-team misunderstanding respectfully."
+      },
+      {
+        "title": "Client communication",
+        "text": "Requirements discovery, scope clarification, progress reporting and expectation setting.",
+        "practice": "Simulate a US client project call."
+      },
+      {
+        "title": "Technical communication",
+        "text": "Explain architecture, demos, trade-offs, incidents and troubleshooting in plain English.",
+        "practice": "Present an application to a nontechnical audience."
+      },
+      {
+        "title": "US-oriented interviews",
+        "text": "Resume walkthrough, behavioral STAR stories, technical thinking aloud and follow-up.",
+        "practice": "Complete a mock interview and targeted review."
+      },
+      {
+        "title": "International capstone",
+        "text": "Remote presentation, stakeholder Q&A, negotiation, recap and self-reflection.",
+        "practice": "Conduct a simulated international client demo."
+      }
+    ],
+    "capstone": "A recorded international client meeting and interview, judged on clarity, listening, professionalism and confidence rather than accent imitation.",
+    "sample": "We agreed to meet on May 8 at 3 p.m. Eastern time. We will demonstrate registration now and save analytics for the next release. Please confirm the revised scope.",
+    "tasks": [
+      {
+        "prompt": "Which is standard US spelling?",
+        "choices": ["color", "colur", "colour"],
+        "solution": "color",
+        "hint": "US spelling usually drops the u in this word."
+      },
+      {
+        "prompt": "Which pair contrasts vowel sounds only?",
+        "choices": ["fan / van", "ship / sheep", "cat / bat"],
+        "solution": "ship / sheep",
+        "hint": "Keep the initial and final consonants unchanged."
+      },
+      {
+        "prompt": "What does stressing TODAY in “Send it TODAY” highlight?",
+        "choices": ["Deadline", "Sender", "File type"],
+        "solution": "Deadline",
+        "hint": "Stress draws attention to one word."
+      },
+      {
+        "prompt": "You missed a number on a call. What should you do?",
+        "choices": [
+          "Guess from the accent",
+          "Skip the detail",
+          "Repeat what you heard and ask for confirmation"
+        ],
+        "solution": "Repeat what you heard and ask for confirmation",
+        "hint": "Verify important details directly."
+      },
+      {
+        "prompt": "Which opens a conversation at a conference?",
+        "choices": [
+          "Send your notes now.",
+          "What did you think of the talk?",
+          "How much do you earn?"
+        ],
+        "solution": "What did you think of the talk?",
+        "hint": "Start with shared context."
+      },
+      {
+        "prompt": "Which is a direct, courteous request?",
+        "choices": [
+          "Could you send the report by noon?",
+          "Send it now!",
+          "About that thing…"
+        ],
+        "solution": "Could you send the report by noon?",
+        "hint": "Specify the action and deadline politely."
+      },
+      {
+        "prompt": "What belongs in a stand-up update?",
+        "choices": [
+          "Full employment history",
+          "Every line of code",
+          "Progress, next task and blockers"
+        ],
+        "solution": "Progress, next task and blockers",
+        "hint": "Keep the team informed of dependencies."
+      },
+      {
+        "prompt": "How do you schedule across US and Indian time zones?",
+        "choices": [
+          "Say “at ten”",
+          "Assume a fixed offset year-round",
+          "Share a dated calendar invite with time zone"
+        ],
+        "solution": "Share a dated calendar invite with time zone",
+        "hint": "Daylight saving can change the offset."
+      },
+      {
+        "prompt": "A client asks for a faster app. What should you clarify?",
+        "choices": [
+          "Target load time and conditions",
+          "Office address",
+          "Preferred greeting"
+        ],
+        "solution": "Target load time and conditions",
+        "hint": "Agree on measurable acceptance criteria."
+      },
+      {
+        "prompt": "How can you explain an outage simply?",
+        "choices": [
+          "Read raw logs",
+          "Describe who was affected and the fix",
+          "Use unexplained acronyms"
+        ],
+        "solution": "Describe who was affected and the fix",
+        "hint": "Lead with user impact."
+      },
+      {
+        "prompt": "What shows reasoning in a technical interview?",
+        "choices": [
+          "Only name the language",
+          "Stay silent throughout",
+          "Explain assumptions and compare approaches"
+        ],
+        "solution": "Explain assumptions and compare approaches",
+        "hint": "Make decisions understandable."
+      },
+      {
+        "prompt": "What should follow an international demo?",
+        "choices": [
+          "Written recap with owners and deadlines",
+          "Another introduction",
+          "An unconfirmed promise"
+        ],
+        "solution": "Written recap with owners and deadlines",
+        "hint": "Make agreements explicit."
+      },
+      {
+        "prompt": "Which date avoids regional ambiguity?",
+        "choices": ["April 7, 2027", "07/04/27", "04/07/27"],
+        "solution": "April 7, 2027",
+        "hint": "Spell out the month."
+      },
+      {
+        "prompt": "What does “circle back” mean in a meeting?",
+        "choices": [
+          "Cancel the project",
+          "Approve the budget",
+          "Return to the topic later"
+        ],
+        "solution": "Return to the topic later",
+        "hint": "Think of revisiting an issue."
+      },
+      {
+        "prompt": "Which sounds like an invitation to clarify?",
+        "choices": [
+          "Never mind.",
+          "Could you walk me through that?",
+          "Obviously you are wrong."
+        ],
+        "solution": "Could you walk me through that?",
+        "hint": "Ask for an explanation."
+      },
+      {
+        "prompt": "Which STAR detail demonstrates impact?",
+        "choices": [
+          "Cut response time by 30%",
+          "Attended a meeting",
+          "Worked in an office"
+        ],
+        "solution": "Cut response time by 30%",
+        "hint": "Quantify the result."
+      },
+      {
+        "prompt": "Which quality matters most in a global demo?",
+        "choices": [
+          "Imitating an accent",
+          "Maximum speed",
+          "Clear and intelligible speech"
+        ],
+        "solution": "Clear and intelligible speech",
+        "hint": "Prioritize listener understanding."
+      },
+      {
+        "prompt": "Enter the agreed month and day as spoken, using a digit for the day.",
+        "choices": [],
+        "solution": "May 8",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Enter the US time zone name before “time”.",
+        "choices": [],
+        "solution": "Eastern",
+        "hint": "Review the brief and use the exact requested format."
+      },
+      {
+        "prompt": "Enter the feature deferred to the next release, in lowercase.",
+        "choices": [],
+        "solution": "analytics",
+        "hint": "Review the brief and use the exact requested format."
+      }
+    ]
+  }
+]
