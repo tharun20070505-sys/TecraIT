@@ -7,7 +7,10 @@ import { Reveal } from "@/components/common/Reveal";
 import { RevealText } from "@/components/common/RevealText";
 import { StatusChip } from "@/components/common/StatusChip";
 import { eventsData } from "@/data/events";
-import { getEventBySlug } from "@/lib/db-data";
+import { cache } from "react";
+import { getEventBySlug as fetchEvent } from "@/lib/db-data";
+
+const getEventBySlug = cache(fetchEvent);
 import { Calendar, Clock, MapPin } from "lucide-react";
 
 interface EventPageProps {
@@ -49,7 +52,7 @@ export default async function EventDetailPage({ params }: EventPageProps) {
     notFound();
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecra.sriet.ac.in";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecra-sriet.vercel.app";
   const eventJsonLd = {
     "@context": "https://schema.org",
     "@type": "EducationEvent",

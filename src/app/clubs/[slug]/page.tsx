@@ -16,7 +16,10 @@ export async function generateStaticParams() {
   }));
 }
 
-import { getClubBySlug } from "@/lib/db-data";
+import { cache } from "react";
+import { getClubBySlug as fetchClub } from "@/lib/db-data";
+
+const getClubBySlug = cache(fetchClub);
 
 export async function generateMetadata({ params }: ClubPageProps): Promise<Metadata> {
   const { slug } = await params;

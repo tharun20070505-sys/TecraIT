@@ -1,5 +1,6 @@
 "use client";
 
+import { readSettings } from "../common/useTneaCode";
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
@@ -42,7 +43,7 @@ export function ProfessionalNavbar({ clubs = [] }: ProfessionalNavbarProps) {
     let cancelled = false;
     Promise.all([
       fetch("/api/admin/nav-items").then((response) => response.ok ? response.json() : null).catch(() => null),
-      fetch("/api/admin/settings").then((response) => response.ok ? response.json() : null).catch(() => null),
+      readSettings(),
     ]).then(([navData, settingsData]) => {
       if (cancelled) return;
       if (navData?.items?.length) setNavItems(navData.items);

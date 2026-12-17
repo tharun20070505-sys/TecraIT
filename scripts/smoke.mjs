@@ -1,12 +1,14 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { randomBytes } from "node:crypto";
+import { randomBytes, scryptSync } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 import { once } from "node:events";
 
 const secret = () => randomBytes(32).toString("hex");
 const email = "smoke@example.invalid";
 const password = secret();
+const salt = randomBytes(16);
+const verifier = "scrypt:" + salt.toString("hex") + ":" + scryptSync(password, salt, 64).toString("hex");
 const port = "38142";
 const origin = "http://127.0.0.1:" + port;
 const post = (data) => ({
@@ -27,7 +29,7 @@ for (const configured of [false, true]) {
       PATH: process.env.PATH, NODE_ENV: "production",
       AUTH_SECRET: configured ? secret() : "",
       ADMIN_SEED_EMAIL: configured ? email : "",
-      ADMIN_SEED_PASSWORD: configured ? password : "",
+      ADMIN_SEED_PASSWORD: configured ? verifier : "",
       DATABASE_URL: "mongodb://127.0.0.1:1/smoke",
       MONGODB_URI: "", EMAIL_API_KEY: "", BLOB_READ_WRITE_TOKEN: "",
     },

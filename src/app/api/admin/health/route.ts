@@ -99,7 +99,7 @@ export async function GET(req: NextRequest) {
       domain: {
         status: "healthy",
         canonicalUrl:
-          process.env.NEXT_PUBLIC_SITE_URL || "https://tecra.sriet.ac.in",
+          process.env.NEXT_PUBLIC_SITE_URL || "https://tecra-sriet.vercel.app",
         sslStatus: "TLS 1.3 Certified (Automatic Let's Encrypt / Vercel SSL)",
         authEngine: "Web Crypto HMAC-SHA256 (Edge Runtime compatible)",
         securityHeaders: [

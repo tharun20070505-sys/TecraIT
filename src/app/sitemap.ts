@@ -1,114 +1,19 @@
 import type { MetadataRoute } from "next";
+import { getClubs, getEvents } from "@/lib/db-data";
 import { clubsData } from "@/data/clubs";
 import { eventsData } from "@/data/events";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://tecra.sriet.ac.in";
-  const currentDate = new Date().toISOString().split("T")[0];
+export const revalidate = 3600;
 
-  // Core static pages
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: `${baseUrl}/`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/faculty`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/student-life`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/student-life/it-association`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/alumni`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/achievements`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/placements`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/campus-life`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/clubs`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/events`,
-      lastModified: currentDate,
-      changeFrequency: "daily",
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/gallery`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/privacy`,
-      lastModified: currentDate,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-  ];
-
-  // Dynamic club routes
-  const clubRoutes: MetadataRoute.Sitemap = clubsData.map((club) => ({
-    url: `${baseUrl}/clubs/${club.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "weekly",
-    priority: 0.7,
-  }));
-
-  // Dynamic event routes
-  const eventRoutes: MetadataRoute.Sitemap = eventsData.map((event) => ({
-    url: `${baseUrl}/events/${event.slug}`,
-    lastModified: currentDate,
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
-
-  return [...staticRoutes, ...clubRoutes, ...eventRoutes];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://tecra-sriet.vercel.app";
+  const [clubs, events] = await Promise.all([getClubs(), getEvents()]);
+  const paths = new Set([
+    "/", "/about", "/faculty", "/curriculum", "/student-life",
+    "/student-life/it-association", "/alumni", "/achievements", "/placements",
+    "/campus-life", "/clubs", "/events", "/gallery", "/contact", "/privacy",
+    ...[...clubsData, ...clubs].map(c => "/clubs/" + encodeURIComponent(c.slug)),
+    ...[...eventsData, ...events].map(e => "/events/" + encodeURIComponent(e.slug)),
+  ]);
+  return Array.from(paths, path => ({ url: new URL(path, base).href }));
 }

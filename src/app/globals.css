@@ -780,3 +780,8 @@ small,
   .reading-progress {background:var(--rit-spectrum)}
   .site-content .page-banner::after {content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--rit-spectrum)}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(:target) { scroll-behavior: smooth; }
+}
+.site-content [id]:target { scroll-margin-top: 6rem; }

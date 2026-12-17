@@ -7,3 +7,11 @@
   .home > section:not(:first-of-type) {background-color: #000000;}
   .home > section:nth-of-type(even) {background-color: #0b0d10;}
 }
+
+/* Let the browser skip layout and paint for distant sections. */
+@media screen {
+  .home > section:nth-of-type(n+5) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 640px;
+  }
+}

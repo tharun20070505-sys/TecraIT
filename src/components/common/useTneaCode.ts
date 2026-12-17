@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { siteSettings } from "@/data/site";
 
-let pendingCode: Promise<string | undefined> | undefined;
+type Settings = { settings?: { tneaCode?: string; officePhone?: string; brochurePdfUrl?: string } };
+let pendingCode: Promise<Settings | null> | undefined;
 
-function readCode() {
+export function readSettings() {
   // Share only concurrent reads so a later navigation picks up admin edits.
   pendingCode ??= fetch("/api/admin/settings", { cache: "no-store" })
     .then((response) => response.ok ? response.json() : null)
-    .then((data) => data?.settings?.tneaCode as string | undefined)
-    .catch(() => undefined)
+    .catch(() => null)
     .finally(() => {
       pendingCode = undefined;
     });
@@ -24,7 +24,8 @@ export function useTneaCode() {
 
   useEffect(() => {
     let active = true;
-    readCode().then((value) => {
+    readSettings().then((data) => {
+      const value = data?.settings?.tneaCode;
       if (active && value) setCode(value);
     });
     return () => {

@@ -38,7 +38,7 @@ jobs:
     needs: lint-and-typecheck
     runs-on: ubuntu-latest
     env:
-      NEXT_PUBLIC_SITE_URL: https://tecra.sriet.ac.in
+      NEXT_PUBLIC_SITE_URL: https://tecra-sriet.vercel.app
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
