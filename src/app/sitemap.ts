@@ -10,7 +10,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = new Set([
     "/", "/about", "/faculty", "/curriculum", "/student-life",
     "/student-life/it-association", "/alumni", "/achievements", "/placements",
-    "/quiz", "/campus-life", "/clubs", "/events", "/gallery", "/contact", "/privacy",
+    "/learn", "/quiz", "/campus-life", "/clubs", "/events", "/gallery", "/contact", "/privacy",
     ...[...clubsData, ...clubs].map(c => "/clubs/" + encodeURIComponent(c.slug)),
     ...events.map(e => "/events/" + encodeURIComponent(e.slug)),
   ]);

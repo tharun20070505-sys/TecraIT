@@ -37,6 +37,7 @@ export const defaultNavItems: DbNavItem[] = [
       { label: "Placements", href: "/placements", order: 4, visible: true },
       { label: "Campus Life", href: "/campus-life", order: 5, visible: true },
       { label: "Technical Quiz Zone", href: "/quiz", order: 6, visible: true },
+      { label: "Learning Centre", href: "/learn", order: 7, visible: true },
     ],
     order: 4,
     visible: true,
