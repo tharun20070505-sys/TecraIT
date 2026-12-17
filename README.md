@@ -114,14 +114,14 @@ Ensure the following variables are defined in `.env.local`:
 DATABASE_URL=mongodb://localhost:27017/tecra_it
 
 # Web Crypto Session Secret (min 32 characters)
-AUTH_SECRET=tecra_super_secret_auth_key_change_in_production_min_32_chars
+AUTH_SECRET=
 
 # Public Base URL
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
 # Administrative Credentials
-ADMIN_SEED_EMAIL=tecrasriet.ac.in
-ADMIN_SEED_PASSWORD=Admin@123456
+ADMIN_SEED_EMAIL=
+ADMIN_SEED_PASSWORD=
 
 # Email Service (Optional for live outbound mail notifications)
 EMAIL_FROM=noreply@tecra.sriet.ac.in

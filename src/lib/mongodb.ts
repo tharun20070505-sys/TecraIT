@@ -31,8 +31,13 @@ export async function connectToDatabase(): Promise<{
     return { isConnected: true };
   }
 
+  if (cached.conn) {
+    cached.conn = null;
+    cached.promise = null;
+  }
   if (!cached.promise) {
     const opts: mongoose.ConnectOptions = {
+      maxPoolSize: 5,
       bufferCommands: false,
       serverSelectionTimeoutMS: 4000,
       connectTimeoutMS: 5000,

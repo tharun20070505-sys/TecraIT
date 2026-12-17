@@ -97,8 +97,8 @@ export async function POST(req: NextRequest) {
         });
         savedToDb = true;
       }
-    } catch (dbErr) {
-      console.warn("[Contact API] MongoDB save failed or skipped:", dbErr);
+    } catch {
+      console.warn("[Contact API] MongoDB save failed or skipped");
     }
 
     // 4. Send Email Notification via Resend (if key provided)
@@ -109,37 +109,30 @@ export async function POST(req: NextRequest) {
       try {
         const resend = new Resend(emailApiKey);
         const fromAddress = process.env.EMAIL_FROM || "inquiries@tecra.sriet.ac.in";
-        await resend.emails.send({
+        const { data, error } = await resend.emails.send({
           from: fromAddress,
           to: ["itdepartment@sriet.ac.in"],
           replyTo: email,
           subject: `[TECRA Inquiry - ${category}] ${subject}`,
           text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || "N/A"}\nCategory: ${category}\n\nMessage:\n${message}`,
         });
-        emailDispatched = true;
-      } catch (emailErr) {
-        console.warn("[Contact API] Resend email dispatch failed:", emailErr);
+        emailDispatched = Boolean(data?.id && !error);
+      } catch {
+        console.warn("[Contact API] Resend email dispatch failed");
       }
-    } else {
-      console.log(
-        `[Contact API Simulated Delivery] To: itdepartment@sriet.ac.in | From: ${name} <${email}> | Category: ${category} | Subject: ${subject}`
-      );
     }
 
-    return NextResponse.json(
-      {
-        success: true,
-        message:
-          "Thank you for contacting the Department of Information Technology. A coordinator will respond within 2 business days.",
-        meta: {
-          savedToDb,
-          emailDispatched,
-        },
-      },
-      { status: 200 }
-    );
+    if (!savedToDb && !emailDispatched) {
+      return NextResponse.json(
+        { error: "We could not receive your inquiry. Please email itdepartment@sriet.ac.in directly." },
+        { status: 503 }
+      );
+    }
+    return NextResponse.json({ success: true, message: "Inquiry received" });
   } catch (err: unknown) {
-    console.error("[Contact API] Unexpected error:", err);
+    if (err instanceof SyntaxError) {
+      return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+    }
     return NextResponse.json(
       {
         error:

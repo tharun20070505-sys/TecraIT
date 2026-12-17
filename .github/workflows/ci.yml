@@ -18,10 +18,10 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js (v20)
+      - name: Setup Node.js (v24)
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install Dependencies
@@ -38,19 +38,16 @@ jobs:
     needs: lint-and-typecheck
     runs-on: ubuntu-latest
     env:
-      AUTH_SECRET: tecra_super_secret_auth_key_change_in_production_min_32_chars
-      ADMIN_SEED_EMAIL: tecrasriet.ac.in
-      ADMIN_SEED_PASSWORD: Admin@123456
       DATABASE_URL: mongodb://localhost:27017/tecra_it
       NEXT_PUBLIC_SITE_URL: https://tecra.sriet.ac.in
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js (v20)
+      - name: Setup Node.js (v24)
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install Dependencies

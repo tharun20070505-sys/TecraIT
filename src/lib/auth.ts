@@ -1,6 +1,10 @@
-const SECRET =
-  process.env.AUTH_SECRET ||
-  "tecra_super_secret_auth_key_change_in_production_min_32_chars";
+const SECRET = process.env.AUTH_SECRET;
+
+export function authConfigured() {
+  return Boolean(SECRET && SECRET.length >= 32 &&
+    process.env.ADMIN_SEED_EMAIL?.includes("@") &&
+    (process.env.ADMIN_SEED_PASSWORD?.length ?? 0) >= 16);
+}
 
 export const COOKIE_NAME = "tecra_admin_session";
 
@@ -13,6 +17,7 @@ export interface SessionPayload {
 
 // Convert string secret to CryptoKey
 async function getCryptoKey(): Promise<CryptoKey> {
+  if (!authConfigured()) throw new Error("Admin authentication unavailable");
   const enc = new TextEncoder();
   return crypto.subtle.importKey(
     "raw",
@@ -71,7 +76,7 @@ export async function signSession(email: string): Promise<string> {
     email,
     role: "admin",
     issuedAt: Date.now(),
-    expiresAt: Date.now() + 7 * 24 * 60 * 60 * 1000, // 7 days validity
+    expiresAt: Date.now() + 8 * 60 * 60 * 1000,
   };
 
   const payloadStr = JSON.stringify(payload);
@@ -91,7 +96,7 @@ export async function signSession(email: string): Promise<string> {
 export async function verifySession(
   token: string | undefined | null
 ): Promise<SessionPayload | null> {
-  if (!token || typeof token !== "string" || !token.includes(".")) {
+  if (!token || typeof token !== "string" || token.split(".").length !== 2 || !authConfigured()) {
     return null;
   }
 
@@ -125,7 +130,8 @@ export async function verifySession(
     const payloadJson = base64UrlDecode(data);
     const payload: SessionPayload = JSON.parse(payloadJson);
 
-    if (Date.now() > payload.expiresAt) {
+    if (payload.role !== "admin" || payload.email !== process.env.ADMIN_SEED_EMAIL?.trim().toLowerCase() ||
+        !Number.isFinite(payload.expiresAt) || Date.now() >= payload.expiresAt) {
       return null;
     }
 
