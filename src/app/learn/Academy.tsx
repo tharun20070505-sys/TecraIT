@@ -12,7 +12,7 @@ import {
   Award,
 } from "lucide-react";
 import Daily from "./Daily";
-import Listen from "./Listen";
+import Listen from "@/components/Listen";
 import { progress } from "./actions";
 import s from "./study.module.css";
 
@@ -401,8 +401,18 @@ export default function Academy({
                         <code>{stage.sample}</code>
                       </pre>
                     )}
-                    {current.title === "American English Communication" &&
-                      stage.sample && <Listen key={view} text={stage.sample} />}
+                    <Listen
+                      key={view}
+                      label="Listen to lesson"
+                      text={[
+                        stage.title,
+                        stage.text,
+                        stage.sample,
+                        stage.practice,
+                      ]
+                        .filter(Boolean)
+                        .join(". ")}
+                    />
                     {stage.practice && (
                       <p>
                         <b>
@@ -419,6 +429,10 @@ export default function Academy({
                         {stage.tasks.map((task, i) => (
                           <fieldset key={view + "-" + i} disabled={busy}>
                             <legend>{task.prompt}</legend>
+                            <Listen
+                              label="Listen to question"
+                              text={[task.prompt, ...task.choices].join(". ")}
+                            />
                             {task.choices.length ? (
                               task.choices.map((c) => (
                                 <label key={c}>

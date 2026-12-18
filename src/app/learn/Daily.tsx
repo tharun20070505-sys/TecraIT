@@ -1,3 +1,4 @@
+import Listen from "@/components/Listen";
 import { useEffect, useState } from "react";
 import type { Course } from "./Academy";
 import { review } from "./review";
@@ -56,6 +57,8 @@ export default function Daily({
     cards = review[index][mod];
   const questions = [phase % 3, (phase + 1 + (Math.floor(phase / 3) % 2)) % 3];
   const reverse = phase % 2;
+  const options = (i: number) =>
+    [0, 1, 2].map((j) => (j + day * 2 + i * 2 + 1) % 3);
   const passed = questions.every((q, i) => answers[i] === q);
   function choose(i: number, n: number) {
     const next = answers.slice();
@@ -97,6 +100,17 @@ export default function Daily({
           </option>
         ))}
       </select>
+      <Listen
+        key={day}
+        label="Listen to lesson"
+        text={[
+          unit.title,
+          unit.text,
+          ...cards,
+          unit.practice,
+          activities[phase],
+        ].join(". ")}
+      />
       <small>20 min · Study</small>
       <p>{unit.text}</p>
       <details key={day}>
@@ -113,21 +127,26 @@ export default function Daily({
       </p>
       <small>5 min · Quick test</small>
       {questions.map((q, i) => (
-        <fieldset key={i}>
+        <fieldset key={day + "-" + i}>
           <legend>
             {i + 1}. {cards[q * 2 + 1 - reverse]}
           </legend>
-          {[0, 1, 2]
-            .map((j) => (j + day * 2 + i * 2 + 1) % 3)
-            .map((n) => (
-              <button
-                key={n}
-                aria-pressed={answers[i] === n}
-                onClick={() => choose(i, n)}
-              >
-                {cards[n * 2 + reverse]}
-              </button>
-            ))}
+          <Listen
+            label="Listen to question"
+            text={[
+              cards[q * 2 + 1 - reverse],
+              ...options(i).map((n) => cards[n * 2 + reverse]),
+            ].join(". ")}
+          />
+          {options(i).map((n) => (
+            <button
+              key={n}
+              aria-pressed={answers[i] === n}
+              onClick={() => choose(i, n)}
+            >
+              {cards[n * 2 + reverse]}
+            </button>
+          ))}
           <div role="status">
             {answers[i] !== undefined &&
               (answers[i] === q

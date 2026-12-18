@@ -1,4 +1,5 @@
 "use client";
+import Listen from "@/components/Listen";
 import { useEffect, useState } from "react";
 import { Trophy, Terminal, Braces, FileCheck, CodeXml } from "lucide-react";
 import { loadBoard, submit } from "./actions";
@@ -135,6 +136,12 @@ function Round({ mode, day, test }: { mode: number; day: number; test: Test }) {
               <legend>
                 {i + 1}. {prompt}
               </legend>
+              <Listen
+                label="Listen to question"
+                text={[prompt, code?.replace(/_{2,}/g, " blank "), ...choices]
+                  .filter(Boolean)
+                  .join(". ")}
+              />
               {code && (
                 <pre>
                   <code>{code}</code>
