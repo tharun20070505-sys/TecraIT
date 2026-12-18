@@ -11,6 +11,7 @@ import {
   ArrowRight,
   Award,
 } from "lucide-react";
+import Daily from "./Daily";
 import Listen from "./Listen";
 import { progress } from "./actions";
 import s from "./study.module.css";
@@ -20,7 +21,7 @@ import type { Reference } from "./references";
 import Reading from "./Reading";
 import Link from "next/link";
 
-type Course = {
+export type Course = {
   title: string;
   tag: string;
   summary: string;
@@ -137,17 +138,17 @@ export default function Academy({
     <div className={s.root}>
       <div className={s.banner}>
         <small>TECRA · Student learning</small>
-        <h1>Learning Centre</h1>
+        <h1>Learning Partner</h1>
         <p>
           {original
             ? "Original edition · Resume your six lessons, tests or certificate."
-            : "TECRA Global Skill Academy · Six tracks, each with 12 two-week modules, a knowledge test and a practical test."}
+            : "Choose a course and study for one hour a day over four months. Finish each session with a two-question quiz."}
         </p>
         {!state && (
           <div className={s.links}>
             <Link href={original ? "/learn" : "/learn/original"}>
               {original
-                ? "Open the 24-week syllabus"
+                ? "Open the four-month syllabus"
                 : "Previous progress and certificates"}
             </Link>
             <Link href="/learn/career-guide">
@@ -156,37 +157,47 @@ export default function Academy({
           </div>
         )}
       </div>
-      {!state && (
-        <div className={s.catalog}>
-          {courses.map((c, i) => {
-            const Icon = icons[i];
-            return (
-              <button
-                disabled={busy}
-                key={c.title}
-                type="button"
-                aria-pressed={course === i}
-                onClick={() => {
-                  pick(i);
-                  notify("");
-                }}
-              >
-                <Icon size={32} />
-                <small>{c.tag}</small>
-                <h2>{c.title}</h2>
-                <p>{c.summary}</p>
-                <strong>
-                  {course === i ? "Selected" : "Choose course"}{" "}
-                  <ArrowRight size={17} />
-                </strong>
-              </button>
-            );
-          })}
-        </div>
-      )}
+      <div className={!state && !original ? s.browser : undefined}>
+        {!state && (
+          <div className={original ? s.catalog : s.menu}>
+            {courses.map((c, i) => {
+              const Icon = icons[i];
+              return (
+                <button
+                  disabled={busy}
+                  key={c.title}
+                  type="button"
+                  aria-pressed={course === i}
+                  onClick={() => {
+                    pick(i);
+                    notify("");
+                  }}
+                >
+                  <Icon size={32} />
+                  {!original && <span>{c.title}</span>}
+                  {original && (
+                    <>
+                      <small>{c.tag}</small>
+                      <h2>{c.title}</h2>
+                      <p>{c.summary}</p>
+                      <strong>
+                        {course === i ? "Selected" : "Choose course"}{" "}
+                        <ArrowRight size={17} />
+                      </strong>
+                    </>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        )}
+        {!original && !state && (
+          <Daily key={course} course={current} index={course} />
+        )}
+      </div>
       {!original && (
         <section className={s.reading} aria-label="Track syllabus">
-          <small>Proposed supplementary curriculum · 70% practical</small>
+          <small>Course guide</small>
           <h2>{current.title}</h2>
           <p>{current.tools}</p>
           <details key={course}>
@@ -208,15 +219,10 @@ export default function Academy({
           <details>
             <summary>Assessment plan and progress reviews</summary>
             <p>
-              Start with a skills check. Complete a lab or recording every two
-              weeks and review feedback monthly. Use public, synthetic or
-              consented data. The parallel schedule includes three weekly
-              project hours for a total of 26 hours across all tracks.
-            </p>
-            <p>
-              By week 8, demonstrate a mini-project independently. By week 16,
-              explain your choices and correct errors. By week 24, demonstrate
-              your tested capstone and answer questions.
+              Complete one assignment every ten days and review three modules
+              each month. Daily quizzes are for practice. Use the assessments
+              below to save your module results and earn a certificate. Use
+              public, synthetic or consented data.
             </p>
             <p>
               Proposed department rubric out of 100 · Practical work and
@@ -259,7 +265,7 @@ export default function Academy({
               sync();
             }}
           >
-            <h2>Start or resume · {current.title}</h2>
+            <h2>Certificate assessments · {current.title}</h2>
             <p>
               Use the same name and university number to continue on any device.
               Anyone with both details can access your progress. Use your
@@ -400,7 +406,9 @@ export default function Academy({
                     {stage.practice && (
                       <p>
                         <b>
-                          {view === current.steps.length - 1 ? "Instructions" : "Try it yourself"}{" "}
+                          {view === current.steps.length - 1
+                            ? "Instructions"
+                            : "Try it yourself"}{" "}
                           ·{" "}
                         </b>
                         {stage.practice}
@@ -495,7 +503,7 @@ export default function Academy({
                           )}
                         </b>
                         <p>
-                          TECRA Learning Centre · Self-reported identity ·
+                          TECRA Learning Partner · Self-reported identity ·
                           Non-credit course
                         </p>
                       </div>

@@ -2,22 +2,17 @@ import "server-only";
 import syllabus from "./syllabus.json";
 
 export const tracks = syllabus.map(
-  ({ title, summary, hours, tools, modules, capstone, sample, tasks }) => ({
+  ({ title, summary, tools, modules, capstone, sample, tasks }) => ({
     title,
     summary,
     tools,
     capstone,
-    tag: hours + " hrs/week · 24 weeks",
+    tag: "4 months · 1 hour daily",
     steps: [
       ...modules.map((unit, index) => ({
         ...unit,
         title: unit.title,
-        period:
-          ["Foundation", "Intermediate", "Advanced"][Math.floor(index / 4)] +
-          " · Weeks " +
-          (2 * index + 1) +
-          "–" +
-          (2 * index + 2),
+        period: `Month ${Math.floor(index / 3) + 1} · Days ${10 * index + 1}–${10 * index + 10}`,
         sample: "",
         tasks: [tasks[index]],
         pass: 1,

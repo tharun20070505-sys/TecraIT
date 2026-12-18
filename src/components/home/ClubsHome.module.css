@@ -44,6 +44,10 @@
   gap: 24px;
 }
 .list { display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 801px) {
+  .row { flex: 1; }
+  .icon { flex-shrink: 0; }
+}
 .filters {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -63,11 +63,22 @@ export default async function HomePage() {
       {/* Prominent, centered TNEA counselling information */}
       <TneaCounsellingHighlight />
 
+      {/* 2. Quick Metrics in Deep-Navy Band */}
+      <QuickMetrics metrics={quickMetrics} />
+
+      {/* 3. Why Information Technology (6 Cards, 3 per row on 2 rows) */}
+      <WhyITSection cards={whyItCards} />
+
+      {/* 4. Program Overview Grid */}
+      <ProgramOverviewSection overview={programOverview} />
+
+      <CurriculumLab />
+
       <div className={styles.activities} id="student-tools">
         <Link href="/learn" className={styles.activity}>
           <small><GraduationCap aria-hidden /> Self-paced courses</small>
-          <h2>Learning Centre</h2>
-          <p>Build programming, aptitude and communication skills. Complete a course to earn a certificate.</p>
+          <h2>Learning Partner</h2>
+          <p>Choose one of six courses. Study for an hour a day with a short quiz for four months.</p>
           <span>Explore courses <ArrowRight size={18} aria-hidden /></span>
         </Link>
         <Link href="/quiz" className={styles.activity} id="technical-quiz">
@@ -77,17 +88,6 @@ export default async function HomePage() {
           <span>Start practising <ArrowRight size={18} aria-hidden /></span>
         </Link>
       </div>
-
-      <CurriculumLab />
-
-      {/* 2. Quick Metrics in Deep-Navy Band */}
-      <QuickMetrics metrics={quickMetrics} />
-
-      {/* 3. Why Information Technology (6 Cards, 3 per row on 2 rows) */}
-      <WhyITSection cards={whyItCards} />
-
-      {/* 4. Program Overview Grid */}
-      <ProgramOverviewSection overview={programOverview} />
 
       {/* 5. Career Opportunities */}
       <CareerOpportunitiesSection />

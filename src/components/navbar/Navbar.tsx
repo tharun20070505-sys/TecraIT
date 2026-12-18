@@ -43,7 +43,9 @@ function useNavItems(clubs: Club[]): DbNavItem[] {
 
   return items.map((item) => {
     if (item.href === "/student-life" && item.type === "dropdown") {
-      const children = [...(item.children ?? [])];
+      const children = (item.children ?? []).map(child =>
+        child.href === "/learn" ? { ...child, label: "Learning Partner" } : child
+      );
       for (const link of defaultNavItems.find(n => n.href === "/student-life")?.children ?? []) {
         if (["/quiz", "/learn"].includes(link.href) && !children.some(child => child.href === link.href)) children.push(link);
       }
@@ -76,7 +78,7 @@ const ITEM_META: Record<string, { desc: string }> = {
   "/about#laboratories":          { desc: "Computing labs and research facilities" },
   "/about#advisory-board":        { desc: "Industry and academic advisors" },
   "/student-life/it-association": { desc: "Student body governing technical initiatives" },
-  "/learn": { desc: "Programming, aptitude, communication and certificates" },
+  "/learn": { desc: "Four-month courses with daily quizzes" },
   "/quiz": { desc: "Daily coding challenges and technical assessments" },
   "/alumni":                      { desc: "Alumni network and graduate stories" },
   "/achievements":                { desc: "Awards, competitions and student laurels" },
