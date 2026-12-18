@@ -12,7 +12,7 @@ import {
   Award,
 } from "lucide-react";
 import Daily from "./Daily";
-import Listen from "@/components/Listen";
+import Listen, { VoicePicker } from "@/components/Listen";
 import { progress } from "./actions";
 import s from "./study.module.css";
 
@@ -139,6 +139,7 @@ export default function Academy({
       <div className={s.banner}>
         <small>TECRA · Student learning</small>
         <h1>Learning Partner</h1>
+        <VoicePicker />
         <p>
           {original
             ? "Original edition · Resume your six lessons, tests or certificate."

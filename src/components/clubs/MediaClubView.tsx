@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import Image from "next/image";
 import { Club } from "@/types";
+import { ClubProjects } from "./ClubProjects";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
 import { StatusChip } from "@/components/common/StatusChip";
@@ -141,6 +142,8 @@ export function MediaClubView({ club }: MediaClubViewProps) {
           </div>
         </div>
       )}
+
+      <ClubProjects club={club} />
 
       {/* 3. Club Members (Office Bearers first, then by batch) */}
       <ClubMembersSection clubName={club.name} members={club.members} themeColor="teal" />

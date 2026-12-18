@@ -1,5 +1,6 @@
 import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import { Club } from "@/types";
+import { ClubProjects } from "./ClubProjects";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Stagger } from "@/components/common/Stagger";
 import { Reveal } from "@/components/common/Reveal";
@@ -108,33 +109,7 @@ export function TechnicalClubView({ club }: TechnicalClubViewProps) {
         </section>
       )}
 
-      {/* 3. What We Do */}
-      {club.whatWeDo && club.whatWeDo.length > 0 && (
-        <section className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto space-y-8">
-          <SectionHeading
-            eyebrow="INITIATIVES AND PRACTICE"
-            eyebrowColor="emerald"
-            title="What We Do"
-            description="Core engineering practices and student training workshops organized on a continuous basis."
-          />
-
-          <Stagger className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {club.whatWeDo.map((item, idx) => (
-              <div
-                key={idx}
-                className="p-5 rounded-[3px] bg-white border border-sand shadow-xs flex items-start gap-3.5 border-l-4 border-l-emerald"
-              >
-                <span className="font-mono text-xs font-bold text-emerald shrink-0 mt-0.5">
-                  {idx + 1}.
-                </span>
-                <p className="text-sm text-text leading-relaxed">
-                  {item}
-                </p>
-              </div>
-            ))}
-          </Stagger>
-        </section>
-      )}
+      <ClubProjects club={club} />
 
       {/* 4. Weekly Report (List of Weekly Entries) */}
       <section className="bg-mist py-20 lg:py-24 border-y border-sand">

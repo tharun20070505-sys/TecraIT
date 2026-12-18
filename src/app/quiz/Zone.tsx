@@ -1,5 +1,5 @@
 "use client";
-import Listen from "@/components/Listen";
+import Listen, { VoicePicker } from "@/components/Listen";
 import { useEffect, useState } from "react";
 import { Trophy, Terminal, Braces, FileCheck, CodeXml } from "lucide-react";
 import { loadBoard, submit } from "./actions";
@@ -19,6 +19,7 @@ export default function Zone({
     <div className={s.zone}>
       <small>TECRA · Student life</small>
       <h1>Technical Quiz Zone</h1>
+      <VoicePicker />
       <p>
         Complete today’s Python challenge, practise programming or assess your
         IT fundamentals.

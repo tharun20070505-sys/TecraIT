@@ -1,5 +1,6 @@
 import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 import { Club } from "@/types";
+import { ClubProjects } from "./ClubProjects";
 import { SectionHeading } from "@/components/common/SectionHeading";
 import { Reveal } from "@/components/common/Reveal";
 import { StatusChip } from "@/components/common/StatusChip";
@@ -49,6 +50,8 @@ export function NonTechnicalClubView({ club }: NonTechnicalClubViewProps) {
           </div>
         </div>
       </section>
+
+      <ClubProjects club={club} />
 
       {/* 2. Club Members (Office Bearers first, then by batch) */}
       <ClubMembersSection clubName={club.name} members={club.members} themeColor="teal" />
