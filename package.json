@@ -7,9 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "node scripts/seed-database.mjs"
+    "seed": "node scripts/seed-database.mjs",
+    "prebuild": "node scripts/prepare-student-preview.mjs"
   },
-  "engines": { "node": "24.x" },
+  "engines": {
+    "node": "24.x"
+  },
   "dependencies": {
     "@hookform/resolvers": "^5.9.1",
     "@vercel/blob": "^2.8.1",
