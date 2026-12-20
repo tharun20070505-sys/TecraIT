@@ -11,7 +11,7 @@ export const metadata = {
 export default function CareerGuide() {
   return (
     <div className={s.root}>
-      <Link href="/learn">← Learning Centre</Link>
+      <Link href="/learn">← Learning Partner</Link>
       <h1>Career Guide</h1>
       <p>
         Prepare your résumé and LinkedIn profile for internships and placements.
@@ -46,7 +46,7 @@ export default function CareerGuide() {
               built, how you tested it and a result you measured.
             </li>
             <li>
-              List the exact course title, TECRA Learning Centre and completion
+              List the exact course title, TECRA Learning Partner and completion
               month. Proofread and export a searchable one-page PDF.
             </li>
           </ol>
@@ -89,7 +89,7 @@ export default function CareerGuide() {
             </li>
             <li>
               Choose Add profile section → Recommended → Licenses &amp;
-              certifications. Enter the course title, TECRA Learning Centre and
+              certifications. Enter the course title, TECRA Learning Partner and
               completion date. Leave credential ID and URL blank.
             </li>
             <li>

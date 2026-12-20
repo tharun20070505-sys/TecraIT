@@ -441,3 +441,134 @@
     font-size: clamp(30px, 7vw, 44px);
   }
 }
+.browser {
+  display: grid;
+  grid-template-columns: 35% minmax(0, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+  align-items: start;
+}
+.menu {
+  display: grid;
+  gap: 12px;
+}
+.menu button {
+  --ink: #91beff;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: #111419;
+  border: 1px solid #ffffff20;
+  border-radius: 18px;
+  font-size: 18px;
+  font-weight: 650;
+}
+.menu button:nth-child(2n) {
+  --ink: #70e4c5;
+}
+.menu button:nth-child(3n) {
+  --ink: #ffbd97;
+}
+.menu button:nth-child(4) {
+  --ink: #c3a7ff;
+}
+.menu svg {
+  flex: none;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+  color: var(--ink);
+  padding: 10px;
+  border-radius: 13px;
+  width: 46px;
+  height: 46px;
+}
+.menu button:is(:hover, [aria-pressed="true"]) {
+  border-color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 15%, #101318);
+}
+.menu button[aria-pressed="true"] svg {
+  background: var(--ink);
+  color: #101318;
+}
+.daily {
+  background: #0c1017;
+  border-radius: 22px;
+  padding: clamp(16px, 3vw, 36px);
+}
+.daily small {
+  color: #91beff;
+  margin-top: 20px;
+}
+.daily small:first-child {
+  margin-top: 0;
+}
+.months {
+  display: flex;
+  background: #161a21;
+  border-radius: 12px;
+  padding: 4px;
+  margin-top: 20px;
+}
+.months button,
+.daily fieldset button {
+  padding: 10px;
+  border-radius: 9px;
+  text-align: center;
+  flex: 1;
+  font-weight: 600;
+}
+.daily button[aria-pressed="true"] {
+  background: #384457;
+  color: white;
+}
+.daily select {
+  width: 100%;
+  padding: 12px;
+  background: #202733;
+  color: white;
+  border-radius: 10px;
+  margin: 12px 0;
+}
+.daily fieldset {
+  margin: 14px 0;
+  min-width: 0;
+}
+.daily fieldset button {
+  background: #171e28;
+  margin: 6px 6px 0 0;
+  border: 1px solid #ffffff26;
+}
+.daily fieldset button[aria-pressed="true"] {
+  border-color: #91beff;
+}
+.daily fieldset div {
+  color: #b9d6ff;
+}
+.daily button:hover {
+  outline: 1px solid #91beff;
+}
+@media (max-width: 850px) {
+  .browser {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .menu button {
+    font-size: 13px;
+    padding: 10px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+  .menu svg {
+    width: 26px;
+    height: 26px;
+    padding: 4px;
+  }
+  .months button {
+    font-size: 13px;
+    padding: 10px 2px;
+  }
+}

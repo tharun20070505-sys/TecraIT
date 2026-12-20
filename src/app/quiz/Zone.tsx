@@ -1,4 +1,5 @@
 "use client";
+import Listen, { VoicePicker } from "@/components/Listen";
 import { useEffect, useState } from "react";
 import { Trophy, Terminal, Braces, FileCheck, CodeXml } from "lucide-react";
 import { loadBoard, submit } from "./actions";
@@ -18,6 +19,7 @@ export default function Zone({
     <div className={s.zone}>
       <small>TECRA · Student life</small>
       <h1>Technical Quiz Zone</h1>
+      <VoicePicker />
       <p>
         Complete today’s Python challenge, practise programming or assess your
         IT fundamentals.
@@ -135,6 +137,12 @@ function Round({ mode, day, test }: { mode: number; day: number; test: Test }) {
               <legend>
                 {i + 1}. {prompt}
               </legend>
+              <Listen
+                label="Listen to question"
+                text={[prompt, code?.replace(/_{2,}/g, " blank "), ...choices]
+                  .filter(Boolean)
+                  .join(". ")}
+              />
               {code && (
                 <pre>
                   <code>{code}</code>
