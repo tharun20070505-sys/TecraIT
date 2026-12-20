@@ -32,7 +32,52 @@ const indexes = {
     { name: "review_queue", key: { status: 1, clubId: 1, createdAt: 1 } },
   ],
 };
-if (!process.argv.includes("--apply"))
+if (process.argv.includes("--check")) {
+  // This read-only check runs before an enabled Vercel build.
+  if (
+    process.env.VERCEL === "1" &&
+    process.env.STUDENT_PORTAL_ENABLED === "true"
+  ) {
+    if (
+      !process.env.MONGODB_URI ||
+      !process.env.STUDENT_EMAIL_DOMAIN ||
+      !process.env.AUTH_SECRET
+    )
+      throw Error("Missing student configuration");
+    let conn;
+    try {
+      conn = mongoose.createConnection(process.env.MONGODB_URI.trim(), {
+        dbName: "tecra_it",
+        maxPoolSize: 1,
+        autoCreate: false,
+        autoIndex: false,
+        serverSelectionTimeoutMS: 8000,
+      });
+      await conn.asPromise();
+      for (const [name, expected] of Object.entries(indexes)) {
+        const actual = await conn.db.collection(name).listIndexes().toArray();
+        for (const spec of expected) {
+          const found = actual.find((i) => i.name === spec.name);
+          if (
+            !found ||
+            JSON.stringify(found.key) !== JSON.stringify(spec.key) ||
+            Boolean(found.unique) !== Boolean(spec.unique) ||
+            Boolean(found.sparse) !== Boolean(spec.sparse) ||
+            found.expireAfterSeconds !== spec.expireAfterSeconds
+          )
+            throw Error("Index mismatch");
+        }
+      }
+      console.log("Verified student database and required index options");
+    } catch {
+      throw Error(
+        "Student database preflight failed. Check Atlas connectivity and index definitions.",
+      );
+    } finally {
+      await conn?.close();
+    }
+  }
+} else if (!process.argv.includes("--apply"))
   console.log(JSON.stringify(indexes, null, 2));
 else {
   if (
