@@ -38,11 +38,7 @@ if (process.argv.includes("--check")) {
     process.env.VERCEL === "1" &&
     process.env.STUDENT_PORTAL_ENABLED === "true"
   ) {
-    if (
-      !process.env.MONGODB_URI ||
-      !process.env.STUDENT_EMAIL_DOMAIN ||
-      !process.env.AUTH_SECRET
-    )
+    if (!process.env.MONGODB_URI || !process.env.AUTH_SECRET)
       throw Error("Missing student configuration");
     let conn;
     try {

@@ -8,8 +8,7 @@ export default function Auth({
   create: boolean;
   error: boolean;
 }) {
-  const domain = process.env.STUDENT_EMAIL_DOMAIN;
-  if (!domain || process.env.STUDENT_PORTAL_ENABLED !== "true")
+  if (process.env.STUDENT_PORTAL_ENABLED !== "true")
     return (
       <p>
         Student sign-in is awaiting activation.{" "}
@@ -39,7 +38,7 @@ export default function Auth({
           </>
         )}
         <label>
-          College email (@{domain})
+          Email address (personal or college)
           <input type="email" name="email" required autoComplete="username" />
         </label>
         <label>

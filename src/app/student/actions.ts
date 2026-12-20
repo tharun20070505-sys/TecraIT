@@ -26,8 +26,6 @@ const identity = credentials.extend({
 async function authenticate(data: FormData, register: boolean) {
   const fields = Object.fromEntries(data);
   const { email, password } = credentials.parse(fields);
-  const domain = process.env.STUDENT_EMAIL_DOMAIN?.trim().toLowerCase();
-  if (!domain || !email.endsWith("@" + domain)) throw Error();
   const db = await database();
   const ip = (await headers()).get("x-vercel-forwarded-for") || "local";
   const window = Math.floor(Date.now() / 600000);
