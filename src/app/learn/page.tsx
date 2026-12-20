@@ -4,6 +4,10 @@ export const metadata = {
   description:
     "Study programming, aptitude, communication skills and American English with guided lessons, assessments, practical tests and personalised completion certificates.",
 };
-export default function Learn() {
-  return <Centre />;
+export default async function Learn({
+  searchParams,
+}: {
+  searchParams: Promise<{ course?: string }>;
+}) {
+  return <Centre course={(await searchParams).course} />;
 }

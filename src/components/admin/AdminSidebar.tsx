@@ -9,7 +9,7 @@ import { LayoutDashboard, Users, Calendar, Bell, Images, Inbox, Activity, Settin
 
 export const OpenMenu = createContext<() => void>(() => {});
 const groups: [string, [string, string, LucideIcon][]][] = [
-  ["Workspace", [["", "Overview", LayoutDashboard], ["messages", "Inquiries", Inbox]]],
+  ["Workspace", [["", "Overview", LayoutDashboard], ["messages", "Inquiries", Inbox], ["students","Students",Users]]],
   ["Content", [["faculty", "Faculty", Users], ["events", "Events", Calendar],
     ["notices", "Notices", Bell], ["gallery", "Gallery", Images], ["clubs", "Clubs", BookOpen]]],
   ["Website", [["navbar", "Navigation", Navigation], ["logo-reel", "Logo reel", Film],

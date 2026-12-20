@@ -55,14 +55,18 @@ type Session = {
 };
 export default function Academy({
   courses,
+  account,
+  initial,
   original,
 }: {
   courses: Course[];
+  account?: { name: string; roll: string };
+  initial: number;
   original: boolean;
 }) {
-  const [course, pick] = useState(0);
-  const [name, setName] = useState("");
-  const [number, setNumber] = useState("");
+  const [course, pick] = useState(initial);
+  const [name, setName] = useState(account?.name ?? "");
+  const [number, setNumber] = useState(account?.roll ?? "");
   const [state, setState] = useState<Session>();
   const [view, open] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -92,7 +96,7 @@ export default function Academy({
     notify("");
     try {
       const result = await progress(
-        { name, number, course, original },
+        { name, number, course, original, account: !!account },
         state ? { step: view, answers } : undefined,
       );
       if ("error" in result) {
@@ -137,6 +141,7 @@ export default function Academy({
     <div className={s.root}>
       <div className={s.banner}>
         <small>TECRA · Student learning</small>
+        <Link href="/student/dashboard">Student Dashboard →</Link>
         <h1>Learning Centre</h1>
         <p>
           {original
@@ -261,15 +266,22 @@ export default function Academy({
           >
             <h2>Start or resume · {current.title}</h2>
             <p>
-              Use the same name and university number to continue on any device.
-              Anyone with both details can access your progress. Use your
-              certificate spelling.
+              {account ? (
+                "Your progress is saved to your account."
+              ) : (
+                <>
+                  Use the same name and university number to continue on any
+                  device. Anyone with both details can access your progress. Use
+                  your certificate spelling.
+                </>
+              )}
             </p>
             <div className={s.fields}>
               <label>
                 Full name
                 <input
                   autoComplete="off"
+                  readOnly={!!account}
                   required
                   maxLength={80}
                   disabled={busy}
@@ -281,6 +293,7 @@ export default function Academy({
                 University number
                 <input
                   autoComplete="off"
+                  readOnly={!!account}
                   required
                   minLength={4}
                   maxLength={32}
@@ -296,8 +309,13 @@ export default function Academy({
             <p role="status">{message}</p>
             <p>
               Passed steps sync automatically. Unsubmitted answers stay in this
-              browser. We store a coded identifier and progress, without your
-              name or university number.
+              browser.{" "}
+              {!account && (
+                <>
+                  We store a coded identifier and progress, without your name or
+                  university number.
+                </>
+              )}
             </p>
             <details>
               <summary>View online assessment steps</summary>
@@ -318,8 +336,8 @@ export default function Academy({
                 onClick={() => {
                   setState(undefined);
                   setAnswers([]);
-                  setName("");
-                  setNumber("");
+                  setName(account?.name ?? "");
+                  setNumber(account?.roll ?? "");
                   notify("");
                   open(0);
                 }}
@@ -400,7 +418,9 @@ export default function Academy({
                     {stage.practice && (
                       <p>
                         <b>
-                          {view === current.steps.length - 1 ? "Instructions" : "Try it yourself"}{" "}
+                          {view === current.steps.length - 1
+                            ? "Instructions"
+                            : "Try it yourself"}{" "}
                           ·{" "}
                         </b>
                         {stage.practice}

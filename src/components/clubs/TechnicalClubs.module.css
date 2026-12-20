@@ -1,0 +1,28 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  grid-auto-rows: 1fr;
+  gap: 1rem;
+}
+.cards article {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.25rem;
+  border: 1px solid #8290a477;
+  border-radius: 1rem;
+}
+.cards img {
+  object-fit: contain;
+  background: #0c1524;
+  border-radius: 0.75rem;
+  width: 100%;
+}
+.cards button {
+  background: #104199;
+  color: white;
+  padding: 0.8rem;
+  text-align: center;
+  margin-top: auto;
+  border-radius: 0.6rem;
+}

@@ -1,0 +1,8 @@
+import styles from "./student.module.css";
+export const metadata = {
+  robots: { index: false },
+  title: "Student Portal · TECRA IT",
+};
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <div className={styles.shell}>{children}</div>;
+}

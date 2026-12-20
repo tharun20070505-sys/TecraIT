@@ -1,0 +1,87 @@
+.shell {
+  width: min(1080px, 92%);
+  margin: clamp(96px, 14vh, 170px) auto 5rem;
+  color: #102642;
+  line-height: 1.6;
+  background: white;
+  border-radius: 24px;
+  padding: clamp(16px, 4vw, 44px);
+  box-shadow: 0 12px 56px #12234614;
+}
+.shell h1,
+.shell h2,
+.shell h3 {
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 0.6em 0;
+}
+.shell h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  overflow-wrap: anywhere;
+}
+.shell h2 {
+  font-size: 24px;
+  margin-top: 1.6em;
+}
+.shell h3 {
+  font-size: 19px;
+}
+.shell button,
+.shell input {
+  border-radius: 9px;
+  padding: 0.7rem 1rem;
+  font: inherit;
+}
+.shell button {
+  background: #133d83;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+.shell input {
+  display: block;
+  border: 1px solid #8595aa;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+.shell label {
+  display: block;
+  font-weight: 600;
+  margin: 1rem 0;
+}
+.shell p {
+  margin: 0.7rem 0;
+}
+.shell a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.auth {
+  margin: auto;
+  max-width: 440px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: 16px;
+}
+.grid article {
+  padding: 18px;
+  border: 1px solid #c7d6ea;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+}
+.grid progress {
+  width: 100%;
+  accent-color: #067364;
+  margin-top: auto;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}

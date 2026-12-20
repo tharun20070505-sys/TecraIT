@@ -4,6 +4,7 @@ import { z } from "zod";
 import { headers } from "next/headers";
 import mongoose from "mongoose";
 import { connectToDatabase } from "@/lib/mongodb";
+import { student, progressKey } from "@/lib/student";
 import { courses } from "./courses";
 
 import { tracks } from "./tracks";
@@ -33,7 +34,7 @@ type RecordData = { _id: string; step: number; completed?: string };
 const requests = new Map<string, number>();
 let windowMinute = 0;
 export async function progress(
-  input: z.infer<typeof identity>,
+  input: z.infer<typeof identity> & { account?: boolean },
   submission?: { step: number; answers: string[] },
 ) {
   const valid = identity.safeParse(input);
@@ -56,16 +57,24 @@ export async function progress(
   const count = requests.get(key) ?? 0;
   if (count >= 180) return { error: "Too many requests. Retry in one minute." };
   requests.set(key, count + 1);
-  const id = createHmac("sha256", secret)
-    .update(
-      JSON.stringify([
-        valid.data.original ? "learning-v1" : "academy-v2",
-        name.normalize().toLowerCase().replace(/\s+/g, " "),
-        number.toUpperCase(),
-        course,
-      ]),
-    )
-    .digest("hex");
+  const user = await student();
+  if (
+    Boolean(user) !== Boolean(input.account) ||
+    (user && (user.name !== name || user.roll !== number))
+  )
+    return { error: "Your session changed. Reload the page." };
+  const id = user
+    ? progressKey(user._id.toString(), valid.data.original, course)
+    : createHmac("sha256", secret)
+        .update(
+          JSON.stringify([
+            valid.data.original ? "learning-v1" : "academy-v2",
+            name.normalize().toLowerCase().replace(/\s+/g, " "),
+            number.toUpperCase(),
+            course,
+          ]),
+        )
+        .digest("hex");
   try {
     if (!(await connectToDatabase()).isConnected) throw Error();
     const records =
