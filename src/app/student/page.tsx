@@ -10,7 +10,7 @@ export const metadata = {
 };
 const messages: Record<string, string> = {
   input:
-    "Use your SRIET address, a password of 12–128 characters and a valid name when registering.",
+    "Use a valid email address, a password of 12–128 characters and a valid name when registering.",
   taken: "Account already registered. Sign in instead.",
   credentials: "Email or password is incorrect.",
   limit: "Too many attempts. Wait ten minutes and try again.",
@@ -85,14 +85,14 @@ export default async function Student({
               </label>
             )}
             <label>
-              College email
+              Email address (personal or college)
               <input
                 className={field}
                 required
                 name="email"
                 type="email"
                 autoComplete="username"
-                placeholder="name@sriet.ac.in"
+                placeholder="name@example.com"
               />
             </label>
             <label>

@@ -17,7 +17,6 @@ export async function authenticate(register: boolean, form: FormData) {
     .toLowerCase()
     .max(254)
     .email()
-    .endsWith("@sriet.ac.in")
     .safeParse(form.get("email"));
   const password = z.string().min(12).max(128).safeParse(form.get("password"));
   const name = z.string().trim().min(2).max(70).safeParse(form.get("name"));

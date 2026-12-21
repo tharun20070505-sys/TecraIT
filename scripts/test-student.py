@@ -13,7 +13,7 @@ with sync_playwright() as playwright:
         page.goto(base + ("?register=1" if register else ""), wait_until="domcontentloaded")
         if register:
             page.locator('[name=name]:visible').fill("Portal Tester")
-        page.locator('input[name=email]').fill(user + uid + "@sriet.ac.in")
+        page.locator('input[name=email]').fill(user + uid + ("@sriet.ac.in" if user == "second" else "@example.com"))
         page.locator('input[name=password]').fill(secret)
         page.locator("form:has(input[name=password]) button").click()
 
@@ -35,9 +35,11 @@ with sync_playwright() as playwright:
     a.context.add_cookies([cookie])
     a.goto(base + "/dashboard")
     expect(a).to_have_url(base)
+    access(a, "FIRST", True)
+    expect(a.locator("form [role=alert]")).to_contain_text("already registered")
     access(a, "first", secret=password[::-1])
     expect(a.locator("form [role=alert]")).to_contain_text("incorrect")
-    access(a, "first")
+    access(a, "FIRST")
     expect(a.get_by_text("My clubs · 1")).to_be_visible()
     a.get_by_text("Leave club", exact=True).click()
     expect(a.get_by_text("My clubs · 0")).to_be_visible()
@@ -48,7 +50,7 @@ with sync_playwright() as playwright:
             await students.updateOne({_id:process.argv[1]}, {$set:{expires:new Date(0)}});
             await mongoose.disconnect();
         });
-    """, "first" + uid + "@sriet.ac.in"], check=True)
+    """, "first" + uid + "@example.com"], check=True)
     a.goto(base + "/dashboard")
     expect(a).to_have_url(base)
     print("Student portal checks passed")
