@@ -64,7 +64,7 @@ export default async function ClubDetailPage({ params }: ClubPageProps) {
         description={club.shortDescription}
       />
 
-      <div className="mt-8 text-center"><Link className="inline-block rounded-full bg-blue-700 px-6 py-3 font-bold text-white" href="/student">Join through the student dashboard ↗</Link></div>
+      <div className="mt-8 text-center"><Link className="inline-block rounded-full bg-blue-700 px-6 py-3 font-bold text-white" href={{pathname:"/student",query:{club:slug}}}>Join {club.name} ↗</Link></div>
       {/* Render Appropriate View Template */}
       <div className="py-20">
         {club.type === "technical" ? (

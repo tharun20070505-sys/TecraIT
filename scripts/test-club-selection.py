@@ -1,0 +1,40 @@
+"""Exercise club selection on a local server with disposable accounts."""
+import secrets
+from playwright.sync_api import sync_playwright, expect
+
+site = "http://localhost:3000"
+email = secrets.token_hex(10) + "@example.com"
+password = secrets.token_hex(16)
+expect.set_options(timeout=30000)
+
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path="/usr/bin/chromium", args=["--no-sandbox"])
+    page = browser.new_page(viewport={"width":390,"height":844})
+    def submit(secret):
+        page.locator("input[name=email]").fill(email)
+        page.locator("input[name=password]").fill(secret)
+        page.locator("form:has(input[name=password]) button").click()
+
+    for index, slug in enumerate(["aesthetic-ai-club", "technexus"]):
+        page.goto(site + "/clubs/" + slug, wait_until="domcontentloaded", timeout=90000)
+        page.locator('a[href="/student?club='+slug+'"]').first.click()
+        if not index:
+            page.get_by_text("New student? Create account").click()
+            page.locator("input[name=name]").fill("Club Flow Test")
+        else:
+            submit("wrong-" + password)
+            expect(page.locator("form [role=alert]")).to_contain_text("incorrect")
+            assert "club="+slug in page.url
+        submit(password)
+        selected = page.locator('aside[aria-label="Selected club"]')
+        expect(selected).to_be_visible()
+        expect(page.get_by_text("My clubs · "+str(index))).to_be_visible()
+        assert "club="+slug in page.url
+        selected.locator("button").click()
+        expect(page.get_by_text("My clubs · "+str(index+1))).to_be_visible()
+        page.goto(site+"/student?club="+slug)
+        expect(selected).to_contain_text("Already a member")
+        page.get_by_text("Sign out",exact=True).click()
+        expect(page).to_have_url(site+"/student")
+        print(slug,"passed")
+    browser.close()

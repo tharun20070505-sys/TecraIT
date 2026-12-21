@@ -1,4 +1,5 @@
 "use server";
+import { selection } from "./selection";
 import { randomBytes, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { cookies } from "next/headers";
@@ -10,7 +11,12 @@ import { accounts, currentStudent, digest, cookieName } from "./account";
 
 const derive = promisify(scrypt);
 const dashboard = "/student/dashboard";
-export async function authenticate(register: boolean, form: FormData) {
+export async function authenticate(
+  register: boolean,
+  clubId: string,
+  form: FormData,
+) {
+  const destination = selection(clubId);
   const email = z
     .string()
     .trim()
@@ -21,7 +27,14 @@ export async function authenticate(register: boolean, form: FormData) {
   const password = z.string().min(12).max(128).safeParse(form.get("password"));
   const name = z.string().trim().min(2).max(70).safeParse(form.get("name"));
   const fail = (code: string): never =>
-    redirect("/student?error=" + code + (register ? "&register=1" : ""));
+    redirect(
+      "/student?error=" +
+        code +
+        (register ? "&register=1" : "") +
+        (destination.club
+          ? "&club=" + encodeURIComponent(destination.club.slug)
+          : ""),
+    );
   if (!email.success || !password.success || (register && !name.success))
     return fail("input");
   const id = email.data;
@@ -86,7 +99,7 @@ export async function authenticate(register: boolean, form: FormData) {
     path: "/",
     maxAge,
   });
-  redirect(dashboard);
+  redirect(destination.dashboard);
 }
 export async function logout() {
   const jar = await cookies();
@@ -103,7 +116,7 @@ export async function logout() {
 }
 export async function membership(clubId: string, join: boolean) {
   const student = await currentStudent();
-  if (!student) redirect("/student");
+  if (!student) redirect(selection(clubId).login);
   if (!(await getClubs()).some((c) => c.slug === clubId))
     throw new Error("Unknown club");
   await (

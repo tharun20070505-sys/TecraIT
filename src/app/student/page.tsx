@@ -1,3 +1,4 @@
+import { selection } from "./selection";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { authenticate } from "./actions";
@@ -20,10 +21,11 @@ const messages: Record<string, string> = {
 export default async function Student({
   searchParams,
 }: {
-  searchParams: Promise<{ register?: string; error?: string }>;
+  searchParams: Promise<{ club?: string; register?: string; error?: string }>;
 }) {
-  if (await currentStudent()) redirect("/student/dashboard");
   const query = await searchParams;
+  const destination = selection(query.club);
+  if (await currentStudent()) redirect(destination.dashboard);
   const register = query.register === "1";
   const field =
     "mt-2 w-full rounded-xl border border-slate-600 bg-slate-950 px-4 py-3 text-white";
@@ -35,10 +37,12 @@ export default async function Student({
             TECRA / STUDENT LIFE
           </p>
           <h1 className="mt-10 text-5xl font-bold tracking-tight text-white">
-            Club portal
+            {destination.club?.name ?? "Club portal"}
           </h1>
           <p className="mt-4 max-w-xs text-blue-100">
-            Explore student clubs and manage your memberships in one place.
+            {destination.club
+              ? "Continue to your dashboard to confirm your membership."
+              : "Explore student clubs and manage your memberships in one place."}
           </p>
           <Link className="mt-8 inline-flex gap-2 font-bold" href="/clubs">
             Browse clubs <ArrowRight />
@@ -68,7 +72,11 @@ export default async function Student({
             {register ? "Create account" : "Student sign in"}
           </h2>
           <form
-            action={authenticate.bind(null, register)}
+            action={authenticate.bind(
+              null,
+              register,
+              destination.club?.slug ?? "",
+            )}
             className="mt-6 grid gap-5 text-sm font-semibold"
           >
             {register && (
@@ -119,7 +127,7 @@ export default async function Student({
           </form>
           <Link
             className="mt-5 block text-sm text-blue-200 underline"
-            href={register ? "/student" : "/student?register=1"}
+            href={register ? destination.login : destination.register}
           >
             {register
               ? "Already registered? Sign in"
