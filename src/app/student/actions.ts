@@ -101,16 +101,16 @@ export async function logout() {
   jar.delete(cookieName);
   redirect("/student");
 }
-export async function membership(slug: string, join: boolean) {
+export async function membership(clubId: string, join: boolean) {
   const student = await currentStudent();
   if (!student) redirect("/student");
-  if (!(await getClubs()).some((c) => c.slug === slug))
+  if (!(await getClubs()).some((c) => c.slug === clubId))
     throw new Error("Unknown club");
   await (
     await accounts()
   ).updateOne(
     { _id: student._id },
-    join ? { $addToSet: { clubs: slug } } : { $pull: { clubs: slug } },
+    join ? { $addToSet: { clubs: clubId } } : { $pull: { clubs: clubId } },
   );
   redirect(dashboard);
 }

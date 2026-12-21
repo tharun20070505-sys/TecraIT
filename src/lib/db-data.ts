@@ -187,7 +187,7 @@ export async function getClubs(): Promise<ClubType[]> {
     if (isConnected) {
       const docs = await Club.find().lean<IClub[]>();
       if (docs && docs.length > 0) {
-        return docs.map((doc) => ({
+        const saved: ClubType[] = docs.map((doc) => ({
           id: String(doc._id),
           slug: doc.slug,
           name: doc.name,
@@ -204,6 +204,13 @@ export async function getClubs(): Promise<ClubType[]> {
           videoPoster: doc.videoPoster,
           images: doc.images || [],
         }));
+        // An administrator may have edited just one of the two technical clubs.
+        const missing = clubsData.filter(
+          ({ slug }) =>
+            (slug === "technexus" || slug === "aesthetic-ai-club") &&
+            !saved.some((club) => club.slug === slug),
+        );
+        return [...saved, ...missing];
       }
     }
   } catch (err) {
@@ -216,14 +223,15 @@ export async function getClubs(): Promise<ClubType[]> {
  * Fetch a single club by slug.
  */
 export async function getClubBySlug(slug: string): Promise<ClubType | null> {
+  const clubId = slug;
   const staticClub = clubsData.find((c) => c.slug === slug) || null;
   try {
     const { isConnected } = await connectToDatabase();
     if (isConnected) {
       const [doc, dbImages, dbMembers] = await Promise.all([
-        Club.findOne({ slug }).lean<IClub | null>(),
-        ClubImage.find({ clubId: slug, active: true }).sort({ order: 1, createdAt: 1 }).lean(),
-        ClubMember.find({ clubId: slug, active: true }).sort({ order: 1, createdAt: 1 }).lean(),
+        Club.findOne({ slug: clubId }).lean<IClub | null>(),
+        ClubImage.find({ clubId, active: true }).sort({ order: 1, createdAt: 1 }).lean(),
+        ClubMember.find({ clubId, active: true }).sort({ order: 1, createdAt: 1 }).lean(),
       ]);
 
       const base = doc || staticClub;
