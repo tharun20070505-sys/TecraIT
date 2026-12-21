@@ -1,8 +1,9 @@
 // Run only in a trusted server environment. Never log the URI, credentials or documents.
 import mongoose from "mongoose";
 
-const uri = process.env.MONGODB_URI?.trim();
-const report = { connected: false };
+const official = Boolean(process.env.TECRA_CLUBS_URI);
+const uri = (process.env.TECRA_CLUBS_URI || process.env.MONGODB_URI)?.trim();
+const report = { official, connected: false };
 let client;
 try {
   if (!uri) throw Error();
@@ -25,9 +26,10 @@ try {
     Boolean(
       await db.collection(name).findOne(filter, { projection: { _id: 1 } }),
     );
-  report.existingAccounts = await exists("portal_students", {
-    password: { $type: "string" },
-  });
+  if (!official)
+    report.existingAccounts = await exists("portal_students", {
+      password: { $type: "string" },
+    });
   report.clubRecords = {};
   for (const clubId of ["technexus", "aesthetic-ai-club"]) {
     report.clubRecords[clubId] = {
@@ -48,13 +50,12 @@ try {
   );
   const stats = await db.command({ dbStats: 1 });
   report.databaseBytes = Number(stats.dataSize) + Number(stats.indexSize);
-  if (
-    !report.expectedCluster ||
-    !report.existingAccounts ||
-    !report.databaseScoped ||
-    !report.readWrite
-  )
-    process.exitCode = 1;
+  const valid = official
+    ? report.expectedCluster &&
+      !report.readWrite &&
+      Object.values(report.clubRecords).every((record) => record.club)
+    : report.existingAccounts && report.readWrite;
+  if (!valid || !report.databaseScoped) process.exitCode = 1;
 } catch {
   report.checkIncomplete = true;
   process.exitCode = 1;

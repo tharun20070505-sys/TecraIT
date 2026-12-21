@@ -1,3 +1,4 @@
+import { officialClub, readTechnicalClub, technicalIds } from "./technical-clubs";
 import { readNavItems } from "@/models/NavItemModel";
 import { connectToDatabase } from "@/lib/mongodb";
 import {
@@ -182,6 +183,16 @@ function clubLogo(slug: string, fallback: string) {
  * Fetch Clubs from MongoDB with resilient fallback.
  */
 export async function getClubs(): Promise<ClubType[]> {
+  const ids = technicalIds.filter(officialClub);
+  if (!ids.length) return getClubDirectory();
+  const [directory, ...technical] = await Promise.all([
+    getClubDirectory(), ...ids.map(getClubBySlug),
+  ]);
+  const others = directory.filter(c => !ids.includes(c.slug));
+  return [...technical.filter((c): c is ClubType => c !== null), ...others];
+}
+
+async function getClubDirectory(): Promise<ClubType[]> {
   try {
     const { isConnected } = await connectToDatabase();
     if (isConnected) {
@@ -226,15 +237,16 @@ export async function getClubBySlug(slug: string): Promise<ClubType | null> {
   const clubId = slug;
   const staticClub = clubsData.find((c) => c.slug === slug) || null;
   try {
-    const { isConnected } = await connectToDatabase();
+    const official = officialClub(clubId);
+    const isConnected = official || (await connectToDatabase()).isConnected;
     if (isConnected) {
-      const [doc, dbImages, dbMembers] = await Promise.all([
+      const [doc, dbImages, dbMembers] = official ? await readTechnicalClub(clubId) : await Promise.all([
         Club.findOne({ slug: clubId }).lean<IClub | null>(),
         ClubImage.find({ clubId, active: true }).sort({ order: 1, createdAt: 1 }).lean(),
         ClubMember.find({ clubId, active: true }).sort({ order: 1, createdAt: 1 }).lean(),
       ]);
 
-      const base = doc || staticClub;
+      const base = doc && staticClub ? { ...staticClub, ...doc } : doc || staticClub;
       if (base) {
         // If DB has dedicated ClubImage records for this club, use them!
         const images =
@@ -283,8 +295,8 @@ export async function getClubBySlug(slug: string): Promise<ClubType | null> {
         };
       }
     }
-  } catch (err) {
-    console.warn(`[Data Access] Club (${slug}) DB query error, using static fallback:`, err);
+  } catch {
+    console.warn(`[Data Access] Club (${slug}) DB query error, using static fallback`);
   }
   return staticClub;
 }
