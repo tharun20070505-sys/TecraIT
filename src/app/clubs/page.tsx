@@ -133,11 +133,11 @@ export default async function ClubsOverviewPage() {
         <div>
           <h2>Interested in joining?</h2>
           <p>
-            Ask the IT department about meeting times and how to get involved.
+            Sign in to join clubs and manage your memberships.
           </p>
         </div>
-        <Link href="/contact">
-          Contact the department <ArrowUpRight size={18} />
+        <Link href="/student">
+          Student dashboard <ArrowUpRight size={18} />
         </Link>
       </div>
       <div className={styles.reel}>

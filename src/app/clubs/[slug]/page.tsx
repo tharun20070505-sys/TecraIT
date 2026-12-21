@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageBanner } from "@/components/common/PageBanner";
@@ -63,6 +64,7 @@ export default async function ClubDetailPage({ params }: ClubPageProps) {
         description={club.shortDescription}
       />
 
+      <div className="mt-8 text-center"><Link className="inline-block rounded-full bg-blue-700 px-6 py-3 font-bold text-white" href="/student">Join through the student dashboard ↗</Link></div>
       {/* Render Appropriate View Template */}
       <div className="py-20">
         {club.type === "technical" ? (

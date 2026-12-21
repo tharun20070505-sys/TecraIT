@@ -264,3 +264,11 @@ server {
 ---
 
 *Developed for the Department of Information Technology, Sri Ranganathar Institute of Engineering and Technology. All rights reserved.*
+
+## Student club portal
+
+Open `/student` from the club directory to register or sign in. The private dashboard at `/student/dashboard` supports self-service membership. Memberships are separate from public coordinator lists. The domain check does not verify mailbox ownership. Add mailbox verification before using membership as proof of enrollment.
+
+Set the server-side `MONGODB_URI` to a database user connection string for the TecraIT cluster in the Tecra IT Atlas project. Grant read/write access to `tecra_it` and allow the deployment's outbound IP in Atlas. Keep credentials out of Git. The application uses `portal_students` and `student_attempts`. Sessions last seven days and a new login replaces the previous session.
+
+For isolated tests use a disposable MongoDB instance on localhost, set `MONGODB_URI=mongodb://127.0.0.1:27017` in .env.local, then run `npm ci`, `npm run build` and `npm start`. With Python Playwright and Chromium installed, run `python scripts/test-student.py` in another terminal. The test creates two random student accounts.
