@@ -1,8 +1,10 @@
+import { ProjectList } from "./ProjectList";
+import { projectTitles } from "@/components/clubs/ClubProjects";
 import { selection } from "../selection";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getClubs } from "@/lib/db-data";
-import { currentStudent } from "../account";
+import { currentStudent, digest } from "../account";
 import { logout, membership } from "../actions";
 import { ClubWordmark } from "@/components/clubs/ClubWordmark";
 
@@ -99,6 +101,16 @@ export default async function Dashboard({
                     </div>
                     <h3 className="text-xl font-bold text-white">{c.name}</h3>
                     <p className="grow text-slate-300">{c.shortDescription}</p>
+                    {!index && projectTitles(c.slug).length > 0 && (
+                      <ProjectList
+                        clubId={c.slug}
+                        titles={projectTitles(c.slug)}
+                        storageKey={
+                          "tecra-projects-" +
+                          digest(JSON.stringify([student._id, c.slug]))
+                        }
+                      />
+                    )}
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <Link className="text-blue-200" href={"/clubs/" + c.slug}>
                         View club ↗

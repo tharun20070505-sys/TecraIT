@@ -83,6 +83,10 @@ const plans: Record<
   },
 };
 
+export function projectTitles(slug: string) {
+  return plans[slug]?.projects?.map(([name]) => name) ?? [];
+}
+
 export function ClubProjects({ club }: { club: Club }) {
   const plan = plans[club.slug];
   const activities = club.whatWeDo?.length
@@ -117,7 +121,7 @@ export function ClubProjects({ club }: { club: Club }) {
           </h2>
           <div className="grid md:grid-cols-3 gap-5">
             {plan.projects.map(([name, brief], i) => (
-              <article key={name} className="rounded-2xl bg-[#10151e] p-6">
+              <article key={name} id={`project-${i+1}`} className="scroll-mt-40 target:ring-2 target:ring-blue-400 rounded-2xl bg-[#10151e] p-6">
                 <span
                   className="text-xs tracking-widest font-bold"
                   style={{ color: "#92c5ff" }}
