@@ -105,6 +105,11 @@ export default async function Dashboard({
                       <ProjectList
                         clubId={c.slug}
                         titles={projectTitles(c.slug)}
+                        done={projectTitles(c.slug).filter((title) =>
+                          student.completedProjects?.includes(
+                            c.slug + ":" + title,
+                          ),
+                        )}
                         storageKey={
                           "tecra-projects-" +
                           digest(JSON.stringify([student._id, c.slug]))

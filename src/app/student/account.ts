@@ -12,6 +12,7 @@ type Student = {
   name: string;
   password: string;
   clubs: string[];
+  completedProjects?: string[];
   session?: string;
   expires?: Date;
 };

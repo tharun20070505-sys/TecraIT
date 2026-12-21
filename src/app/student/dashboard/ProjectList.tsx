@@ -1,4 +1,5 @@
 "use client";
+import { saveProjects } from "./progress";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { ArrowUpRight } from "lucide-react";
@@ -16,11 +17,15 @@ export function ProjectList({
   clubId,
   storageKey,
   titles,
+  done,
 }: {
   clubId: string;
   storageKey: string;
   titles: string[];
+  done: string[];
 }) {
+  const [pending, setPending] = useState<string[] | null>(null);
+  const saving = pending !== null;
   const [failed, setFailed] = useState(false);
   const raw = useSyncExternalStore(
     subscribe,
@@ -33,24 +38,44 @@ export function ProjectList({
     },
     () => "",
   );
-  let done: string[] = [];
+  let legacy: string[] = [];
   try {
     const saved: unknown = JSON.parse(raw || "[]");
     if (Array.isArray(saved))
-      done = titles.filter((title) => saved.includes(title));
+      legacy = titles.filter((title) => saved.includes(title));
   } catch {
     /* Ignore damaged browser data. */
   }
-  function update(title: string, checked: boolean) {
+  const missing = legacy.filter((title) => !done.includes(title));
+  async function update(changes: string[], checked: boolean) {
+    setPending(
+      checked
+        ? [...done, ...changes]
+        : done.filter((t) => !changes.includes(t)),
+    );
+    setFailed(false);
     try {
-      const next = checked
-        ? [...done, title]
-        : done.filter((item) => item !== title);
-      localStorage.setItem(storageKey, JSON.stringify(next));
-      setFailed(false);
-      window.dispatchEvent(new Event("club-progress"));
+      if (!(await saveProjects(clubId, changes, checked, storageKey))) {
+        setFailed(true);
+        return;
+      }
+      if (legacy.length) {
+        try {
+          const remaining = legacy.filter(
+            (t) => !changes.includes(t) && !done.includes(t),
+          );
+          if (remaining.length)
+            localStorage.setItem(storageKey, JSON.stringify(remaining));
+          else localStorage.removeItem(storageKey);
+          window.dispatchEvent(new Event("club-progress"));
+        } catch {
+          /* Account progress was saved even if storage is blocked. */
+        }
+      }
     } catch {
       setFailed(true);
+    } finally {
+      setPending(null);
     }
   }
   return (
@@ -76,10 +101,10 @@ export function ProjectList({
           <label className="flex min-h-12 grow cursor-pointer items-center gap-3 text-sm">
             <input
               type="checkbox"
-              disabled={!raw}
+              disabled={!raw || saving}
               className="size-5 shrink-0 accent-emerald-400"
-              checked={done.includes(title)}
-              onChange={(e) => update(title, e.target.checked)}
+              checked={(pending ?? done).includes(title)}
+              onChange={(e) => update([title], e.target.checked)}
             />
             <span className={done.includes(title) ? "text-emerald-200" : ""}>
               {title}
@@ -94,13 +119,23 @@ export function ProjectList({
           </Link>
         </div>
       ))}
+      {missing.length > 0 && (
+        <button
+          type="button"
+          disabled={saving}
+          onClick={() => update(missing, true)}
+          className="mt-3 rounded-lg bg-blue-600 px-3 py-2 text-sm font-bold cursor-pointer"
+        >
+          Import browser progress ({missing.length})
+        </button>
+      )}
       {failed ? (
         <p className="mt-3 text-sm text-red-200" role="alert">
-          Couldn’t save progress. Enable storage in this browser and retry.
+          Couldn’t save. Refresh the dashboard and sign in again if needed.
         </p>
       ) : (
         <p className="mt-3 text-xs text-slate-400">
-          Check off finished projects. Saved in this browser only.
+          {saving ? "Saving…" : "Progress saves to your account."}
         </p>
       )}
     </fieldset>
