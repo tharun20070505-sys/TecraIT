@@ -63,12 +63,12 @@ export default function AboutPage() {
           {/* Image on the Right (5 cols) */}
           <div className="lg:col-span-5">
             <div className="relative rounded-[3px] overflow-hidden border border-sand shadow-sm bg-midnight">
-              <div className="relative aspect-[4/3] w-full">
+              <div className="relative aspect-[3/2] w-full">
                 <Image
                   src={aboutData.introImageUrl}
-                  alt={aboutData.introImageCaption}
+                  alt="Students working at desktop computers in the IT laboratory"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 500px"
+                  sizes="(max-width: 1023px) 94vw, (max-width: 1980px) 39vw, 760px"
                   className="object-cover"
                   priority
                 />

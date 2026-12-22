@@ -7,7 +7,7 @@ export const aboutData: AboutContent = {
     "Our academic curriculum combines theoretical foundations in algorithms and discrete systems with active technical domains, including artificial intelligence, cloud architectures, big data systems, and cybersecurity.",
     "Through structured laboratory practice, student-led technical associations, and faculty mentoring, students develop into adaptable, methodical engineers capable of solving complex computational problems.",
   ],
-  introImageUrl: "/images/about/about-placeholder.png",
+  introImageUrl: "/images/about/it-laboratory.webp",
   introImageCaption: "Information Technology Computing and Networking Laboratory, Rathinam Institute of Technology",
   visionTitle: "Department Vision",
   visionText: "To be a centre of excellence in Information Technology education and research, fostering innovation, leadership, and technological competence in students, empowering them to address global challenges and contribute to the advancement of society.",
