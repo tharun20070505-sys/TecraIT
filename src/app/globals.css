@@ -785,3 +785,39 @@ small,
   html:has(:target) { scroll-behavior: smooth; }
 }
 .site-content [id]:target { scroll-margin-top: 6rem; }
+
+/* One stationary campus layer behind the public pages, including touch screens. */
+@media screen {
+  .site-content:not(:has(.admin-content, .admin-workspace)) {
+    isolation: isolate;
+    background: #000;
+  }
+  .site-content:not(:has(.admin-content, .admin-workspace))::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(100deg, #000e, #000b),
+      url("/images/home-campus-day.webp") center center / cover no-repeat #000;
+  }
+  .site-content:not(:has(.admin-content, .admin-workspace)) > :is(div,main,article):has(section),
+  .site-content:not(:has(.admin-content, .admin-workspace)) > :is(div,main,article) > section:not([aria-label="Department Hero Poster"]),
+  .site-content:not(:has(.admin-content, .admin-workspace)) > section,
+  .site-content:not(:has(.admin-content, .admin-workspace)) .page-banner {
+    background: transparent;
+  }
+  /* Extend the black bands through the gutters without widening content. */
+  .site-content:not(:has(.admin-content, .admin-workspace)) > :is(div,main,article) > section:nth-of-type(even),
+  .site-content:not(:has(.admin-content, .admin-workspace)) > section:nth-of-type(even) {
+    background: #000;
+    border-image: linear-gradient(#000,#000) fill 0 / 0 / 0 100vw;
+  }
+  .site-content .page-banner > .absolute.opacity-20 { display: none; }
+  .site-content section[aria-label="Department Hero Poster"] { clip-path: inset(0); }
+  .site-content section[aria-label="Department Hero Poster"] > img:first-child {
+    position: fixed !important;
+    height: 100vh !important;
+    height: 100lvh !important;
+  }
+}
