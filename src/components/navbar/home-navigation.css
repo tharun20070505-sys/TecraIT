@@ -1,0 +1,79 @@
+.th-home {
+ position:relative;z-index:40;color:white;background:transparent;font-family:"Segoe UI",Arial,sans-serif;
+ & button,& a{color:inherit;text-decoration:none;transition:none;-webkit-tap-highlight-color:transparent}
+ & button{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+ & .gold{color:#ffda84}
+ & .big{position:relative}
+ & .mobileMenu{display:none}
+ & .matches{width:min(340px,91vw)}
+ & aside{max-height:50dvh;overflow:auto;text-align:left}
+ & aside a{display:block;font-size:15px;font-weight:500;padding:9px}
+ & aside a:hover{color:#ffda84}
+ & input{width:100%;padding:9px;color:#101318;background:white;margin:8px 0}
+ & :focus-visible{outline:2px solid #ffda84;outline-offset:3px}
+.wrap{width:min(90%,1480px);margin:auto}
+.top{border-bottom:1px solid #ffffff40}
+.top nav,.small,.big,.college,.marks{display:flex;align-items:center}
+.top nav{gap:clamp(16px,2.6vw,50px);min-height:44px;font-size:15px}
+
+.gold{margin-left:auto;color:#ffcf44;font-weight:700;border:1px solid currentColor;border-radius:9px;padding:5px 13px}
+.grid{display:grid;grid-template-columns:35% 1fr;grid-template-rows:52px 69px;align-items:center}
+.identity{grid-row:1/3;display:grid;gap:6px}
+.college{gap:10px}
+.symbol{width:clamp(42px,4.1vw,68px)}
+.name{width:clamp(172px,17vw,272px);filter:brightness(0) invert(1)}
+.marks{gap:10px}
+.badge,.emblem{width:auto;height:clamp(24px,2.2vw,38px);object-fit:contain}
+.dept{font-size:clamp(10px,.81vw,14px);max-width:175px;line-height:1.2}
+.dept strong{letter-spacing:.1em}
+.small,.big{justify-content:end;gap:clamp(20px,2.8vw,58px)}
+.small{font-size:clamp(14px,1.08vw,19px)}
+.big{font-size:clamp(16px,1.24vw,22px);font-weight:700}
+.groupBox{position:relative}
+
+
+
+aside{position:absolute;right:0;top:calc(100% + 12px);z-index:10;background:#101b2b;border:1px solid #fff4;padding:10px;border-radius:10px;width:205px}
+aside button,#list button{display:block;text-align:left;font:500 15px Arial;padding:10px;width:100%}
+.find{border:1px solid #fff9;border-radius:5px;display:grid;place-items:center;width:38px;height:38px}
+.mobileMenu{display:none}
+@media(max-width:980px){
+.top,.small,.big .groupBox{display:none}
+.grid{display:flex;justify-content:space-between;padding:14px 0}
+.mobileMenu{display:block}.big{gap:12px;font-size:14px}
+.dept{max-width:125px}.marks{gap:6px}
+}
+@media(max-width:440px){
+.wrap{width:94%}.name{width:42vw}.symbol{width:10vw}.badge,.emblem{height:5vw}
+.dept{font-size:9px;max-width:30vw}.big{flex-direction:column;gap:8px}
+}
+
+.grid .identity{width:min(100%,445px);gap:10px;align-content:center}
+.identity :is(.institution,.accreditations,.department-mark){display:flex;align-items:center}
+.identity .college{width:64%;gap:4%;flex:none}
+.identity .symbol{width:22%;height:auto}
+.identity .name{width:74%;height:auto}
+.identity .accreditations{margin-left:3%;padding-left:3%;border-left:1px solid #ffffff66;gap:6%;width:33%}
+.identity .badge{width:47%;height:auto;max-height:42px}
+.identity .department-mark{gap:3%;padding-left:1%}
+.identity .emblem{width:10%;height:auto;max-width:40px}
+.department-mark strong{font:750 clamp(17px,1.7vw,26px)/1 Arial;letter-spacing:.07em}
+.department-mark span{border-left:2px solid #eec04e;padding-left:3%;font:500 clamp(11px,.92vw,14px)/1.23 Arial}
+@media(max-width:980px){.grid .identity{width:min(65%,370px)}}
+@media(max-width:540px){.grid .identity{width:calc(100% - 85px);gap:8px}.department-mark strong{font-size:clamp(13px,4.2vw,18px)}.department-mark span{font-size:clamp(9px,2.55vw,11px)}}
+@media(min-width:441px) and (max-width:540px){.grid .identity{width:calc(100% - 125px)}}
+
+.identity .college{width:59%}
+.identity .accreditations{width:39%;margin-left:2%;padding-left:2%;gap:8%;border-left:1px solid #efcb80bb;position:relative}
+.identity .accreditations::before{content:"";position:absolute;left:52.56%;top:8%;bottom:8%;width:1px;background:#efcb80bb}
+.identity .accreditations .badge{width:46%;height:auto;max-height:50px;object-fit:contain}
+.identity .institution{position:relative}
+.identity .institution::after{content:"";position:absolute;bottom:-5px;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#efcb80ad 20%,#efcb80ad 80%,transparent)}
+
+.identity .accreditations img.badge:first-of-type {
+  filter:brightness(0) invert(1) drop-shadow(0 1px 2px rgba(0,0,0,.8));
+  opacity:1;
+}
+
+ @media(max-width:980px){& .mobileMenu{display:inline-flex}}
+}

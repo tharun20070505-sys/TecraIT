@@ -12,6 +12,7 @@ import { WordReelStrip } from "./WordReelStrip";
 import dynamic from "next/dynamic";
 import { usePublicSettings } from "@/components/common/useTneaCode";
 import "./reference-header.css";
+import "./home-navigation.css";
 import type { Club, DbNavItem } from "@/types";
 
 const NavDrawer = dynamic(() => import("./NavDrawer").then((module) => module.NavDrawer));
@@ -442,6 +443,71 @@ export function Navbar({ clubs = [] }: NavbarProps) {
   const results = visibleItems.flatMap(item => [item, ...item.children.filter(child => child.visible)])
     .filter(item => typeof item.label === "string" && typeof item.href === "string" && item.label.toLowerCase().includes(query.trim().toLowerCase()));
 
+
+  if (pathname === "/") {
+    const all = visibleItems.flatMap(item => [item, ...item.children.filter(child => child.visible)]);
+    const curriculum = {label:"Curriculum", href:"/#curriculum-lab"};
+    const lookup = (href: string) => all.find(item => item.href === href);
+    const children = (href: string) => visibleItems.find(i => i.href === href)?.children.filter(c => c.visible) ?? [];
+    const links = (paths: string[]) => paths.flatMap(path => {
+      const item = lookup(path);
+      return item ? [<Link key={path} href={path}>{item.label}</Link>] : [];
+    });
+    const groups = [
+      {title:"Academics", entries:[curriculum, ...all.filter(i => ["/learn","/quiz","/about#peo-pso","/about#laboratories"].includes(i.href))]},
+      ...[["Student Life","/student-life"],["Clubs","/clubs"],["About","/about"]].flatMap(([title,href]) => {
+        const parent = lookup(href);
+        if (!parent) return [];
+        const entries = children(href);
+        return [{title, entries:entries.some(i => i.href === href) ? entries : [parent,...entries]}];
+      })
+    ];
+    const matches = [...all,curriculum].filter((item,index,items) =>
+      items.findIndex(i => i.href === item.href) === index && item.label.toLowerCase().includes(query.trim().toLowerCase()));
+    const close = () => { handleClose(); setSearchOpen(false); };
+    return <header className="th-home" ref={navRef} onClick={e => {
+      if (e.target instanceof Element && e.target.closest("a")) close();
+    }}>
+      <div className="top"><nav className="wrap" aria-label="Quick links">
+        {links(["/","/faculty","/alumni","/placements","/achievements","/campus-life"])}
+        <a className="gold" href={brochureUrl} download>Download Brochure ↓</a>
+      </nav></div>
+      <div className="wrap grid">
+        <Link href="/" className="identity" aria-label="Rathinam TECRA home">
+        <span className="institution"><span className="college">
+          <svg className="symbol" viewBox="0 0 160 133" role="img" aria-label="Rathinam. Celebrate life.">
+            <image href="/images/logos/rathinam-navbar-latest.webp" width="160" height="133" />
+          </svg>
+          <svg className="name" viewBox="535 160 1595 390" role="img" aria-label="Rathinam Institute of Technology – Athipalayam">
+            <image href="/images/logos/rathinam-transparent.png" width="2160" height="720" />
+          </svg>
+        </span><span className="accreditations">
+        <Image loading="eager" fetchPriority="low" unoptimized className="badge" width={342} height={210} src="/images/logos/naac-grade-a-plus.png" alt="NAAC A+ accredited" />
+        <Image loading="eager" fetchPriority="low" unoptimized className="badge" width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
+        </span></span><span className="department-mark"><Image loading="eager" fetchPriority="low" unoptimized width={220} height={220} className="emblem" src="/images/logos/tecra-dragon-phoenix.webp"
+          alt="TECRA" />
+        <strong>TECRA</strong><span>Department of<br/>Information Technology</span></span>
+      </Link>
+        <nav className="small" aria-label="Department links">{links(["/student-life/it-association","/gallery","/events","/contact"])}</nav>
+        <nav className="big" aria-label="Main navigation">
+          {groups.map(({title,entries}) => <div className="groupBox" key={title}>
+            <button aria-expanded={openDropdown===title} onClick={()=>{setSearchOpen(false);handleToggle(title)}}>{title} <ChevronDown size={17}/></button>
+            {openDropdown===title && <aside>{entries.map(i=><Link key={i.href} href={i.href}>{i.label}</Link>)}</aside>}
+          </div>)}
+          <button className="find" aria-label="Search navigation" aria-expanded={searchOpen} onClick={()=>{handleClose();setQuery("");setSearchOpen(!searchOpen)}}><Search size={21}/></button>
+          <button className="mobileMenu" onClick={()=>{handleClose();setQuery("");setSearchOpen(true)}}><Menu size={18}/> Menu</button>
+          {searchOpen && <aside className="matches">
+            <button onClick={close}>Close ×</button>
+            <input type="search" autoFocus aria-label="Find a page" placeholder="Find a page" value={query} onChange={e=>setQuery(e.target.value)}/>
+            {matches.map(i=><Link key={i.href} href={i.href}>{i.label}</Link>)}
+            {!matches.length && <p>No matching pages</p>}
+            <a href={brochureUrl} download>Download Brochure ↓</a>
+          </aside>}
+        </nav>
+      </div>
+      <div className="wrap"><WordReelStrip fullWidth style={{background:"transparent",border:"none"}}/></div>
+    </header>;
+  }
   return <>
     <header ref={navRef} className="tecra-head" data-home={pathname === "/"}>
       <div className="tecra-tools">
