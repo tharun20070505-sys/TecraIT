@@ -48,8 +48,8 @@ export function ProgramOutcomesSection({
       className="py-20 lg:py-24 w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto scroll-mt-24 space-y-12"
       aria-labelledby="peo-pso-heading"
     >
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-sand pb-8">
-        <div className="max-w-3xl">
+      <div className="flex flex-col gap-6 border-b border-sand pb-8">
+        <div className="w-full">
           <SectionHeading
             eyebrow="Academic Charter & NBA Attributes"
             eyebrowColor="royal-blue"
@@ -62,7 +62,7 @@ export function ProgramOutcomesSection({
         <div
           role="tablist"
           aria-label="Outcome category tabs"
-          className="flex flex-wrap items-center gap-2 p-1.5 rounded-[4px] bg-mist border border-sand shrink-0"
+          className="grid w-full grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 p-1.5 rounded-[4px] bg-mist border border-sand"
         >
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
@@ -74,7 +74,7 @@ export function ProgramOutcomesSection({
                 aria-selected={isActive}
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-3.5 py-2 rounded-[3px] text-xs sm:text-sm font-semibold transition-all duration-150 ${
+                className={`flex min-w-0 min-h-11 items-center justify-between sm:justify-center gap-2 px-3 py-2 rounded-[3px] text-xs sm:text-sm font-semibold transition-all duration-150 ${
                   isActive
                     ? "bg-midnight text-white shadow-xs"
                     : "text-text-muted hover:text-text hover:bg-white/60"
