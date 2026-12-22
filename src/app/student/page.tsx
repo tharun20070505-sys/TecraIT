@@ -21,7 +21,12 @@ const messages: Record<string, string> = {
 export default async function Student({
   searchParams,
 }: {
-  searchParams: Promise<{ club?: string; register?: string; error?: string }>;
+  searchParams: Promise<{
+    changed?: string;
+    club?: string;
+    register?: string;
+    error?: string;
+  }>;
 }) {
   const query = await searchParams;
   const destination = selection(query.club);
@@ -71,6 +76,11 @@ export default async function Student({
           <h2 className="text-3xl font-bold text-white">
             {register ? "Create account" : "Student sign in"}
           </h2>
+          {query.changed === "1" && !register && (
+            <p className="mt-4 text-emerald-300" role="status">
+              Password changed. Sign in with your new password.
+            </p>
+          )}
           <form
             action={authenticate.bind(
               null,

@@ -35,6 +35,12 @@ export default async function Dashboard({
               Welcome, {student.name}
             </h1>
             <p>{student._id}</p>
+            <Link
+              className="mt-3 inline-block text-sm text-blue-100 underline"
+              href="/student/password"
+            >
+              Change password
+            </Link>
           </div>
           <form action={logout}>
             <button className="cursor-pointer rounded-full border border-white/50 px-5 py-3">
