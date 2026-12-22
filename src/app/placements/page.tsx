@@ -88,6 +88,34 @@ export default async function PlacementsPage() {
         </div>
       </section>
 
+      <section id="rathinam-recruiters" aria-labelledby="recruiters-title" className="py-20 lg:py-24 border-b border-sand">
+        <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto space-y-8">
+          <div className="space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-gold">Rathinam Institutions</p>
+            <h2 id="recruiters-title" className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Job fair recruiters</h2>
+            <p className="max-w-3xl text-text-muted leading-relaxed">
+              Rathinam College of Arts and Science lists these companies among its job fair recruiters.
+              See the batch summaries below for IT department placement records.
+            </p>
+          </div>
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
+            {["Accenture","Amazon","HDFC Life","Infosys","TCS","Wipro"].map((name) => (
+              <li key={name} className="overflow-hidden rounded-xl border border-sand bg-mist text-center">
+                <div className="flex h-28 items-center justify-center bg-[#fff]">
+                  <Image src={`/images/placements/${name.toLowerCase().replace(" ", "")}.svg`}
+                    alt="" width={88} height={88} unoptimized
+                    className={name === "Infosys" ? "size-24" : "size-16"} />
+                </div>
+                <p className="px-2 py-4 font-semibold">{name}</p>
+              </li>
+            ))}
+          </ul>
+          <a href="https://rathinamcollege.edu.in/uncategorized/best-placement-arts-and-science-colleges-in-coimbatore/" className="inline-block text-sm text-gold underline underline-offset-4">
+            Read Rathinam College’s placement overview
+          </a>
+        </div>
+      </section>
+
       {/* 3. Batch-wise Placement Details (Tabs by Batch) */}
       <section className="py-20 lg:py-24 bg-mist border-b border-sand">
         <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto space-y-10">
