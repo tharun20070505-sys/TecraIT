@@ -2,6 +2,17 @@ import { AchievementItem } from "@/types";
 
 export const achievementsData: AchievementItem[] = [
   {
+    id: "arthi-k-nptel-ai-2026",
+    title: "Arthi K earns NPTEL Elite certification",
+    eventName: "Artificial Intelligence: Concepts and Techniques",
+    prizePosition: "Elite — 70%",
+    date: "Jul–Oct 2026",
+    year: "2026",
+    details: "Arthi K scored 25/25 on the online assignments and 45/75 on the proctored exam for this 12-week NPTEL course.",
+    imageUrl: "/images/achievements/arthi-k-nptel-2026.webp",
+    category: "Student",
+  },
+  {
     id: "ach-1",
     title: "First Prize in Inter-College Technical Hackathon",
     eventName: "State Level Technical Hackathon 2025",

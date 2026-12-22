@@ -10,6 +10,8 @@ import { StatusChip } from "@/components/common/StatusChip";
 import { EmptyState } from "@/components/common/EmptyState";
 import { Trophy, Calendar, Award, X, ArrowRight } from "lucide-react";
 
+const isPoster = (entry: AchievementItem) => entry.imageUrl.startsWith("/images/achievements/");
+
 interface AchievementsGridClientProps {
   achievements: AchievementItem[];
 }
@@ -92,9 +94,9 @@ export function AchievementsGridClient({ achievements }: AchievementsGridClientP
                     alt={item.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-cover"
+                    className={isPoster(item) ? "object-contain" : "object-cover"}
                   />
-                  <div className="absolute top-3 right-3">
+                  <div className={isPoster(item) ? "hidden" : "absolute top-3 right-3"}>
                     <StatusChip label={item.category} color="gold" size="sm" />
                   </div>
                 </div>
@@ -158,15 +160,21 @@ export function AchievementsGridClient({ achievements }: AchievementsGridClientP
           aria-modal="true"
           aria-labelledby="modal-title"
         >
-          <div className="relative w-full max-w-2xl bg-white rounded-2xl border border-sand shadow-2xl overflow-hidden">
+          <div className="relative w-full max-w-2xl bg-white rounded-2xl border border-sand shadow-2xl max-h-[90dvh] overflow-y-auto">
             {/* Modal Header */}
-            <div className="relative aspect-[16/9] w-full bg-midnight">
+            <div className={isPoster(activeModalItem) ? "relative w-full bg-midnight pt-14" : "relative aspect-[16/9] w-full bg-midnight"}>
+              {isPoster(activeModalItem) ? (
+                <a href={activeModalItem.imageUrl} target="_blank" rel="noopener noreferrer" aria-label="Open full-size achievement poster">
+                  <Image src={activeModalItem.imageUrl} alt={activeModalItem.title} width={1536} height={1024} className="w-full h-auto" unoptimized />
+                </a>
+              ) : (
               <Image
                 src={activeModalItem.imageUrl}
                 alt={activeModalItem.title}
                 fill
                 className="object-cover"
               />
+              )}
               <button
                 type="button"
                 onClick={() => setActiveModalItem(null)}
@@ -175,7 +183,7 @@ export function AchievementsGridClient({ achievements }: AchievementsGridClientP
               >
                 <X className="w-5 h-5" />
               </button>
-              <div className="absolute bottom-3 left-4">
+              <div className={isPoster(activeModalItem) ? "absolute top-4 left-4" : "absolute bottom-3 left-4"}>
                 <StatusChip label={activeModalItem.category} color="gold" size="sm" />
               </div>
             </div>
