@@ -147,7 +147,7 @@ export const aboutData: AboutContent = {
   reelImages: [
     {
       id: "ar-1",
-      url: "/images/about/about-placeholder.png",
+      url: "/images/about/it-laboratory.webp",
       caption: "High-Performance Computing Laboratory",
       altText: "Computing laboratory with students working at workstations",
     },
