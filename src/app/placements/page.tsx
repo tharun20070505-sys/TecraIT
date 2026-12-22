@@ -92,17 +92,38 @@ export default async function PlacementsPage() {
         <div className="w-[min(calc(100%-2*clamp(20px,3.5vw,64px)),1840px)] mx-auto space-y-8">
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-widest text-gold">Rathinam Institutions</p>
-            <h2 id="recruiters-title" className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Job fair recruiters</h2>
+            <h2 id="recruiters-title" className="font-heading text-3xl sm:text-4xl font-extrabold tracking-tight">Placement and job fair recruiters</h2>
             <p className="max-w-3xl text-text-muted leading-relaxed">
-              Rathinam College of Arts and Science lists these companies among its job fair recruiters.
-              See the batch summaries below for IT department placement records.
+              These companies appear in Rathinam’s placement records and job fair reports across multiple years.
+              IT department results are listed separately below.
             </p>
           </div>
-          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
-            {["Accenture","Amazon","HDFC Life","Infosys","TCS","Wipro"].map((name) => (
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+            {[
+              ["Accenture","accenture"],
+              ["Aditya Birla Fashion and Retail","abfrl"],
+              ["Amazon","amazon"],
+              ["Arvind Fashions","arvindfasn"],
+              ["Bandhan Bank","bandhanbnk"],
+              ["Data Patterns","datapattns"],
+              ["Firstsource","fsl"],
+              ["HDFC Life","hdfclife"],
+              ["Hexaware","hext"],
+              ["IBM","ibm"],
+              ["IDFC First Bank","idfcfirstb"],
+              ["IndiaMART","indiamart"],
+              ["Infosys","infosys"],
+              ["Intellect Design Arena","intellect"],
+              ["Puma","puma"],
+              ["Tata Elxsi","tataelxsi"],
+              ["TCS","tcs"],
+              ["V-Mart","vmart"],
+              ["Wipro","wipro"],
+              ["Zoho","zoho"],
+            ].map(([name, logo]) => (
               <li key={name} className="overflow-hidden rounded-xl border border-sand bg-mist text-center">
                 <div className="flex h-28 items-center justify-center bg-[#fff]">
-                  <Image src={`/images/placements/${name.toLowerCase().replace(" ", "")}.svg`}
+                  <Image src={`/images/placements/${logo}.svg`}
                     alt="" width={88} height={88} unoptimized
                     className={name === "Infosys" ? "size-24" : "size-16"} />
                 </div>
@@ -110,9 +131,6 @@ export default async function PlacementsPage() {
               </li>
             ))}
           </ul>
-          <a href="https://rathinamcollege.edu.in/uncategorized/best-placement-arts-and-science-colleges-in-coimbatore/" className="inline-block text-sm text-gold underline underline-offset-4">
-            Read Rathinam College’s placement overview
-          </a>
         </div>
       </section>
 
