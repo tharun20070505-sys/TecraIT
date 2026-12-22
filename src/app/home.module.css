@@ -89,6 +89,3 @@
 @media (max-width: 780px) {
   .activities { grid-template-columns: minmax(0,1fr); }
 }
-
-.home { margin-top:calc(-1 * var(--tecra-header-height,0px)) }
-.home > section:first-of-type { padding-top:var(--tecra-header-height,0px) }
