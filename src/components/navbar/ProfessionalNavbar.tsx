@@ -192,7 +192,7 @@ export function ProfessionalNavbar({ clubs = [] }: ProfessionalNavbarProps) {
                     alt="Rathinam Institute of Technology"
                     width={310}
                     height={76}
-                    priority
+                    preload
                     className="h-[76px] w-auto object-contain"
                   />
                 </Link>
@@ -203,7 +203,7 @@ export function ProfessionalNavbar({ clubs = [] }: ProfessionalNavbarProps) {
                     alt="TECRA Department emblem"
                     width={68}
                     height={68}
-                    priority
+                    preload
                     className="h-[68px] w-[68px] object-contain"
                   />
                   <div>
@@ -346,8 +346,8 @@ export function ProfessionalNavbar({ clubs = [] }: ProfessionalNavbarProps) {
               className="fixed inset-x-0 top-0 z-[41] flex h-[64px] items-center justify-between border-b border-white/20 bg-[#061B3B] px-3"
             >
               <Link href="/" aria-label="Rathinam Institute of Technology, TECRA home" className="flex min-w-0 items-center gap-1 text-white no-underline">
-                <Image src="/images/logos/rathinam-institute-banner.webp" alt="Rathinam Institute of Technology" width={118} height={40} priority className="h-10 w-[118px] object-contain" />
-                <Image src="/images/logos/tecra-department-emblem.webp" alt="TECRA" width={38} height={38} priority className="h-[38px] w-[38px] object-contain" />
+                <Image src="/images/logos/rathinam-institute-banner.webp" alt="Rathinam Institute of Technology" width={118} height={40} preload className="h-10 w-[118px] object-contain" />
+                <Image src="/images/logos/tecra-department-emblem.webp" alt="TECRA" width={38} height={38} preload className="h-[38px] w-[38px] object-contain" />
               </Link>
               <div className="flex items-center gap-2">
                 <a href={brochureUrl} download aria-label="Download department brochure" className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-[#0046CC] to-[#168BFF] text-white">

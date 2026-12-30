@@ -461,9 +461,9 @@ export function Navbar({ clubs = [] }: NavbarProps) {
             <image href="/images/logos/rathinam-transparent.png" width="2160" height="720" />
           </svg>
         </span>
-        <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={342} height={210} src="/images/logos/naac-grade-a-plus.png" alt="NAAC A+ accredited" />
-        <Image loading="eager" fetchPriority="low" unoptimized className="tecra-accreditation" width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
-        <Image loading="eager" fetchPriority="low" unoptimized width={220} height={220} className="tecra-emblem" src="/images/logos/tecra-dragon-phoenix.webp"
+        <Image loading="eager" fetchPriority="low" sizes="(max-width: 507px) 15vw, 100px" className="tecra-accreditation" width={342} height={210} src="/images/logos/naac-grade-a-plus.png" alt="NAAC A+ accredited" />
+        <Image loading="eager" fetchPriority="low" sizes="(max-width: 507px) 15vw, 100px" className="tecra-accreditation" width={333} height={210} src="/images/logos/nba-accreditation.webp" alt="NBA accreditation" />
+        <Image loading="eager" fetchPriority="low" sizes="(max-width: 484px) 9.5vw, 66px" width={220} height={220} className="tecra-emblem" src="/images/logos/tecra-dragon-phoenix.webp"
           alt="TECRA" />
         <span className="tecra-dept"><strong>TECRA</strong><br />Department of Information Technology</span>
       </Link>

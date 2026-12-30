@@ -1,3 +1,4 @@
+import Image from "next/image";
 import AskTecra from "@/components/AskTecra";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
@@ -130,6 +131,9 @@ export default async function RootLayout({
         <Navbar />
         <main id="main-content" className="site-content flex-1 w-full focus:outline-hidden">
           {children}
+          <div className="campus-backdrop" aria-hidden="true">
+            <Image src="/images/home-campus-day.webp" alt="" fill sizes="100vw" quality={75} className="object-cover" />
+          </div>
         </main>
         <Footer heroImageSrc={heroPresentation.slides[0]?.url ?? null} />
         <AskTecra />
