@@ -4,6 +4,7 @@ const MONGODB_URI =
   process.env.MONGODB_URI?.trim() || process.env.DATABASE_URL?.trim();
 
 interface MongooseCache {
+  retryAt: number;
   conn: typeof mongoose | null;
   promise: Promise<typeof mongoose> | null;
 }
@@ -13,6 +14,7 @@ declare global {
 }
 
 const cached: MongooseCache = global.mongooseCache || {
+  retryAt: 0,
   conn: null,
   promise: null,
 };
@@ -34,6 +36,10 @@ export async function connectToDatabase(): Promise<{
     cached.conn = null;
     cached.promise = null;
   }
+  // During an outage, let public pages use their bundled content immediately.
+  if (Date.now() < cached.retryAt) {
+    return { isConnected: false, error: "Database connection failed" };
+  }
   if (!cached.promise) {
     const opts: mongoose.ConnectOptions = {
       maxPoolSize: 5,
@@ -46,8 +52,8 @@ export async function connectToDatabase(): Promise<{
 
     cached.promise = mongoose
       .connect(MONGODB_URI, opts)
-      .then((m) => m)
       .catch((err) => {
+        cached.retryAt = Date.now() + 5000;
         cached.promise = null;
         throw err;
       });
