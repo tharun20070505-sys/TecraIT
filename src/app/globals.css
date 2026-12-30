@@ -775,3 +775,19 @@ small,
     height: 100lvh !important;
   }
 }
+
+/* Reveal each footer column as it enters, without measuring the grid in JS. */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .footer-columns > div {
+      animation: footer-entry linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 20%;
+    }
+    .footer-columns > div:focus-within { animation: none; }
+  }
+}
+@keyframes footer-entry {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}

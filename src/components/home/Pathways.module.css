@@ -1,15 +1,3 @@
-@font-face {
-  font-family: PathwayInter;
-  src: url("/fonts/inter/inter-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
-  font-family: PathwayInter;
-  src: url("/fonts/inter/inter-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
 .section.section:nth-of-type(n) {
   --accent: var(--tecra-highlight);
   --hair: 1px solid rgba(171, 193, 222, 0.32);
@@ -19,7 +7,7 @@
   color: #c4cbd5;
   padding: var(--section-space) 0;
   font:
-    400 15px/1.6 PathwayInter,
+    400 15px/1.6 var(--type-body),
     Arial,
     sans-serif;
 }

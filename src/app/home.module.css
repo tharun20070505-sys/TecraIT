@@ -10,7 +10,8 @@
 
 /* Let the browser skip layout and paint for distant sections. */
 @media screen {
-  .home > section:nth-of-type(n+5) {
+  .home > section:nth-of-type(n+3),
+  .home > div[role="region"] {
     content-visibility: auto;
     contain-intrinsic-block-size: auto 640px;
   }
