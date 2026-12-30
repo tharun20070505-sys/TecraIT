@@ -105,11 +105,14 @@ export function RobotGuide({title,children}:{title:string;children:ReactNode}){
     const frame=requestAnimationFrame(()=>setEnabled(enabledThisTab));
     pending.current=enabledThisTab;
     function introduce(){
+      // A saved voice preference cannot activate a new browser document.
+      if (!navigator.userActivation?.hasBeenActive) return;
       if(pending.current && enabledThisTab && !document.hidden && !current.current) play(true);
     }
-    // Some engines silently queue narration until a user gesture.
+    // Start on the first trusted interaction when the document opens silently.
     function unlock(event:Event){
       if(!pending.current || !enabledThisTab || document.hidden || !event.isTrusted)return;
+      if (navigator.userActivation && !navigator.userActivation.hasBeenActive) return;
       if(event.target instanceof Element && event.target.closest("[data-guide-controls]"))return;
       if(event instanceof KeyboardEvent && (event.repeat || event.altKey || event.ctrlKey || event.metaKey || !["Enter"," "].includes(event.key)))return;
       play();
