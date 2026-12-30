@@ -301,7 +301,7 @@ export function HeroSlideshow({
           alt=""
           aria-hidden="true"
           fill
-          priority
+          preload
           sizes="100vw"
           placeholder={currentSlide.blurDataUrl ? "blur" : "empty"}
           blurDataURL={currentSlide.blurDataUrl || undefined}

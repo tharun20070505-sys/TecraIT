@@ -226,7 +226,7 @@ export function GalleryGridClient({ items }: GalleryGridClientProps) {
                 src={activeItem.imageUrl}
                 alt={activeItem.title}
                 fill
-                priority
+                preload
                 className="object-contain"
               />
             </div>

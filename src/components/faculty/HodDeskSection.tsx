@@ -125,7 +125,7 @@ export function HodDeskSection({ hod }: HodDeskSectionProps) {
                 src={hod.photoUrl}
                 alt={`Photograph of ${hod.name}`}
                 fill
-                priority
+                preload
                 sizes="(max-width: 1024px) 100vw, 400px"
                 className="object-cover object-top"
               />
