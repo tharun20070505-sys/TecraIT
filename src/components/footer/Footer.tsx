@@ -8,7 +8,6 @@ import { siteSettings } from "@/data/site";
 import { MapPin, Mail, Phone, Clock, ShieldCheck } from "lucide-react";
 import { BackToTop } from "./BackToTop";
 import { DepartmentContentNotice } from "@/components/common/DepartmentContentNotice";
-import { Stagger } from "@/components/common/Stagger";
 
 import { useState, useEffect, useRef } from "react";
 
@@ -105,12 +104,7 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
 
       {/* Main Footer Columns (Dense four-column layout on full-width ink background) */}
       <div className="department-footer-inner mx-auto py-14 lg:py-20">
-        <Stagger
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-9"
-          kind="footer"
-          animateOnMount
-          itemClassNames={["lg:col-span-4", "lg:col-span-3", "lg:col-span-2", "lg:col-span-3"]}
-        >
+        <div className="footer-columns grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-9">
           {/* Column 1: Department Brand and College Name (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-3">
@@ -308,7 +302,7 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
               )}
             </div>
           </div>
-        </Stagger>
+        </div>
 
         {/* Dynamic Copyright Footer Line (Words only, no copyright symbol, no bullet characters) */}
         <div className="mt-12 pt-6 border-t border-gold/30 flex flex-col sm:flex-row items-center justify-between text-[14px] text-sand/70 gap-4">
