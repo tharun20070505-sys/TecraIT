@@ -10,11 +10,13 @@ import { BackToTop } from "./BackToTop";
 import { DepartmentContentNotice } from "@/components/common/DepartmentContentNotice";
 import { Stagger } from "@/components/common/Stagger";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 
 export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
   const { office } = usePublicSettings();
   const pathname = usePathname();
+  const footer = useRef<HTMLElement>(null);
+  const isAdmin = pathname?.startsWith("/admin");
   const currentYear = new Date().getFullYear();
   const [assocLogo, setAssocLogo] = useState<{
     showInFooter: boolean;
@@ -23,6 +25,8 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
   } | null>(null);
 
   useEffect(() => {
+    const target = footer.current;
+    if (!target || isAdmin) return;
     let mounted = true;
     async function loadLogo() {
       try {
@@ -41,13 +45,24 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
         // graceful ignore
       }
     }
-    loadLogo();
+    let observer: IntersectionObserver | undefined;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer?.disconnect();
+        void loadLogo();
+      }, { rootMargin: "600px" });
+      observer.observe(target);
+    } else {
+      void loadLogo();
+    }
     return () => {
+      observer?.disconnect();
       mounted = false;
     };
-  }, []);
+  }, [isAdmin]);
 
-  if (pathname?.startsWith("/admin")) {
+  if (isAdmin) {
     return null;
   }
 
@@ -58,7 +73,7 @@ export function Footer({ heroImageSrc }: { heroImageSrc?: string | null }) {
     office.phone.includes("Content");
 
   return (
-    <footer className="relative bg-linear-to-br from-ink via-midnight to-deep-navy text-sand border-t border-sand/20 overflow-hidden">
+    <footer ref={footer} className="relative bg-linear-to-br from-ink via-midnight to-deep-navy text-sand border-t border-sand/20 overflow-hidden">
       {/* Footer Top Band with 20% Opacity Campus Image */}
       <div className="relative w-full h-24 border-b border-sand/15 overflow-hidden bg-midnight">
         <div className="absolute inset-0 opacity-20 pointer-events-none">

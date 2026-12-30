@@ -44,10 +44,14 @@ export function WordReelStrip({ items: propItems, className, style, fullWidth = 
 
   // Compute animation duration: ~50 px/s
   useEffect(() => {
-    if (firstGroupRef.current) {
-      setTrackWidth(firstGroupRef.current.offsetWidth);
-    }
-  }, [rawItems.length]);
+    const group = firstGroupRef.current;
+    if (!group || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(([entry]) => {
+      setTrackWidth(entry.borderBoxSize?.[0]?.inlineSize ?? entry.contentRect.width);
+    });
+    observer.observe(group, { box: "border-box" });
+    return () => observer.disconnect();
+  }, [rawItems.length, isReducedMotion]);
 
   const durationSec = trackWidth > 0 ? Math.max(10, trackWidth / 50) : 30;
 
