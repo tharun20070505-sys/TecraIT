@@ -1,0 +1,55 @@
+@theme inline {
+  --font-heading: var(--type-display), "Segoe UI", sans-serif;
+  --font-body: var(--type-body), "Segoe UI", sans-serif;
+}
+
+@theme {
+  /* Neutrals */
+  --color-ivory: #f7fbfc;
+  --color-white: #FFFFFF;
+  --color-mist: #edf5f8;
+  --color-sand: #d3e3e9;
+  --color-placeholder: #e3edf1;
+  --color-text: #102c40;
+  --color-text-muted: #584a40;
+
+  --color-sky-wash: #eaf5ff;
+  --color-mint-wash: #e6f8f3;
+  --color-teal-wash: #e1f5f6;
+  --color-rose-wash: #fff4ed;
+  --color-amber-wash: #fff2ea;
+
+  /* Dark colours */
+  --color-ink: #051e30;
+  --color-midnight: #0b3049;
+  --color-deep-navy: #10445a;
+  --color-burgundy-deep: #733024;
+  --color-teal-deep: #005058;
+  --color-emerald-deep: #124f41;
+  --color-indigo-deep: #153a56;
+
+  /* Brand colours */
+  --color-royal-blue: #005f86;
+  --color-teal: #006b6b;
+  --color-burgundy: #9c3920;
+  --color-emerald: #34685d;
+  --color-gold: #ffb888;
+  --color-coral: #c94f3e;
+
+  /* Text-safe versions for light backgrounds */
+  --color-blue-text: #094b70;
+  --color-teal-text: #006260;
+  --color-burgundy-text: #9c3920;
+  --color-emerald-text: #285c52;
+  --color-gold-text: #914021;
+
+  /* Admin status colours */
+  --color-status-success: #3B6D11;
+  --color-status-success-bg: #EAF3DE;
+  --color-status-warning: #854F0B;
+  --color-status-warning-bg: #FAEEDA;
+  --color-status-error: #A32D2D;
+  --color-status-error-bg: #FCEBEB;
+  --color-status-info: #1E3A8A;
+  --color-status-info-bg: #E3EBFB;
+}
